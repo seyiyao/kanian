@@ -1,0 +1,19 @@
+<!-- public/partials/cookie-consent.ejs -->
+<div id="cookie-banner" style="position: fixed; bottom: 0; width: 100%; background: #fff; padding: 15px; border-top: 1px solid #ccc; box-shadow: 0 -2px 5px rgba(0,0,0,0.1); z-index: 9999; display: none;">
+  <p style="margin: 0; font-size: 14px;">Wir verwenden Cookies für grundlegende Funktionen der Seite (Session, Sicherheit). Mehr Infos in unserer <a href="/datenschutz" target="_blank">Datenschutzerklärung</a>.
+  </p>
+  <button id="accept-cookies" class="btn btn-primary" style="margin-top: 8px;">Akzeptieren</button>
+</div>
+
+<script nonce="<%= cspNonce %>">
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!localStorage.getItem('cookiesAccepted')) {
+      document.getElementById('cookie-banner').style.display = 'block';
+    }
+
+    document.getElementById('accept-cookies').addEventListener('click', () => {
+      localStorage.setItem('cookiesAccepted', 'true');
+      document.getElementById('cookie-banner').style.display = 'none';
+    });
+  });
+</script>

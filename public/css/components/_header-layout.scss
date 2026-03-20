@@ -1,0 +1,272 @@
+// =======================================
+// 🌐 Kanian Header – Stable Enterprise Version
+// =======================================
+
+.main-header {
+  --header-pad-x: clamp(16px, 3vw, 32px);
+
+  background: var(--header-bg);
+  border-bottom: 4px solid var(--accent-color);
+  color: var(--header-text);
+
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+
+  height: var(--header-h);
+  padding: 0 var(--header-pad-x);
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+
+  /* 🔒 verhindert visuelles Überdecken */
+  overflow: visible;
+}
+
+/* =======================================
+   FLEX STRUCTURE
+======================================= */
+
+.main-header > .header-top-row {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* =======================================
+   LOGO
+======================================= */
+
+.main-header .logo {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.main-header .logo img {
+  height: 100%;
+  width: auto;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* =======================================
+   RIGHT NAVIGATION
+======================================= */
+
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* =======================================
+   SEARCH
+======================================= */
+
+.global-search {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  margin: 0 1rem;
+  min-width: 200px;
+  max-width: 500px;
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+}
+
+.global-search .search-input {
+  width: 100%;
+  padding: .45rem .75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border);
+  font-size: var(--font-size-base);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.search-shortcut {
+  position: absolute;
+  right: 10px;
+  font-size: .75rem;
+  background: rgba(0,0,0,.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #555;
+  pointer-events: none;
+}
+
+html.dark .search-shortcut {
+  background: rgba(255,255,255,.15);
+  color: #ddd;
+}
+
+/* =======================================
+   USER BUTTONS
+======================================= */
+
+.user-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* =======================================
+   DROPDOWNS
+======================================= */
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown__button {
+  background: transparent;
+  border: none;
+  color: var(--header-text);
+  font-weight: 600;
+  cursor: pointer;
+  padding: .4rem .75rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-default);
+}
+
+.dropdown__button:hover {
+  background-color: rgba(255,255,255,.15);
+}
+
+.dropdown__button:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* 🔥 FIX: Dropdown bleibt im Header-Kontext */
+.dropdown__content {
+  position: absolute;
+  right: 0;
+  top: calc(100% - 4px);
+
+  background: var(--card-bg);
+  color: var(--text);
+
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-medium);
+
+  min-width: 200px;
+  padding: .5rem 0;
+
+  display: none;
+
+  z-index: 1051; /* nur minimal über Header */
+}
+
+.dropdown:hover .dropdown__content,
+.dropdown.open .dropdown__content {
+  display: block;
+}
+
+.dropdown__item,
+.dropdown__logout {
+  display: block;
+  padding: .6rem 1rem;
+  color: inherit;
+  text-decoration: none;
+  font-size: var(--font-size-base);
+}
+
+.dropdown__item:hover,
+.dropdown__logout:hover {
+  background-color: var(--surface-alt);
+}
+
+.dropdown__logout {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* =======================================
+   NOTIFICATIONS
+======================================= */
+
+.notif-dropdown {
+  position: relative;
+}
+
+#notifBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: none;
+}
+
+/* =======================================
+   SIDEBAR TOGGLE BUTTON
+======================================= */
+
+.sidebar-toggle {
+  background: transparent;
+  border: none;
+  color: var(--header-text);
+  font-size: 1.2rem;
+  margin-right: 1rem;
+  cursor: pointer;
+  padding: .4rem .6rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-default);
+}
+
+.sidebar-toggle:hover {
+  background: rgba(255,255,255,.15);
+}
+
+/* =======================================
+   RESPONSIVE
+======================================= */
+
+@media (max-width: 992px) {
+
+  .header-right {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .user-buttons {
+    justify-content: center;
+  }
+
+  .dropdown__content {
+    position: static;
+    box-shadow: none;
+    width: 100%;
+    border-top: 1px solid var(--card-border);
+  }
+}
+
+/* =======================================
+   DARK MODE
+======================================= */
+
+html.dark .main-header {
+  background: #1e293b;
+  border-bottom-color: #38bdf8;
+  color: #e2e8f0;
+}
+
+html.dark .dropdown__content {
+  background: #2c3e50;
+  color: #e2e8f0;
+}

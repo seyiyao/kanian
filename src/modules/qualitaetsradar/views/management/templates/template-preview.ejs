@@ -1,0 +1,83 @@
+<% layout = 'layout' %>
+<% title = 'Template-Vorschau' %>
+
+<div class="container mt-4">
+
+  <!-- Workspace Header -->
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">
+        Template-Vorschau
+      </h1>
+      <div class="workspace-subtitle">
+        <%= template.theme %> · Version <%= template.version %>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-info small mt-3">
+    <strong>Freigabe-Regel:</strong><br>
+    Mit der Freigabe werden neue Fragen additiv in das System übernommen.
+    Bestehende Fragen, Begehungen, Antworten oder Maßnahmen werden nicht verändert.
+    Die fachliche Prüfung und Freigabe der Inhalte liegt in der Verantwortung der freigebenden Person.
+  </div>
+
+  <p class="text-muted mt-3">
+    🔒 Read-only Vorschau der Template-Version <%= template.version %>.
+  </p>
+
+  <% if (!fragen || fragen.length === 0) { %>
+
+    <div class="alert alert-info mt-4">
+      <i class="fa fa-info-circle"></i>
+      Dieses Template enthält keine Fragen.
+    </div>
+
+  <% } else { %>
+
+    <div class="dashboard-main mt-4">
+
+      <% fragen.forEach(frage => { %>
+
+        <div class="dashboard-card">
+
+          <div>
+            <div class="fw-bold fs-5">
+              <%= frage.frage %>
+
+              <% if (frage.pflichtfeld) { %>
+                <span class="badge-status danger ms-2">
+                  <i class="fa fa-asterisk"></i> Pflicht
+                </span>
+              <% } %>
+            </div>
+
+            <% if (frage.beschreibung) { %>
+              <p class="text-muted small mt-2 mb-2">
+                <%= frage.beschreibung %>
+              </p>
+            <% } %>
+          </div>
+
+          <% if (frage.antwortset) { %>
+            <div class="small text-muted d-flex align-items-center gap-2">
+              <i class="fa fa-list"></i>
+              <span>
+                <strong><%= frage.antwortset.label %></strong>
+              </span>
+            </div>
+          <% } else { %>
+            <div class="text-muted fst-italic">
+              Kein Antwortset zugeordnet
+            </div>
+          <% } %>
+
+        </div>
+
+      <% }) %>
+
+    </div>
+
+  <% } %>
+
+</div>

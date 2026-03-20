@@ -1,0 +1,20 @@
+name: 🕐 Nightly Tenant Migration
+on:
+  schedule:
+    - cron: "0 3 * * *" # jeden Tag um 03:00 Uhr nachts
+  workflow_dispatch:
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Run Tenant Migrations
+        run: node scripts/migrate-all-tenants.js
+        env:
+          CORE_DB: ${{ secrets.CORE_DB }}
+          PGSSLMODE: require

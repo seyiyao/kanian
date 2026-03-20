@@ -1,0 +1,96 @@
+.module-subnav {
+  position: relative;
+  z-index: 100; // unter Header, aber eigener Layer
+
+  display: flex;
+  gap: 24px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--card-border);
+  background: var(--surface);
+
+  a {
+    padding: 16px 0;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    position: relative;
+    transition: 0.2s ease;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    &.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    &.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+    }
+  }
+
+  .divider {
+    width: 1px;
+    background: var(--card-border);
+    margin: 0 8px;
+  }
+/* =========================
+   Subnav Dropdown (Enterprise)
+========================= */
+
+.subnav-dropdown {
+  position: relative;
+  display: inline-flex;   // NICHT flex-grow
+  align-items: center;
+}
+
+.subnav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+
+  display: none;          // 🔒 wirklich versteckt
+  flex-direction: column;
+
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  min-width: 200px;
+
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  padding: 6px 0;
+
+  z-index: 1100;          // über Subnav
+}
+
+.subnav-dropdown-menu a {
+  display: block;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.subnav-dropdown-menu a:hover {
+  background: var(--card-hover);
+  color: var(--text);
+}
+
+.subnav-dropdown-menu a.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 🔥 Hover-Trigger */
+.subnav-dropdown:hover > .subnav-dropdown-menu {
+  display: flex;
+}
+}

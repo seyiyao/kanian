@@ -1,0 +1,95 @@
+/* =====================================================
+   🚀 Dashboard – Enterprise Workspace Layout
+===================================================== */
+
+.dashboard-workspace {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.workspace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.workspace-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.workspace-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: var(--space-xs);
+}
+
+/* =========================================
+   KPI GRID
+========================================= */
+
+.dashboard-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-xl);
+}
+
+.kpi {
+  background: var(--surface-alt);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition: 0.2s ease;
+}
+
+.kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-medium);
+}
+
+.kpi span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.kpi strong {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* =========================================
+   MAIN GRID (2:1)
+========================================= */
+
+.dashboard-work-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.dashboard-work-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+
+@media (max-width: 992px) {
+  .dashboard-work-grid {
+    grid-template-columns: 1fr;
+  }
+}

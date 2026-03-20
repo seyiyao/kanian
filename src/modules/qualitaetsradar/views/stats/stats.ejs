@@ -1,0 +1,38 @@
+<% layout = 'layout' %>
+<% title = 'Statistiken' %>
+
+<%
+  const allowedTabs = ['executive','risiken','operativ'];
+  const activeTab = allowedTabs.includes(req.query.tab)
+    ? req.query.tab
+    : 'executive';
+%>
+
+<div class="container mt-4 checklist-stats qr-stats-page">
+
+  <!-- Header -->
+  <%- include('../partials/stats/_stats.header.ejs', { activeTab }) %>
+
+  <!-- Tabs Navigation -->
+  <%- include('../partials/stats/_stats.tabs.ejs', { activeTab }) %>
+
+  <!-- Tab Content -->
+  <div class="tab-content mt-4">
+
+    <%- include('../partials/stats/stats.tab.executive.ejs', { activeTab }) %>
+    <%- include('../partials/stats/stats.tab.risiken.ejs', { activeTab }) %>
+    <%- include('../partials/stats/stats.tab.operativ.ejs', { activeTab }) %>
+
+  </div>
+
+</div>
+
+<script nonce="<%= cspNonce %>">
+  window.KANIAN_STATS = {
+    antwortStats: <%- JSON.stringify(antwortStats || []) %>,
+    sessionStats: <%- JSON.stringify(sessionStats || []) %>
+  };
+</script>
+
+<script src="/vendor/chart.umd.min.js"></script>
+<script src="/js/qualitaetsradar-stats.js"></script>

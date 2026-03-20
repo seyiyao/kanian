@@ -1,0 +1,28 @@
+<%
+  const _inputClass = typeof inputClass !== 'undefined' ? inputClass : '';
+  const _multiple = typeof multiple !== 'undefined' && multiple;
+  const _accept = typeof accept !== 'undefined' ? accept : null;
+%>
+
+<div class="mb-3">
+  <% if (typeof label !== 'undefined') { %>
+    <label for="<%= id %>" class="form-label fw-medium">
+      <%= label %>
+    </label>
+  <% } %>
+
+  <input
+    type="file"
+    id="<%= id %>"
+    name="<%= name %>"
+    class="form-control <%= _inputClass %>"
+    <%= _multiple ? 'multiple' : '' %>
+    <%= _accept ? `accept="${_accept}"` : '' %>
+  >
+
+  <% if (typeof helpText !== 'undefined') { %>
+    <div class="form-text text-muted">
+      <%= helpText %>
+    </div>
+  <% } %>
+</div>

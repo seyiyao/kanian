@@ -1,0 +1,31 @@
+<% layout = 'layout' %>
+<% title = 'Maßnahmen – Vorschläge & Offene' %>
+
+<main class="container py-4">
+
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">
+        Maßnahmenplan – Vorschläge & Offene
+      </h1>
+      <div class="workspace-subtitle">
+        Negative Antworten & bereits freigegebene offene Maßnahmen
+      </div>
+    </div>
+  </div>
+
+  <%- include('../partials/actions/_filter', {
+    filterAction: '/qualitaetsradar/actions/grouped',
+    filters,
+    kategorien,
+    escapeHtml,
+    includeTicketStatus: false
+  }) %>
+    <%- include('partials/actions/_tabs') %>
+
+  <div class="tab-content" id="actionsTabsContent">
+    <%- include('partials/actions/_vorschlaege-table') %>
+    <%- include('partials/actions/_offene-table') %>
+  </div>
+
+</main>

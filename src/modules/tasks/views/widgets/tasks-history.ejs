@@ -1,0 +1,58 @@
+<!-- ===================================================== -->
+<!-- 🧾 SYSTEM-HISTORIE (objektiv, audit-relevant) -->
+<!-- ===================================================== -->
+
+<details class="mb-5">
+  <summary class="fw-semibold" style="cursor:pointer;">
+    🧾 System-Historie anzeigen
+  </summary>
+
+  <% if (!history?.length) { %>
+    <p class="text-muted mt-3">Keine Statusänderungen vorhanden.</p>
+  <% } else { %>
+
+    <div class="card shadow-sm border-0 mt-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th style="white-space:nowrap;">Zeitpunkt</th>
+                <th>Statuswechsel</th>
+                <th>Durch</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <% history.forEach(h => { %>
+
+                <tr>
+                  <td style="white-space:nowrap;">
+                    <%= new Date(h.created_at).toLocaleString('de-DE') %>
+                  </td>
+
+                  <td>
+                    <strong>
+                      <%= escapeHtml(mapTicketStatus(h.old_value) || '–') %>
+                    </strong>
+                    →
+                    <strong>
+                      <%= escapeHtml(mapTicketStatus(h.new_value) || '–') %>
+                    </strong>
+                  </td>
+
+                  <td>
+                    <%= escapeHtml(h.user_name || 'System') %>
+                  </td>
+                </tr>
+
+              <% }) %>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  <% } %>
+</details>

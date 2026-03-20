@@ -1,0 +1,45 @@
+<% layout = 'layout' %>
+<% title = 'Passwort geändert – Kanian' %>
+<% bodyClass = 'reset-success-page' %>
+
+<div class="auth-left">  <div class="auth-center">
+    <div class="success-box">
+      <div class="success-icon">✅</div>
+      <h1>Passwort erfolgreich geändert</h1>
+      <p>Du kannst dich jetzt mit deinem neuen Passwort anmelden.</p>
+      <a href="/" class="btn-login">🔑 Zurück zum Login</a>
+    </div>
+  </div>
+</div>
+
+<style>
+.auth-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+.success-box {
+  text-align: center;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: #f0fdf4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.success-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+.btn-login {
+  display: inline-block;
+  margin-top: 1rem;
+  background: #007bff;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+.btn-login:hover {
+  background: #0056b3;
+}
+</style>

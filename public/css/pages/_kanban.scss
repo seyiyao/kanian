@@ -1,0 +1,86 @@
+/* ============================================
+   📋 5⭐ Kanban Board Styles – Enterprise Safe
+   ============================================ */
+
+   .kanban-board {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+  }
+  
+  /* Jede Spalte flexibel aber niemals gequetscht */
+  .kanban-column {
+    flex: 1 1 280px;              /* wächst und schrumpft sauber */
+    min-width: 280px;             /* verhindert Quetschen */
+    max-width: 400px;             /* verhindert Überdehnen */
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    box-shadow: var(--elevation-low);
+    padding: 1rem;
+    scroll-snap-align: start;
+    transition: box-shadow 0.2s ease;
+  }
+  
+  .kanban-column:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  
+  /* Scroll nur innerhalb Spalte */
+  .kanban-column-content {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  
+  /* Karte */
+  .kanban-card {
+    background: var(--surface);   /* Darkmode kompatibel */
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    cursor: grab;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .kanban-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  
+  .kanban-card.dragging {
+    opacity: 0.6;
+  }
+  
+  .kanban-column.highlight {
+    border: 2px dashed var(--primary);
+  }
+  
+  /* ============================================
+     📱 Mobile Carousel
+     ============================================ */
+  
+  @media (max-width: 768px) {
+  
+    .kanban-board {
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scroll-snap-type: x mandatory !important;
+    }
+  
+    .kanban-column {
+      flex: 0 0 85%;
+      min-width: 85%;
+      max-width: 85%;
+      margin-right: 1rem;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      min-height: 60vh;
+    }
+  
+  }
+  

@@ -1,0 +1,54 @@
+.userbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+
+  &__info {
+    color: var(--header-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  &__buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem; // 👈 gewünschter, reduzierter Abstand
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+
+    .dropdown,
+    .btn-theme-toggle {
+      margin: 0; // Sicherheitsmaßnahme
+    }
+  }
+
+@media (max-width: 768px) {
+  .userbar {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .userbar__info {
+    width: 100%;
+  }
+
+  .userbar__buttons {
+    flex-wrap: wrap;          // 🌟 Jetzt dürfen Buttons umbrechen
+    width: 100%;
+    gap: 0.5rem;
+    justify-content: flex-start;
+
+    .dropdown,
+    .btn-theme-toggle {
+      flex: 1 1 auto;         // 🌟 nebeneinander bei Platz, sonst untereinander
+      min-width: 120px;
+    }
+  }
+}
+}
+

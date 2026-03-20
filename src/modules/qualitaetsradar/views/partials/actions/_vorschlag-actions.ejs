@@ -1,0 +1,75 @@
+<% if (hasPermission('begehungen.view')) { %>
+  <a href="/qualitaetsradar/actions/drilldown/<%= g.frage_id %>/<%= encodeURIComponent(g.antwort) %>"
+     class="btn btn-outline-primary btn-icon btn-sm w-100 mb-2">
+    <i class="fa fa-search me-1"></i> Details anzeigen
+  </a>
+<% } %>
+
+<% if (hasPermission('begehungen.massnahmen.create')) { %>
+  <form method="post"
+        action="/qualitaetsradar/actions/freigeben"
+        class="mb-2">
+
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="frage_id" value="<%= g.frage_id %>">
+    <input type="hidden" name="antwort" value="<%= g.antwort %>">
+    <input type="hidden" name="session_id" value="<%= g.session_id %>">
+    
+    <!-- 🔥 CRITICAL FIX -->
+    <input type="hidden" name="fachbereich" value="<%= g.kategorie_theme %>">
+
+    <!-- 🔥 FILTER PERSISTENZ -->
+    <input type="hidden" name="from" value="<%= filters.from || '' %>">
+    <input type="hidden" name="to" value="<%= filters.to || '' %>">
+    <input type="hidden" name="kategorie" value="<%= filters.kategorie || '' %>">
+
+    <select name="teamId" class="form-select form-select-sm mb-1" required>
+      <option value="">Team wählen…</option>
+      <% (teams || []).forEach(t => { %>
+        <option value="<%= t.id %>"><%= t.name %></option>
+      <% }) %>
+    </select>
+
+    <select name="urgency" class="form-select form-select-sm mb-1" required>
+      <option value="low">Niedrig</option>
+      <option value="medium" selected>Mittel</option>
+      <option value="high">Hoch</option>
+    </select>
+
+    <input type="date" name="due_date" class="form-control form-control-sm mb-1">
+
+    <textarea name="massnahme_text"
+              class="form-control form-control-sm mb-1"
+              placeholder="Konkrete Maßnahme (Pflicht)" required></textarea>
+
+    <input type="text"
+           name="extra_beschreibung"
+           class="form-control form-control-sm mb-1"
+           placeholder="Beschreibung (optional)">
+
+    <button class="btn btn-sm btn-success w-100">
+      Freigeben
+    </button>
+  </form>
+<% } %>
+
+<% if (hasPermission('begehungen.massnahmen.ignore')) { %>
+  <form method="post"
+        action="/qualitaetsradar/actions/loeschen"
+        class="mb-2">
+
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="frage_id" value="<%= g.frage_id %>">
+    <input type="hidden" name="pruefbereich_id" value="<%= g.pruefbereich_id %>">
+    <input type="hidden" name="session_id" value="<%= g.session_id %>">
+
+    <!-- 🔥 FILTER PERSISTENZ -->
+    <input type="hidden" name="from" value="<%= filters.from || '' %>">
+    <input type="hidden" name="to" value="<%= filters.to || '' %>">
+    <input type="hidden" name="kategorie" value="<%= filters.kategorie || '' %>">
+
+    <button class="btn btn-sm btn-danger w-100">
+      Verwerfen
+    </button>
+  </form>
+<% } %>

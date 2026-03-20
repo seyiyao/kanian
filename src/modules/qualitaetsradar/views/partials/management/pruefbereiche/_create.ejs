@@ -1,0 +1,32 @@
+<div class="dashboard-card mb-4">
+    <form method="POST" action="/qualitaetsradar/management/pruefbereiche">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  
+      <div class="row g-3 align-items-center">
+  
+        <div class="col-md-4">
+          <input
+            type="text"
+            name="titel"
+            class="form-control"
+            placeholder="Neuer Prüfbereich"
+            required />
+        </div>
+  
+        <div class="col-md-4">
+          <select name="theme" class="form-select" required>
+            <% Object.entries(begehungThemes).forEach(([key, label]) => { %>
+              <option value="<%= key %>"><%= label %></option>
+            <% }) %>
+          </select>
+        </div>
+  
+        <div class="col-md-4 text-end">
+          <button type="submit" class="btn btn-primary">
+            Hinzufügen
+          </button>
+        </div>
+  
+      </div>
+    </form>
+  </div>

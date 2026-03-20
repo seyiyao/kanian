@@ -1,0 +1,32 @@
+<% if (repeatRisks && repeatRisks.length) { %>
+
+    <div class="dashboard-card mt-4">
+      <header>Systemische Kernprobleme (6 Monate)</header>
+  
+      <table class="table table-striped align-middle mt-3 mb-0">
+        <thead>
+          <tr>
+            <th>Frage</th>
+            <th>Prüfbereich</th>
+            <th>Thema</th>
+            <th>Wiederholungen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% repeatRisks.forEach(risk => { %>
+            <tr>
+              <td><%= risk.frageTitel || 'Unbekannt' %></td>
+              <td><%= risk.pruefbereich || '-' %></td>
+              <td><%= risk.theme || '-' %></td>
+              <td>
+                <span class="badge bg-danger">
+                  <%= risk.anzahl %>
+                </span>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  
+  <% } %>

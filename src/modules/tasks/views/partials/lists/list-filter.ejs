@@ -1,0 +1,73 @@
+<% if (mode !== 'management') { %>
+
+    <form method="GET" action="/tasks/list" class="row g-2 mb-4 align-items-end tickets-filter">
+          
+      <div class="col-md-2">
+        <select name="status" class="form-select">
+          <option value="">Alle Status</option>
+          <option value="active" <%= query.status === 'active' ? 'selected' : '' %>>
+            Aktiv (Offen + In Bearbeitung + Review)
+          </option>
+          
+          <option value="open" <%= query.status === 'open' ? 'selected' : '' %>>Offen</option>
+          <option value="in_progress" <%= query.status === 'in_progress' ? 'selected' : '' %>>In Bearbeitung</option>
+          <option value="ready_for_review" <%= query.status === 'ready_for_review' ? 'selected' : '' %>>Bereit zur Prüfung</option>
+          <option value="verified" <%= query.status === 'verified' ? 'selected' : '' %>>Nachgewiesen</option>
+          <option value="closed" <%= query.status === 'closed' ? 'selected' : '' %>>Abgeschlossen</option>
+          <option value="cancelled" <%= query.status === 'cancelled' ? 'selected' : '' %>>Storniert</option>
+          <option value="archived" <%= query.status === 'archived' ? 'selected' : '' %>>Archiviert</option>
+        </select>
+      </div>
+    
+      <div class="col-md-2">
+        <select name="urgency" class="form-select">
+          <option value="">Alle Prioritäten</option>
+          <option value="low" <%= query.urgency === 'low' ? 'selected' : '' %>>Niedrig</option>
+          <option value="medium" <%= query.urgency === 'medium' ? 'selected' : '' %>>Mittel</option>
+          <option value="high" <%= query.urgency === 'high' ? 'selected' : '' %>>Hoch</option>
+        </select>
+      </div>
+    
+      <div class="col-md-2">
+        <select name="team" class="form-select">
+          <option value="">Alle Teams</option>
+          <% teams?.forEach(t => { %>
+            <option value="<%= t.id %>" <%= query.team === t.id ? 'selected' : '' %>>
+              <%= escapeHtml(t.name) %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+    
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-fill">
+          Filtern
+        </button>
+    
+        <div class="dropdown flex-fill">
+          <button class="btn btn-outline-secondary dropdown-toggle w-100"
+                  type="button"
+                  data-bs-toggle="dropdown">
+            Export
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item"
+                 href="<%= '/tasks/export?' + queryString + '&format=pdf' %>">
+                📄 PDF exportieren
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item"
+                 href="<%= '/tasks/export?' + queryString + '&format=csv' %>">
+                📊 Excel (CSV) exportieren
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    
+    </form>
+    
+    <% } %>
+    

@@ -1,0 +1,88 @@
+<%
+const filteredRoles = roles || [];
+%>
+
+<div class="drawer-overlay" data-drawer-close></div>
+
+<div class="drawer-panel">
+
+  <div class="drawer-header">
+    <h5 class="drawer-title">
+      Position ändern
+    </h5>
+
+    <button
+      type="button"
+      class="btn-close"
+      data-drawer-close>
+    </button>
+  </div>
+
+  <form
+    method="POST"
+    action="/admin/users/change-role"
+    data-drawer-form
+    class="d-flex flex-column h-100">
+
+    <div class="drawer-body">
+
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="user_id" value="<%= target.id %>">
+
+      <div class="alert alert-light small mb-4">
+
+        <strong>Benutzer:</strong><br>
+        <%= target.name %><br><br>
+
+        <strong>E-Mail:</strong><br>
+        <%= target.email %>
+
+      </div>
+
+      <div class="drawer-section">
+
+        <div class="drawer-section-title">
+          Position auswählen
+        </div>
+
+        <select
+          name="new_role"
+          class="form-select"
+          required>
+
+          <% filteredRoles.forEach(role => { %>
+
+            <option
+              value="<%= role.id %>"
+              <%= role.id === currentRoleId ? 'selected' : '' %>>
+              <%= role.name %>
+            </option>
+
+          <% }) %>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <div class="drawer-footer">
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        data-drawer-close>
+        Abbrechen
+      </button>
+
+      <button
+        type="submit"
+        class="btn btn-primary">
+        Position speichern
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

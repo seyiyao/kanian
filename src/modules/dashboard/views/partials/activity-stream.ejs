@@ -1,0 +1,45 @@
+<div class="app-card">
+  <div class="app-card-header">
+    Letzte Aktivitäten
+  </div>
+
+  <div class="app-card-body">
+
+  
+      <% if (!activity || activity.length === 0) { %>
+  
+        <p class="text-muted">
+          Keine Aktivitäten vorhanden.
+        </p>
+  
+      <% } else { %>
+  
+        <% activity.forEach(a => { %>
+  
+          <div class="mb-3 border-bottom pb-2">
+  
+            <div>
+              <strong>
+                <%= a.type === 'ticket'
+                      ? 'Ticket'
+                      : 'Begehung' %>
+              </strong>
+              – 
+              <a href="<%= a.url %>">
+                <%= a.label %>
+              </a>
+                          </div>
+  
+            <div class="text-muted small">
+              <%= new Date(a.date).toLocaleString('de-DE') %>
+            </div>
+  
+          </div>
+  
+        <% }) %>
+  
+      <% } %>
+  
+    </div>
+  </div>
+  

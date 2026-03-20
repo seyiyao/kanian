@@ -1,0 +1,118 @@
+<div class="tab-pane fade <%= activeTab === 'operativ' ? 'show active' : '' %>"
+  id="tab-operativ">
+
+<!-- Filter -->
+<div class="dashboard-card">
+ <form method="get" class="row g-3">
+
+   <!-- Wichtig: Tab behalten -->
+   <input type="hidden" name="tab" value="operativ">
+
+   <div class="col-md-2">
+     <label class="form-label">Von</label>
+     <input type="date"
+            name="from"
+            value="<%= req.query.from || '' %>"
+            class="form-control">
+   </div>
+
+   <div class="col-md-2">
+     <label class="form-label">Bis</label>
+     <input type="date"
+            name="to"
+            value="<%= req.query.to || '' %>"
+            class="form-control">
+   </div>
+
+   <div class="col-md-3">
+     <label class="form-label">Kategorie</label>
+     <select name="kategorie" class="form-select">
+       <option value="">Alle</option>
+
+       <% if (kategorien?.length) { %>
+         <% kategorien.forEach(k => { %>
+           <option value="<%= k.uuid %>"
+             <%= selectedKategorie === k.uuid ? 'selected' : '' %>>
+             <%= k.titel %>
+           </option>
+         <% }) %>
+       <% } %>
+
+     </select>
+   </div>
+
+   <div class="col-md-2 d-flex align-items-end">
+     <button class="btn btn-primary w-100">
+       Filtern
+     </button>
+   </div>
+
+   <div class="col-md-2 d-flex align-items-end">
+     <a href="/qualitaetsradar/stats?tab=operativ"
+        class="btn btn-outline-secondary w-100">
+       Reset
+     </a>
+   </div>
+
+ </form>
+</div>
+
+<!-- Charts -->
+<div class="dashboard-card mt-4">
+ <header>Begehungen pro Monat</header>
+
+ <% if (sessionStats?.length) { %>
+   <canvas id="sessionChart" height="120"></canvas>
+ <% } else { %>
+   <div class="alert alert-info mt-3">
+     Keine Sitzungsdaten verfügbar.
+   </div>
+ <% } %>
+
+</div>
+
+<div class="dashboard-card mt-4">
+ <header>Antwortverteilung</header>
+ <div id="fragenCharts" class="row g-4 mt-2"></div>
+</div>
+
+<!-- Maßnahmen -->
+<div class="dashboard-card mt-4">
+ <header>Maßnahmenübersicht</header>
+
+ <% if (!massnahmenStats?.length) { %>
+
+   <div class="alert alert-info mt-3">
+     Keine Maßnahmen-Statistiken verfügbar.
+   </div>
+
+ <% } else { %>
+
+   <table class="table table-striped align-middle mt-3 mb-0">
+     <thead>
+       <tr>
+         <th>Kategorie</th>
+         <th>Offen</th>
+         <th>Erledigt</th>
+         <th>Ø Bearbeitungszeit</th>
+         <th>Überfällig</th>
+       </tr>
+     </thead>
+     <tbody>
+       <% massnahmenStats.forEach(stat => { %>
+         <tr>
+           <td><%= stat.kategorie %></td>
+           <td><%= stat.offene_massnahmen %></td>
+           <td><%= stat.erledigte_massnahmen %></td>
+           <td><%= stat.avg_bearbeitungszeit_tage || '–' %></td>
+           <td><%= stat.overdue > 0 ? stat.overdue : 0 %></td>
+         </tr>
+       <% }) %>
+     </tbody>
+   </table>
+
+ <% } %>
+
+</div>
+
+</div>

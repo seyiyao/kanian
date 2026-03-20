@@ -1,0 +1,98 @@
+<% layout = 'layout' %> 
+<% title = title %>
+
+<main class="container py-4">
+
+  <!-- 🧱 Workspace Header -->
+  <div class="workspace-header">
+
+    <div>
+      <h1 class="workspace-title">
+        <%= workspaceTitle %>
+      </h1>
+      <div class="workspace-subtitle">
+        <%= workspaceSubtitle %>
+      </div>
+    </div>
+
+    <% if (user?.begehungen?.role === 'qmb' || user?.isOwner) { %>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="/qualitaetsradar/export/audit/actions/freigegeben/csv?<%= new URLSearchParams(query).toString() %>"
+          class="btn btn-outline-success btn-sm">
+          Excel
+        </a>
+
+        <a href="/qualitaetsradar/export/audit/actions/freigegeben/pdf?<%= new URLSearchParams(query).toString() %>"
+          class="btn btn-outline-danger btn-sm">
+          PDF Export
+        </a>
+      </div>
+    <% } %>
+
+  </div>
+
+  <!-- 🔎 FILTER (nur im Universal-Modus sichtbar) -->
+  <%- include('../partials/actions/_filter', {
+    filterAction: '/qualitaetsradar/actions/freigegeben',
+    filters: query,
+    kategorien,
+    escapeHtml,
+    includeTicketStatus: true
+  }) %>
+
+  <% if (massnahmen.length === 0) { %>
+    <div class="alert alert-info">Keine Maßnahmen gefunden.</div>
+  <% } else { %>
+
+    <div class="table-responsive shadow-sm rounded">
+      <table class="begehungen-table">
+        <thead>
+          <tr>
+            <th>Frage</th>
+            <th>Beschreibung</th>
+            <th>Maßnahme</th>
+            <th>Kategorie</th>
+            <th>Sitzung</th>
+            <th>Status</th>
+            <th>Ticket</th>
+            <th>Fällig am</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% massnahmen.forEach(m => { %>
+            <tr>
+              <td><%- escapeHtml(m.frage) %></td>
+              <td><%- escapeHtml(m.beschreibung || '–') %></td>
+              <td><%- escapeHtml(m.massnahme_text || '–') %></td>
+              <td><%- escapeHtml(m.kategorie_titel || '–') %></td>
+              <td><%= m.sitzung_label %></td>
+              <td>
+                <span class="badge bg-secondary">
+                  <%= mapTicketStatus(m.ticket_status) %>
+                </span>
+              </td>
+              <td>
+                <% if (m.ticket_id) { %>
+                  <a href="/tasks/<%= m.ticket_id %>"
+                     class="btn btn-sm btn-outline-info w-100">
+                    Ticket #<%= m.ticket_nr || m.ticket_id %>
+                  </a>
+                <% } else { %>–<% } %>
+              </td>
+              <td>
+                <%= m.due_date_label %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+  <% } %>
+
+  <%- include('../../../../views/partials/pagination', { 
+    pagination, 
+    queryString: new URLSearchParams(query).toString() 
+  }) %>
+
+</main>

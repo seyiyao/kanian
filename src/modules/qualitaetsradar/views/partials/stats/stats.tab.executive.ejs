@@ -1,0 +1,79 @@
+<div class="tab-pane fade <%= activeTab === 'executive' ? 'show active' : '' %>"
+  id="tab-executive">
+
+<% if (executiveKpis) { %>
+
+ <%- include('./stats.executive-kpis.ejs') %>
+
+ <% if (earlyWarnings && earlyWarnings.length) { %>
+
+   <%
+     // ==========================================
+     // 1️⃣ Höchste Eskalation pro Theme ermitteln
+     // ==========================================
+     const levelPriority = { critical: 2, warning: 1 };
+     const bestPerTheme = {};
+
+     earlyWarnings.forEach(w => {
+       const key = w.theme || `global_${w.type}`;
+
+       if (
+         !bestPerTheme[key] ||
+         levelPriority[w.level] > levelPriority[bestPerTheme[key].level]
+       ) {
+         bestPerTheme[key] = w;
+       }
+     });
+
+     // ==========================================
+     // 2️⃣ Sortieren (Kritisch zuerst)
+     // ==========================================
+     const filteredWarnings =
+       Object.values(bestPerTheme)
+         .sort((a, b) =>
+           levelPriority[b.level] - levelPriority[a.level]
+         )
+         .slice(0, 5);
+
+     const levelMap = {
+       critical: 'Kritisch',
+       warning: 'Hinweis'
+     };
+   %>
+
+   <div class="dashboard-card mt-4">
+     <header>Frühwarnindikatoren</header>
+
+     <ul class="mt-3">
+
+       <% filteredWarnings.forEach(w => { %>
+         <li class="mb-3 d-flex align-items-start">
+
+           <span class="badge 
+             <%= w.level === 'critical'
+                   ? 'bg-danger'
+                   : 'bg-warning text-dark' %>">
+             <%= levelMap[w.level] || 'Hinweis' %>
+           </span>
+
+           <span class="ms-3">
+             <%= w.message %>
+           </span>
+
+         </li>
+       <% }) %>
+
+     </ul>
+   </div>
+
+ <% } %>
+
+<% } else { %>
+
+ <div class="alert alert-info">
+   Keine Executive-Daten verfügbar.
+ </div>
+
+<% } %>
+
+</div>

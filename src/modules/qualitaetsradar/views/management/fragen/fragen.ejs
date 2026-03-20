@@ -1,0 +1,193 @@
+<% layout = 'layout' %>
+<% title = 'Begehungsfragen verwalten' %>
+
+<div class="container mt-4">
+
+  <!-- 🔷 Workspace Header -->
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">Fragenverwaltung</h1>
+      <div class="workspace-subtitle">
+        Kontextgebundene Verwaltung nach Prüfbereich
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+
+    <!-- 🔹 Sidebar: Prüfbereiche -->
+    <div class="col-md-3">
+      <div class="dashboard-card">
+        <strong class="d-block mb-3">Prüfbereiche</strong>
+
+        <div class="list-group small">
+          <% kategorien.forEach(k => { %>
+            <a href="?kategorie=<%= k.uuid %>"
+               class="list-group-item list-group-item-action <%= selectedKategorie === k.uuid ? 'active' : '' %>">
+              <%= k.titel %>
+            </a>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔹 Hauptbereich -->
+    <div class="col-md-9">
+
+      <% if (!selectedKategorie) { %>
+
+        <!-- 🧭 Kein Kontext -->
+        <div class="dashboard-card text-center py-5">
+          <h5 class="mb-3">Prüfbereich auswählen</h5>
+          <p class="text-muted mb-0">
+            Fragen sind strukturell immer genau einem Prüfbereich zugeordnet.
+            <br>
+            Wählen Sie links einen Prüfbereich, um Fragen zu verwalten.
+          </p>
+        </div>
+
+      <% } else { %>
+
+        <!-- 🟢 CREATE BUTTON (NUR QMB) -->
+        <% if (user?.begehungen?.role === 'qmb') { %>
+          <div class="mb-3 text-end">
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-drawer-url="/qualitaetsradar/management/fragen/drawer?kategorie=<%= selectedKategorie %>">
+              <i class="fa fa-plus"></i> Neue Frage
+            </button>
+          </div>
+        <% } %>
+
+        <% if (!fragen || fragen.length === 0) { %>
+
+          <div class="dashboard-card text-center py-5">
+            <h5 class="mb-2">Keine Fragen vorhanden</h5>
+            <p class="text-muted mb-0">
+              In diesem Prüfbereich sind aktuell keine aktiven Fragen definiert.
+            </p>
+          </div>
+
+        <% } else { %>
+
+          <div class="dashboard-card">
+
+            <table class="table table-striped table-hover align-middle">
+              <thead>
+                <tr>
+                  <th style="width:40%">Frage</th>
+                  <th style="width:20%">Antwortset</th>
+                  <th style="width:10%">Pflicht</th>
+                  <th style="width:10%">Position</th>
+                  <th style="width:20%" class="text-center">Aktionen</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <% fragen.forEach(f => { %>
+                  <tr>
+
+                    <td>
+                      <strong><%= f.frage %></strong>
+
+                      <% if (f.has_issue) { %>
+                        <span class="badge bg-danger ms-2">
+                          Problem
+                        </span>
+                      <% } %>                      <% if (f.beschreibung) { %>
+                        <div class="small text-muted mt-1">
+                          <%= f.beschreibung %>
+                        </div>
+                      <% } %>
+                    </td>
+
+                    <td><%= f.antwortset?.label || '–' %></td>
+                    <td><%= f.pflichtfeld ? 'Ja' : 'Nein' %></td>
+                    <td><%= f.position %></td>
+
+                    <td class="text-center">
+
+                      <% if (user?.begehungen?.role === 'qmb') { %>
+
+                        <!-- ✏️ Edit -->
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-primary"
+                          data-drawer-url="/qualitaetsradar/management/fragen/<%= f.uuid %>/edit">
+                          <i class="fa fa-edit"></i>
+                        </button>
+
+                        <!-- Duplicate + Delete -->
+                        <form method="POST" class="d-inline">
+                          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                          <input type="hidden" name="kategorie" value="<%= selectedKategorie %>" />
+
+                          <button
+                            type="submit"
+                            formaction="/qualitaetsradar/management/fragen/<%= f.uuid %>/duplizieren"
+                            class="btn btn-sm btn-outline-warning">
+                            <i class="fa fa-copy"></i>
+                          </button>
+
+                          <button
+                            type="submit"
+                            formaction="/qualitaetsradar/management/fragen/<%= f.uuid %>/delete"
+                            class="btn btn-sm btn-danger"
+                            onclick="return confirm('Frage deaktivieren?')">
+                            <i class="fa fa-trash"></i>
+                          </button>
+                        </form>
+
+                      <% } %>
+
+                      <!-- 🚨 PROBLEM MELDEN (ALLE) -->
+                      <form method="POST"
+                            action="/qualitaetsradar/management/fragen/<%= f.uuid %>/report"
+                            class="mt-2">
+
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+                        <div class="input-group input-group-sm">
+                          <input type="text"
+                                 name="message"
+                                 class="form-control"
+                                 placeholder="Problem melden..."
+                                 required>
+
+                          <button class="btn btn-outline-danger">
+                            <i class="fa fa-exclamation-triangle"></i>
+                          </button>
+                        </div>
+
+                      </form>
+
+                    </td>
+
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+
+            <%- include('../../../../views/partials/pagination', {
+              pagination,
+              queryString
+            }) %>
+
+          </div>
+
+        <% } %>
+
+      <% } %>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 🔥 Drawer Root -->
+<div id="drawer-root"></div>
+
+<script src="/js/qualitaetsradar/fragen.js" defer></script>
+<script src="/js/core/drawer.js" defer></script>

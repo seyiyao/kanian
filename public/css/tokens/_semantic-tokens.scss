@@ -1,0 +1,44 @@
+/* =====================================================
+   🧠 Semantic Tokens – Usage Layer
+===================================================== */
+
+:root {
+
+    /* Surfaces */
+    --surface-page: var(--bg);
+    --surface-card: var(--card-bg);
+    --surface-muted: var(--surface-alt);
+  
+    /* Text */
+    --text-body: var(--text);
+    --text-heading: var(--heading);
+    --text-muted-semantic: var(--text-muted);
+  
+    /* Borders */
+    --border-default: var(--card-border);
+  
+    /* Focus */
+    --focus-ring: var(--primary);
+  
+    /* ===== Status Tokens ===== */
+  
+    --status-open-bg: var(--surface-muted);
+    --status-open-text: var(--text-heading);
+  
+    --status-progress-bg: #fff8e1;
+    --status-progress-text: #b26a00;
+  
+    --status-review-bg: #ede7f6;
+    --status-review-text: #4527a0;
+  
+    --status-closed-bg: #e8f5e9;
+    --status-closed-text: #2e7d32;
+  
+    --status-cancelled-bg: #ffebee;
+    --status-cancelled-text: #c62828;
+  
+    --status-archived-bg: var(--surface-muted);
+    --status-archived-text: var(--text-muted);
+  
+  }
+  

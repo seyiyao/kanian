@@ -1,0 +1,37 @@
+// =======================================================
+// 📊 Qualitaetsradar Stats – Scoped Styles
+// Namespace: qr-stats-
+// =======================================================
+
+.qr-stats-page {
+
+    // Zeitverlauf Chart
+    #sessionChart {
+      max-height: 320px;
+    }
+  
+    // Antwortbereich Card
+    .qr-stats-answers-card {
+  
+      .qr-stats-answers-wrapper {
+        max-height: 900px;      // 👉 verhindert Endlos-Seite
+        overflow-y: auto;
+        padding-right: 8px;
+  
+        // schönes Scrollbar Styling (Webkit)
+        &::-webkit-scrollbar {
+          width: 8px;
+        }
+  
+        &::-webkit-scrollbar-thumb {
+          background: rgba(0, 0, 0, 0.2);
+          border-radius: 6px;
+        }
+  
+        &::-webkit-scrollbar-track {
+          background: transparent;
+        }
+      }
+    }
+  
+  }

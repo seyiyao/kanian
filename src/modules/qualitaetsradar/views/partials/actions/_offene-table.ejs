@@ -1,0 +1,57 @@
+<div class="tab-pane fade" id="offene" role="tabpanel">
+    <% if (!offeneMassnahmen || offeneMassnahmen.length === 0) { %>
+      <div class="alert alert-info">Keine offenen Maßnahmen vorhanden.</div>
+    <% } else { %>
+
+      <div class="table-responsive shadow-sm rounded">
+        <table class="begehungen-table">
+          <thead>
+            <tr>
+              <th>Frage</th>
+              <th>Beschreibung</th>
+              <th>Maßnahme</th>
+              <th>Kategorie</th>
+              <th>Sitzung</th>
+              <th>Status</th>
+              <th>Ticket</th>
+              <th>Fällig am</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% offeneMassnahmen.forEach(m => { %>
+              <tr>
+                <td data-label="Frage"><%- escapeHtml(m.frage) %></td>
+                <td data-label="Beschreibung"><%- escapeHtml(m.beschreibung || '–') %></td>
+                <td data-label="Maßnahme"><%- escapeHtml(m.massnahme_text || '–') %></td>
+                <td data-label="Kategorie"><%- escapeHtml(m.kategorie_titel || '–') %></td>
+                <td data-label="Sitzung"><%- new Date(m.durchfuehrung).toLocaleDateString('de-DE') %></td>
+                <td data-label="Status">
+                  <% if (m.ticket_status) { %>
+                    <span class="badge bg-secondary"><%= mapTicketStatus(m.ticket_status) %></span>
+                  <% } else if (m.status === 'erledigt') { %>
+                    <span class="badge-status erledigt"><i class="fa fa-check"></i> Erledigt</span>
+                  <% } else if (m.status === 'offen') { %>
+                    <span class="badge-status offen"><i class="fa fa-hourglass-half"></i> Offen</span>
+                  <% } else { %>
+                    <span class="badge bg-light"><%= m.status %></span>
+                  <% } %>
+                </td>
+                <td data-label="Ticket">
+                  <% if (m.ticket_id) { %>
+                    <a href="/tasks/<%= m.ticket_id %>"
+                       class="btn btn-sm btn-outline-info text-truncate w-100">
+                      Ticket #<%= m.ticket_nr || m.ticket_id %>
+                    </a>
+                  <% } else { %> – <% } %>
+                </td>
+                <td data-label="Fällig am">
+                  <%- m.ticket_due_date ? new Date(m.ticket_due_date).toLocaleDateString('de-DE') : '–' %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+    <% } %>
+  </div>

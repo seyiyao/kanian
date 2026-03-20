@@ -1,0 +1,154 @@
+/api/buchungen:
+  get:
+    summary: Liste aller Buchungen (Zugang, Abgang, Umlagerung, Korrektur)
+    description: |
+      Gibt eine gefilterte, paginierte Liste aller Buchungen zurück.
+      Unterstützt Material- und Gerätebewegungen.
+    tags: [Buchungen]
+    security: [{ BearerAuth: [] }]
+    parameters:
+      - in: query
+        name: typ
+        schema: { type: string, enum: [Zugang, Abgang, Umlagerung, Korrektur] }
+        description: Filter nach Buchungstyp
+      - in: query
+        name: mitarbeiter
+        schema: { type: string }
+        description: Filter nach Name des Buchenden
+      - in: query
+        name: lager
+        schema: { type: string }
+        description: Filter nach Lagername
+      - in: query
+        name: start
+        schema: { type: string, format: date }
+        description: Startdatum
+      - in: query
+        name: ende
+        schema: { type: string, format: date }
+        description: Enddatum
+      - in: query
+        name: page
+        schema: { type: integer, default: 1 }
+      - in: query
+        name: limit
+        schema: { type: integer, default: 25 }
+    responses:
+      '200':
+        description: Erfolgreich
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BuchungListResponse'
+
+  post:
+    summary: Neue Buchung anlegen
+    description: |
+      Erstellt eine neue Buchung. Unterstützt die Typen:
+      **Zugang**, **Abgang**, **Umlagerung**, **Korrektur**.
+    tags: [Buchungen]
+    security: [{ BearerAuth: [] }]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BuchungCreate'
+    responses:
+      '201':
+        description: Buchung erfolgreich angelegt
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiSuccess'
+      '400':
+        description: Validierungsfehler
+
+/api/buchungen/{id}:
+  get:
+    summary: Einzelne Buchung anzeigen
+    tags: [Buchungen]
+    security: [{ BearerAuth: [] }]
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+        description: UUID der Buchung
+    responses:
+      '200':
+        description: Buchung gefunden
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Buchung'
+      '404': { description: Nicht gefunden }
+
+  delete:
+    summary: Buchung löschen
+    tags: [Buchungen]
+    security: [{ BearerAuth: [] }]
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+    responses:
+      '200': { description: Buchung gelöscht }
+      '404': { description: Nicht gefunden }
+
+components:
+  schemas:
+    Buchung:
+      type: object
+      properties:
+        uuid: { type: string, format: uuid }
+        typ: { type: string, enum: [Zugang, Abgang, Umlagerung, Korrektur] }
+        artikelname: { type: string }
+        menge: { type: integer }
+        preis: { type: number, format: float }
+        lieferant_name: { type: string }
+        von_lager: { type: string }
+        nach_lager: { type: string }
+        kommentar: { type: string }
+        grund: { type: string }
+        gebucht_von: { type: string }
+        datum: { type: string, format: date-time }
+
+    BuchungCreate:
+      type: object
+      required: [asset_id, typ]
+      properties:
+        asset_id: { type: string, format: uuid }
+        typ:
+          type: string
+          enum: [Zugang, Abgang, Umlagerung, Korrektur]
+        von_lager: { type: string, format: uuid, nullable: true }
+        nach_lager: { type: string, format: uuid, nullable: true }
+        menge: { type: integer, minimum: 1, default: 1 }
+        grund: { type: string, nullable: true }
+        kommentar: { type: string, nullable: true }
+        preis: { type: number, format: float, nullable: true }
+        lieferant_id: { type: string, format: uuid, nullable: true }
+        geraet_uuid: { type: string, format: uuid, nullable: true }
+
+    BuchungListResponse:
+      type: object
+      properties:
+        success: { type: boolean }
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Buchung'
+        pagination:
+          type: object
+          properties:
+            total: { type: integer }
+            page: { type: integer }
+            pages: { type: integer }
+
+    ApiSuccess:
+      type: object
+      properties:
+        success: { type: boolean }
+        message: { type: string }

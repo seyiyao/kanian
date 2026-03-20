@@ -1,0 +1,183 @@
+/* ======================================================
+   ADMIN KPI ROW
+   ====================================================== */
+
+   .admin-kpis {
+
+    display: grid;
+  
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  
+    gap: 20px;
+  
+  }
+  
+  
+  .admin-kpi {
+  
+    background: #ffffff;
+  
+    border: 1px solid rgba(0,0,0,0.06);
+  
+    border-radius: 10px;
+  
+    padding: 18px;
+  
+    display: flex;
+  
+    flex-direction: column;
+  
+    gap: 6px;
+  
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  
+    transition: transform .15s ease,
+                box-shadow .15s ease;
+  
+  }
+  
+  .admin-kpi:hover {
+  
+    transform: translateY(-2px);
+  
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  
+  }
+  
+  
+  .kpi-label {
+  
+    font-size: 0.8rem;
+  
+    color: #6c757d;
+  
+    letter-spacing: .02em;
+  
+  }
+  
+  
+  .kpi-value {
+  
+    font-size: 1.8rem;
+  
+    font-weight: 600;
+  
+    color: #1f3b63;
+  
+  }
+  
+  
+  
+  /* ======================================================
+     ADMIN PANELS GRID
+     ====================================================== */
+  
+  .admin-panels-grid {
+  
+    display: grid;
+  
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  
+    gap: 22px;
+  
+  }
+  
+  
+  
+  /* ======================================================
+     PANEL
+     ====================================================== */
+  
+  .admin-panel {
+  
+    background: #ffffff;
+  
+    border: 1px solid rgba(0,0,0,0.06);
+  
+    border-radius: 10px;
+  
+    padding: 20px;
+  
+    display: flex;
+  
+    flex-direction: column;
+  
+    gap: 14px;
+  
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+  
+  }
+  
+  
+  .admin-panel-header {
+  
+    display: flex;
+  
+    align-items: center;
+  
+    justify-content: space-between;
+  
+  }
+  
+  
+  .admin-panel-header h3 {
+  
+    font-size: 1.15rem;
+  
+    font-weight: 600;
+  
+    margin: 0;
+  
+  }
+  
+  
+  
+  /* ======================================================
+     PANEL ACTIONS
+     ====================================================== */
+  
+  .admin-panel-actions {
+  
+    display: flex;
+  
+    flex-direction: column;
+  
+    gap: 10px;
+  
+  }
+  
+  
+  
+  /* ======================================================
+     PANEL LINKS
+     ====================================================== */
+  
+  .admin-action {
+  
+    display: block;
+  
+    padding: 10px 12px;
+  
+    border-radius: 6px;
+  
+    background: #f5f7fa;
+  
+    color: #1f3b63;
+  
+    font-size: 0.9rem;
+  
+    text-decoration: none;
+  
+    transition: background .15s ease,
+                transform .08s ease;
+  
+  }
+  
+  
+  .admin-action:hover {
+  
+    background: #e9edf3;
+  
+    transform: translateX(2px);
+  
+  }

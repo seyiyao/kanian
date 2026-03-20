@@ -1,0 +1,113 @@
+<% if (user.targetRole === 'employee') { %>
+  <div class="alert alert-danger m-4">
+    ❌ Erweiterte Ticketsuche ist für Mitarbeiter nicht verfügbar.
+  </div>
+  <% return; %>
+<% } %>
+
+<% layout = 'layout' %>
+<% title = '🔍 Erweiterte Suche' %>
+
+<main class="container mt-4">
+
+  <h1>🔍 Erweiterte Suche</h1>
+
+  <!-- 🔎 Filter -->
+  <form method="GET" class="row g-2 mb-4">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <div class="col-md-2">
+      <select name="status" class="form-select">
+        <option value="">Status</option>
+        <option value="open" <%= query?.status === 'open' ? 'selected' : '' %>>Offen</option>
+        <option value="in_progress" <%= query?.status === 'in_progress' ? 'selected' : '' %>>In Bearbeitung</option>
+        <option value="ready_for_review" <%= query?.status === 'ready_for_review' ? 'selected' : '' %>>Bereit zur Prüfung</option>
+        <option value="verified" <%= query?.status === 'verified' ? 'selected' : '' %>>Geprüft</option>
+        <option value="closed" <%= query?.status === 'closed' ? 'selected' : '' %>>Geschlossen</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <input type="text" name="assignee_id" class="form-control" placeholder="Bearbeiter-ID">
+    </div>
+
+    <div class="col-md-2">
+      <select name="urgency" class="form-select">
+        <option value="">Priorität</option>
+        <option value="low">Niedrig</option>
+        <option value="medium">Mittel</option>
+        <option value="high">Hoch</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <input type="date" name="due_from" class="form-control" placeholder="Fällig ab">
+    </div>
+
+    <div class="col-md-2">
+      <input type="date" name="due_to" class="form-control" placeholder="Fällig bis">
+    </div>
+
+    <div class="col-md-2">
+      <input type="text" name="tags" class="form-control" placeholder="Tags (CSV)">
+    </div>
+
+    <div class="col-md-4 mt-2">
+      <input type="text" name="q" class="form-control" placeholder="Volltextsuche...">
+    </div>
+
+    <div class="col-md-2 mt-2">
+      <button class="btn btn-primary w-100">Filtern</button>
+    </div>
+  </form>
+
+  <!-- 📋 Ergebnisse -->
+  <% if (!tickets || tickets.length === 0) { %>
+
+    <div class="alert alert-info">
+      Keine Ergebnisse gefunden.
+    </div>
+
+  <% } else { %>
+
+    <%
+    const columns = [
+      { label: 'Titel' },
+      { label: 'Status' },
+      { label: 'Bearbeiter' },
+      { label: 'Priorität' }
+    ];
+
+    const row = (t, st) => `
+      <td>
+        ${escapeHtml(t.title || '–')}
+      </td>
+
+      <td>
+        <span class="badge-status ${st.color} sm">
+          ${st.label}
+        </span>
+      </td>
+
+      <td>
+        ${t.assignee_name ? escapeHtml(t.assignee_name) : '-'}
+      </td>
+
+      <td>
+        ${escapeHtml(t.urgency || '–')}
+      </td>
+    `;
+    %>
+
+    <div class="table-responsive shadow-sm rounded">
+      <%- include('../../partials/tables/tasks-table', {
+        tickets,
+        columns,
+        row,
+        ticketStatusLabel
+      }) %>
+    </div>
+
+  <% } %>
+
+</main>

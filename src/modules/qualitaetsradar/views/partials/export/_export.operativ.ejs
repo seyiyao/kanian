@@ -1,0 +1,70 @@
+<% if (includeOperativ) { %>
+
+  <!-- 📈 Zeit -->
+  <div class="chart-section">
+    <h2>
+      <span class="badge bg-info">Zeit</span>
+      Begehungen pro Monat
+    </h2>
+
+    <% if (sessionChartImg) { %>
+      <img src="<%= sessionChartImg %>">
+    <% } else { %>
+      <p>Keine Daten verfügbar.</p>
+    <% } %>
+  </div>
+
+  <!-- 📝 Maßnahmen -->
+  <div class="chart-section">
+    <h2>
+      <span class="badge bg-success">Maßnahmen</span>
+      Übersicht
+    </h2>
+
+    <% if (Array.isArray(massnahmenStats) && massnahmenStats.length > 0) { %>
+      <table>
+        <thead>
+          <tr>
+            <th>Kategorie</th>
+            <th>Offen</th>
+            <th>Erledigt</th>
+            <th>Ø Dauer</th>
+            <th>Überfällig</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% massnahmenStats.forEach(stat => { %>
+            <tr>
+              <td><%= stat.kategorie %></td>
+              <td><%= stat.offene_massnahmen %></td>
+              <td><%= stat.erledigte_massnahmen %></td>
+              <td><%= stat.avg_bearbeitungszeit_tage || "–" %></td>
+              <td><%= stat.overdue > 0 ? stat.overdue : 0 %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } else { %>
+      <p>Keine Maßnahmen-Statistiken verfügbar.</p>
+    <% } %>
+  </div>
+
+  <!-- 📊 Antworten -->
+  <div class="chart-section">
+    <h2>
+      <span class="badge bg-secondary">Antworten</span>
+    </h2>
+
+    <% const safeFragenCharts = Array.isArray(fragenCharts) ? fragenCharts : []; %>
+
+    <% if (safeFragenCharts.length > 0) { %>
+      <% safeFragenCharts.forEach(item => { %>
+        <h3><%= item.kategorie %> – <%= item.frage %></h3>
+        <img src="<%= item.chartImg %>">
+      <% }) %>
+    <% } else { %>
+      <p>Keine Antwortstatistiken verfügbar.</p>
+    <% } %>
+  </div>
+
+<% } %>

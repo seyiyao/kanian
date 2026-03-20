@@ -1,0 +1,68 @@
+<div class="dashboard-card mb-4">
+
+    <form method="POST"
+          action="/qualitaetsradar/management/fragen">
+  
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <input type="hidden" name="pruefbereich_id" value="<%= selectedKategorie %>" />
+  
+      <div class="row g-3">
+  
+        <div class="col-md-6">
+          <label class="form-label">Frage</label>
+          <input type="text"
+                 name="frage"
+                 class="form-control"
+                 required />
+        </div>
+  
+        <div class="col-md-6">
+          <label class="form-label">Antwortset</label>
+          <select name="answer_set_key"
+                  class="form-select"
+                  required>
+  
+            <option value="" disabled selected>
+              -- Antwortset wählen --
+            </option>
+  
+            <% antwortsets.forEach(set => { %>
+              <option value="<%= set.key %>">
+                <%= set.label %> (v<%= set.version %>)
+              </option>
+            <% }) %>
+  
+          </select>
+        </div>
+  
+        <div class="col-md-12">
+          <label class="form-label">Beschreibung (optional)</label>
+          <input type="text"
+                 name="beschreibung"
+                 class="form-control" />
+        </div>
+  
+        <div class="col-md-2 form-check mt-4">
+          <input type="checkbox"
+                 name="pflichtfeld"
+                 value="1"
+                 class="form-check-input"
+                 id="pflichtfeldCreate">
+          <label class="form-check-label"
+                 for="pflichtfeldCreate">
+            Pflichtfeld
+          </label>
+        </div>
+  
+        <div class="col-md-12">
+          <button type="submit"
+                  class="btn btn-primary">
+            <i class="fa fa-plus"></i> Frage hinzufügen
+          </button>
+        </div>
+  
+      </div>
+  
+    </form>
+  
+  </div>

@@ -1,0 +1,55 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:prettier/recommended"
+  ],
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+  "plugins": ["import"],
+  "rules": {
+    "no-unused-vars": "warn",
+    "no-console": "off",
+    "quotes": ["warn", "single"],
+    "semi": ["warn", "always"],
+    "import/no-unresolved": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/core/**/*", "app-core/**/*"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              "@tenant/*",
+              "../tenant/*",
+              "../../tenant/*"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/tenant/**/*", "app-tenant/**/*"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              "@core/*",
+              "../core/*",
+              "../../core/*"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

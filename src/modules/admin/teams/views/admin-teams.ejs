@@ -1,0 +1,108 @@
+<% layout = 'admin-layout' %>
+<% title = '🏷️ Teams verwalten' %>
+
+<div class="container mt-4">
+
+<h1>🏷️ Teams</h1>
+
+<button
+class="btn btn-primary mb-4"
+data-drawer-url="/admin/teams/create/drawer">
+
+➕ Team erstellen
+
+</button>
+
+<% if (message) { %>
+
+<div class="alert alert-<%= message.type %>">
+<%- message.text %>
+</div>
+
+<% } %>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+<th>Teamname</th>
+<th>Zugewiesene Rollen</th>
+<th style="width:260px">Aktionen</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<% if (teams && teams.length) { %>
+
+<% teams.forEach(t => { %>
+
+<tr>
+
+<td>
+<strong><%= t.name %></strong>
+</td>
+
+<td>
+<%= t.roles && t.roles.length ? t.roles.join(', ') : '-' %>
+</td>
+
+<td>
+
+<button
+class="btn btn-sm btn-warning"
+data-drawer-url="/admin/teams/<%= t.id %>/roles/drawer">
+
+✏️ Rollen
+
+</button>
+
+<button
+class="btn btn-sm btn-info"
+data-drawer-url="/admin/teams/<%= t.id %>/members/drawer">
+
+👥 Mitglieder
+
+</button>
+
+<form
+method="POST"
+action="/admin/teams/<%= t.id %>"
+style="display:inline;">
+
+<input type="hidden" name="_method" value="DELETE">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+<button
+class="btn btn-sm btn-danger"
+onclick="return confirm('Team wirklich löschen?')">
+
+🗑️ Löschen
+
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+<% } else { %>
+
+<tr>
+<td colspan="3">
+Keine Teams vorhanden.
+</td>
+</tr>
+
+<% } %>
+
+</tbody>
+
+</table>
+
+</div>

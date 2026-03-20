@@ -1,0 +1,78 @@
+.flash {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  margin-bottom: var(--space-md);
+  box-shadow: var(--elevation-low);
+  transition: opacity var(--duration-fast), transform var(--duration-fast);
+
+  &.fade-out {
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+  }
+
+  .icon {
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .btn-close {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+    line-height: 1;
+    transition: color var(--duration-fast);
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+}
+
+/* Flash-Varianten */
+
+.flash.success {
+  background-color: var(--flash-success-bg);
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.flash.error {
+  background-color: var(--flash-error-bg);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.flash.warning {
+  background-color: #fff8e1;
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+.flash.info {
+  background-color: #e8f4fa;
+  color: var(--info);
+  border-color: var(--info);
+}
+
+/* Optional: Kompakte Variante */
+
+.flash.compact {
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+}

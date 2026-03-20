@@ -1,0 +1,174 @@
+<%
+  /* =====================================================
+     ENTERPRISE SAFE DEFAULTS
+  ===================================================== */
+
+  const path = currentPath || '';
+  const userSafe = user || {};
+  const scopeSafe = scope || {};
+  const scopeType = scopeSafe.type || null;
+  const q = query || {};
+
+  const targetRole = userSafe.targetRole || null;
+
+  const qualitaetsradarFilterKeys = ['status', 'kategorie', 'from', 'to'];
+  const tasksFilterKeys = ['status', 'urgency', 'team'];
+
+  const hasQualitaetsradarFilter =
+    qualitaetsradarFilterKeys.some(key => q[key]);
+
+  const hasTasksFilter =
+    tasksFilterKeys.some(key => q[key]);
+
+  const isActive = (exactPath) =>
+    path === exactPath ? 'active' : '';
+
+    // ✅ ENTERPRISE: klare Rollenlogik
+    const isQMB = userSafe?.begehungen?.role === 'qmb';
+    
+    // 🔒 Safe Defaults
+    const issueCountSafe = typeof issueCount !== 'undefined' ? issueCount : 0;
+    %>
+
+<!-- =====================================================
+     QUALITÄTSRADAR SUBNAV
+===================================================== -->
+
+<% if (context === 'qualitaetsradar') { %>
+
+  <div class="module-subnav">
+
+    <a href="/qualitaetsradar/actions/grouped"
+       class="<%= isActive('/qualitaetsradar/actions/grouped') %>">
+      Maßnahmensvorschläge
+    </a>
+
+    <a href="/qualitaetsradar/actions/freigegeben"
+       class="<%= (!hasQualitaetsradarFilter && path === '/qualitaetsradar/actions/freigegeben') ? 'active' : '' %>">
+      Freigegebene Maßnahmen
+    </a>
+
+    <a href="/qualitaetsradar/completed"
+       class="<%= isActive('/qualitaetsradar/completed') %>">
+      Sitzungen
+    </a>
+
+    <a href="/qualitaetsradar/stats"
+       class="<%= isActive('/qualitaetsradar/stats') %>">
+      Statistiken
+    </a>
+
+    <span class="divider"></span>
+
+    <!-- ❓ Fragen → für ALLE sichtbar -->
+    <a href="/qualitaetsradar/management/fragen"
+       class="<%= isActive('/qualitaetsradar/management/fragen') %>">
+      Fragen
+    </a>
+    
+<!-- 🔒 Nur QMB -->
+<% if (isQMB) { %>
+
+  <a href="/qualitaetsradar/management/templates"
+     class="<%= isActive('/qualitaetsradar/management/templates') %>">
+    Templates
+  </a>
+
+  <a href="/qualitaetsradar/management/pruefbereiche"
+     class="<%= isActive('/qualitaetsradar/management/pruefbereiche') %>">
+    Prüfbereiche
+  </a>
+
+  <!-- 🆕 Probleme -->
+  <a href="/qualitaetsradar/management/issues"
+     class="<%= isActive('/qualitaetsradar/management/issues') %>">
+    ⚠️ Probleme
+    <% if (issueCountSafe > 0) { %>
+      <span class="badge bg-danger ms-1"><%= issueCountSafe %></span>
+    <% } %>  </a>
+
+<% } %>
+    
+    <!-- ▶️ Durchführung (alle) -->
+    <a href="/qualitaetsradar/form/start"
+       class="subnav-cta <%= isActive('/qualitaetsradar/form/start') %>">
+      ➕ Neue Begehung
+    </a>
+
+  </div>
+
+<% } %>
+
+<!-- =====================================================
+     TASKS SUBNAV
+===================================================== -->
+
+<% if (context === 'tasks') { %>
+
+  <div class="module-subnav">
+
+    <%
+      const myStatuses = [
+        { key: '', label: 'Alle' },
+        { key: 'open', label: 'Offen' },
+        { key: 'overdue', label: 'Überfällig' },
+        { key: 'week', label: 'Diese Woche' },
+        { key: 'closed', label: 'Abgeschlossen' }
+      ];
+
+      const isMyActive = path.startsWith('/tasks/my');
+    %>
+
+    <!-- Meine Aufgaben -->
+    <div class="subnav-dropdown <%= isMyActive ? 'active' : '' %>">
+
+      <a href="/tasks/my" class="subnav-link">
+        Meine
+      </a>
+
+      <div class="subnav-dropdown-menu">
+
+        <% myStatuses.forEach(s => { %>
+
+          <a href="/tasks/my<%= s.key ? '?status=' + s.key : '' %>"
+             class="<%= q.status === s.key || (!q.status && s.key === '') ? 'active' : '' %>">
+            <%= s.label %>
+          </a>
+
+        <% }) %>
+
+      </div>
+
+    </div>
+
+    <!-- Team -->
+    <a href="/tasks/team"
+       class="<%= isActive('/tasks/team') %>">
+      Team
+    </a>
+
+    <!-- Alle -->
+    <% if (scopeType === 'tenant') { %>
+      <a href="/tasks/list"
+         class="<%= (!hasTasksFilter && path === '/tasks/list') ? 'active' : '' %>">
+        Alle
+      </a>
+    <% } %>
+
+    <!-- Kanban -->
+    <% if (targetRole !== 'employee') { %>
+      <a href="/tasks/kanban"
+         class="<%= isActive('/tasks/kanban') %>">
+        Kanban
+      </a>
+    <% } %>
+
+    <!-- Neu -->
+    <a href="/tasks/new"
+       class="<%= isActive('/tasks/new') %> subnav-cta">
+      ➕ Neue Aufgabe
+    </a>
+
+  </div>
+
+<% } %>

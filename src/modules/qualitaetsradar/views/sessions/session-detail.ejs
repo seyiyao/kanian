@@ -1,0 +1,88 @@
+<% layout = 'layout' %>
+<% title = title || 'Sitzung' %>
+
+<div class="container mt-4">
+
+  <!-- 🔷 Workspace Header (Objekt) -->
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">
+        Begehung vom <%= new Date(session.durchfuehrung).toLocaleDateString('de-DE') %>
+      </h1>
+      <div class="workspace-subtitle">
+        <%= session.kategorie_titel %>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <% if (hasPermission('begehungen.read.export')) { %>
+        <a href="/qualitaetsradar/export/audit/session/<%= session.uuid %>/pdf"
+          class="btn btn-outline-danger btn-sm">
+         PDF Export
+       </a>
+
+      <% } %>
+    </div>
+  </div>
+
+
+  <div class="dashboard-card mt-4">
+
+    <% if (!antworten || antworten.length === 0) { %>
+
+      <div class="alert alert-info">
+        Keine Antworten vorhanden.
+      </div>
+
+    <% } else { %>
+
+      <% antworten.forEach(a => { %>
+
+        <div class="mb-4">
+
+          <div class="fw-bold">
+            <%= a.frage %>
+          </div>
+
+          <div class="mt-1">
+
+            <% if (a.antwort) { %>
+
+              <% if ((a.antwort_component || '').toLowerCase() === 'checkboxgroup' && Array.isArray(a.antwort)) { %>
+
+                <% a.antwort.forEach(val => { %>
+                  <span class="badge bg-primary me-1">
+                    <%= mapAnswer(val) %>
+                  </span>
+                <% }) %>
+
+              <% } else { %>
+
+                <span class="badge bg-secondary">
+                  <%= mapAnswer(a.antwort) %>
+                </span>
+
+              <% } %>
+
+            <% } else { %>
+              <span class="badge bg-secondary">—</span>
+            <% } %>
+
+          </div>
+
+          <% if (a.kommentar) { %>
+            <div class="text-muted small mt-1">
+              <i class="fa fa-comment-alt me-1"></i>
+              <%= a.kommentar %>
+            </div>
+          <% } %>
+
+        </div>
+
+      <% }) %>
+
+    <% } %>
+
+  </div>
+
+</div>

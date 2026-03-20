@@ -1,0 +1,23 @@
+<head>
+
+  <meta charset="UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title><%= title || "Core Platform" %></title>
+  
+  <% if (csrfToken) { %>
+  <meta name="csrf-token" content="<%= csrfToken %>">
+  <% } %>
+  
+  
+  <!-- CORE UI CSS (isoliert vom Tenant Admin) -->
+  
+  <link rel="stylesheet" href="/css/core/core.css">
+  
+  
+  <!-- Vendor -->
+  
+  <script nonce="<%= cspNonce %>" src="/vendor/bootstrap.bundle.min.js" defer></script>
+  
+  </head>

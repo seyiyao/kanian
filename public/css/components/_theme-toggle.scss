@@ -1,0 +1,40 @@
+/* 🌗 Theme Toggle – zentrale, einzige Basis-Definition */
+
+/* Light + Default */
+.btn-theme-toggle {
+  display: flex !important;                 /* immer sichtbar */
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface, #f9f9f9);
+  border: 2px solid var(--toggle-border, #ccc);
+  color: var(--toggle-color, #333);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s;
+
+  &:hover {
+    background: var(--surface-alt, #eee);
+    transform: scale(1.05);
+    box-shadow: 0 0 0 2px var(--primary-color, #0058e2);
+  }
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--primary-color, #0058e2);
+  }
+}
+
+/* Dark Mode – zentrale Overrides */
+html.dark .btn-theme-toggle {
+  background: #334155;
+  color: #f8fafc;
+  border-color: #475569;
+
+  &:hover {
+    box-shadow: 0 0 0 2px #38bdf8;
+  }
+}

@@ -1,0 +1,164 @@
+<%
+  const isAdmin =
+    user &&
+    (user.role === 'superadmin' ||
+     user.permissions?.some(p => p.startsWith('admin.')));
+%>
+
+<header class="main-header" role="banner">
+  <div class="header-top-row">
+
+    <% if (user) { %>
+
+      <!-- ☰ Sidebar Toggle -->
+      <button
+        id="sidebarToggle"
+        class="sidebar-toggle"
+        aria-label="Navigation umschalten"
+        type="button"
+      >
+        <i class="fas fa-bars"></i>
+      </button>
+
+    <% } %>
+
+    <!-- 🏷️ Logo -->
+    <a
+      href="<%= isAdmin ? '/admin' : '/dashboard' %>"
+      class="logo"
+      aria-label="Kanian Startseite"
+    >
+      <img
+        src="<%= typeof logoUrl !== 'undefined' ? logoUrl : '/logo/kanian-logo.png' %>"
+        alt="Kanian"
+        loading="eager"
+      />
+    </a>
+
+    <% if (user) { %>
+
+<!-- 🔍 Globale Suche -->
+<form action="/search" method="GET" class="global-search">
+  <div class="search-wrapper">
+    <input
+      type="text"
+      name="q"
+      placeholder="Suchen… (Ctrl + K)"
+      class="search-input"
+      autocomplete="off"
+    />
+    <span class="search-shortcut">⌘K</span>
+  </div>
+</form>
+
+
+      <nav class="header-right" aria-label="Systemnavigation">
+
+        <div class="user-buttons">
+
+<!-- ➕ Quick Create -->
+<div class="dropdown">
+  <button type="button" class="dropdown__button btn btn-primary">
+    + Neu ▾
+  </button>
+
+  <div class="dropdown__content">
+
+    <!-- 🗂 Neue Aufgabe (IMMER verfügbar) -->
+    <a href="/tasks/new" class="dropdown__item">
+      🗂 Neue Aufgabe
+    </a>
+  
+    <!-- 📋 Neue Begehung (nur wenn Modul erlaubt) -->
+    <% if (user.begehungen?.role === 'qmb' || user.begehungen?.role === 'expert') { %>
+      <a href="/qualitaetsradar/form/start" class="dropdown__item">
+        📋 Neue Begehung
+      </a>
+    <% } %>
+  
+  </div>
+  
+</div>
+
+
+          <!-- 🔔 Benachrichtigungen -->
+          <div class="dropdown notif-dropdown">
+            <button
+              type="button"
+              class="dropdown__button"
+              title="Benachrichtigungen"
+            >
+              🔔 <span id="notifBadge" class="badge bg-danger">0</span>
+            </button>
+
+            <div class="dropdown__content">
+              <span class="dropdown__item text-muted">
+                Keine neuen Benachrichtigungen
+              </span>
+              <div class="dropdown__divider"></div>
+              <a href="/notifications/all" class="dropdown__item">
+                Verlauf anzeigen
+              </a>
+            </div>
+          </div>
+
+          <!-- 📊 Report -->
+          <a href="/api/v1/reports/mdk" class="btn btn-outline-primary">
+            📊 MDK-Report
+          </a>
+
+          <!-- 👤 Konto -->
+          <div class="dropdown">
+            <button type="button" class="dropdown__button">
+              Mein Konto ▾
+            </button>
+
+            <div class="dropdown__content">
+              <a href="/profil" class="dropdown__item">Profil</a>
+
+              <% if (user.permissions?.includes('admin.panel.view') &&
+                     user.permissions?.includes('auditlogs.view')) { %>
+                <a href="/admin/audit/audit-log" class="dropdown__item">
+                  Audit-Log
+                </a>
+              <% } %>
+
+              <a href="/profil/zertifikate" class="dropdown__item">
+                Zertifikate
+              </a>
+
+              <form action="/logout" method="POST" class="dropdown__form">
+
+                <% if (typeof csrfToken !== 'undefined' && csrfToken) { %>
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <% } %>
+                <button type="submit" class="dropdown__logout">
+                  Abmelden
+                </button>
+              </form>
+              
+            </div>
+          </div>
+
+          <!-- 🌙 Theme Toggle -->
+          <button
+            id="toggle-theme"
+            class="btn-theme-toggle"
+            title="Dark Mode"
+            aria-label="Dark Mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+
+        </div>
+      </nav>
+
+    <% } %>
+
+  </div>
+
+  <div class="header-lines-container" aria-hidden="true">
+    <div class="line-top"></div>
+    <div class="line-bottom"></div>
+  </div>
+</header>

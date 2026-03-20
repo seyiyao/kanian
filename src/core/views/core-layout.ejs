@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<%- include('./partials/core-head', {
+  title: typeof title !== 'undefined' ? title : 'Core Platform',
+  csrfToken: typeof csrfToken !== 'undefined' ? csrfToken : null,
+  cspNonce: typeof cspNonce !== 'undefined' ? cspNonce : ''
+}) %>
+
+<body class="core-app">
+
+<%- include('./partials/core-header', {
+  coreUser,
+  csrfToken: typeof csrfToken !== 'undefined' ? csrfToken : null
+}) %>
+
+<main class="core-container">
+
+  <div class="core-cockpit-grid">
+
+    <%- body %>
+
+  </div>
+
+</main>
+
+<%- include('./partials/core-flash') %>
+
+<%- include('./partials/core-footer', {
+  cspNonce: typeof cspNonce !== 'undefined' ? cspNonce : ''
+}) %>
+</body>
+</html>

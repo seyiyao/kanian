@@ -1,0 +1,112 @@
+<% layout = 'layout' %>
+<% title = 'Probleme (Governance)' %>
+
+<div class="container mt-4">
+
+  <!-- 🔷 Header -->
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">Probleme</h1>
+      <div class="workspace-subtitle">
+        Gemeldete Probleme aus Begehungen (QMB Übersicht)
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔶 Tabelle -->
+  <div class="dashboard-card mt-4">
+
+    <% if (!issues || issues.length === 0) { %>
+
+      <div class="text-center py-5 text-muted">
+        ✅ Keine offenen Probleme vorhanden
+      </div>
+
+    <% } else { %>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+
+          <thead>
+            <tr>
+              <th>Frage</th>
+              <th>Beschreibung</th>
+              <th>Status</th>
+              <th>Gemeldet am</th>
+              <th class="text-end">Aktion</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <% issues.forEach(i => { %>
+
+              <tr>
+
+                <!-- 🧩 Frage -->
+                <td>
+                  <strong><%= i.frage_titel || '—' %></strong>
+                </td>
+
+                <!-- 💬 Nachricht -->
+                <td style="max-width: 400px;">
+                  <%= i.message %>
+                </td>
+
+                <!-- 🚦 Status -->
+                <td>
+                  <span class="badge 
+                    <%= i.status === 'open' ? 'bg-danger' : 'bg-success' %>">
+                    <%= i.status %>
+                  </span>
+                </td>
+
+                <!-- 📅 Datum -->
+                <td>
+                  <%= new Date(i.created_at).toLocaleString('de-DE') %>
+                </td>
+
+                <!-- ⚙️ Aktion -->
+                <td class="text-end">
+
+                  <% if (i.status === 'open') { %>
+
+                    <form method="POST"
+                          action="/qualitaetsradar/management/issues/<%= i.id %>/resolve"
+                          style="display:inline;">
+
+                      <!-- Falls CSRF aktiv -->
+                      <% if (typeof csrfToken !== 'undefined') { %>
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                      <% } %>
+
+                      <button class="btn btn-sm btn-success">
+                        ✔️ Lösen
+                      </button>
+
+                    </form>
+
+                  <% } else { %>
+
+                    <span class="text-muted small">
+                      ✔️ erledigt
+                    </span>
+
+                  <% } %>
+
+                </td>
+
+              </tr>
+
+            <% }) %>
+
+          </tbody>
+
+        </table>
+      </div>
+
+    <% } %>
+
+  </div>
+
+</div>

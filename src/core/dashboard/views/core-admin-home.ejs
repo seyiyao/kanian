@@ -1,0 +1,123 @@
+<% layout = 'core-layout' %>
+<% title = "Platform Cockpit" %>
+
+<div class="core-cockpit">
+
+<header class="core-cockpit-header">
+
+<h1>Platform Cockpit</h1>
+
+<p class="info-text">
+Plattformverwaltung und Systemkontrolle
+</p>
+
+</header>
+
+
+<!-- KPI ROW -->
+
+<section class="core-kpis">
+
+<div class="core-kpi">
+
+<span class="kpi-label">
+Tenants
+</span>
+
+<span class="kpi-value">
+<%= metrics?.tenantCount || 0 %>
+</span>
+
+</div>
+
+
+<div class="core-kpi">
+
+<span class="kpi-label">
+Core Users
+</span>
+
+<span class="kpi-value">
+<%= metrics?.coreUserCount || 0 %>
+</span>
+
+</div>
+
+
+<div class="core-kpi">
+
+<span class="kpi-label">
+Setup Tokens
+</span>
+
+<span class="kpi-value">
+<%= metrics?.setupTokenCount || 0 %>
+</span>
+
+</div>
+
+</section>
+
+
+
+<!-- PANELS -->
+
+<div class="core-panels-grid">
+
+
+<section class="core-panel">
+
+<header>
+<h3>Tenants</h3>
+</header>
+
+<a href="/core/admin/tenants" class="core-action">
+Tenant Verwaltung
+</a>
+
+<a href="/core/admin/setup-tokens" class="core-action">
+Setup Tokens
+</a>
+
+</section>
+
+
+
+<section class="core-panel">
+
+<header>
+<h3>Security</h3>
+</header>
+
+<a href="/core/admin/audit-log" class="core-action">
+Platform Audit
+</a>
+
+<a href="/core/admin/core-users" class="core-action">
+Core Users
+</a>
+
+</section>
+
+
+
+<section class="core-panel">
+
+<header>
+<h3>System</h3>
+</header>
+
+<a href="/core/admin/system-health" class="core-action">
+System Health
+</a>
+
+<a href="/core/admin/logs" class="core-action">
+Platform Logs
+</a>
+
+</section>
+
+
+</div>
+
+</div>

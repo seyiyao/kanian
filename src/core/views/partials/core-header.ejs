@@ -1,0 +1,61 @@
+<header class="core-header">
+
+  <!-- Logo -->
+  <a href="/core/admin" class="core-logo">
+    <img src="/logo/kanian-logo.png" alt="Kanian">
+  </a>
+
+  <% if (coreUser) { %>
+
+  <nav class="core-nav">
+
+    <!-- Dashboard -->
+    <a href="/core/admin">
+      Dashboard
+    </a>
+
+    <!-- Tenants -->
+    <a href="/core/admin/tenants">
+      Tenants
+    </a>
+
+    <!-- Setup / Provisioning -->
+    <a href="/core/admin/setup-tokens">
+      Setup
+    </a>
+
+    <!-- Audit -->
+    <a href="/core/admin/audit-log">
+      Audit
+    </a>
+
+    <!-- Security -->
+    <a href="/core/admin/core-users">
+      Security
+    </a>
+
+    <!-- System -->
+    <a href="/core/admin/system-health">
+      System
+    </a>
+
+    <!-- Logout -->
+    <form action="/core/logout" method="POST" class="core-logout-form">
+
+      <input
+        type="hidden"
+        name="_csrf"
+        value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>"
+      >
+
+      <button type="submit" class="core-logout-btn">
+        Logout
+      </button>
+
+    </form>
+
+  </nav>
+
+  <% } %>
+
+</header>

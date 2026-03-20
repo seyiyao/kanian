@@ -1,0 +1,25 @@
+<% layout = 'layout' %>
+<% title = '2FA einrichten – Kanian' %>
+<% bodyClass = 'twofa-page' %>
+
+<div class="auth-left">  <div class="auth-right">
+    <form class="auth-form" method="POST" action="/2fa/setup">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <h2>2-Faktor-Authentifizierung</h2>
+      <% if (error) { %>
+        <div class="flash error"><%= error %></div>
+      <% } %>
+
+      <p>Scanne diesen QR-Code mit deiner Authenticator-App:</p>
+      <img src="<%= qrDataURL %>" alt="QR Code" />
+
+      <p>Oder gib den Schlüssel manuell ein:</p>
+      <code><%= secret %></code>
+
+      <p>Dann gib den aktuellen 6-stelligen Code ein:</p>
+      <input type="text" name="code" maxlength="6" required placeholder="123456" />
+      <button type="submit">Aktivieren</button>
+    </form>
+  </div>
+</div>

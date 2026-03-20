@@ -1,0 +1,46 @@
+<% layout = 'layout' %>
+<% title = 'Frage-Versionen' %>
+
+<div class="container mt-4">
+
+  <!-- 🔷 Workspace Header (Objekt-Ebene) -->
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">
+        Versionen der Frage
+      </h1>
+      <div class="workspace-subtitle">
+        <%= frage.frage %>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="dashboard-card mt-4">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th>Version</th>
+          <th>Daten</th>
+          <th>Erstellt von</th>
+          <th>Datum</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% versionen.forEach(v => { %>
+          <tr>
+            <td><strong>v<%= v.version_nr %></strong></td>
+            <td>
+              <pre class="mb-0 small">
+<%= JSON.stringify(v.daten, null, 2) %>
+              </pre>
+            </td>
+            <td><%= v.erstellt_von || '-' %></td>
+            <td><%= v.erstellt_am %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+</div>

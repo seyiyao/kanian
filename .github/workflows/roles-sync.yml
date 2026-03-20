@@ -1,0 +1,45 @@
+name: Sync Roles & Permissions
+
+on:
+  push:
+    paths:
+      - 'docs/permissions.yaml'
+      - 'docs/roles.yaml'
+
+jobs:
+  sync-roles-permissions:
+    runs-on: ubuntu-latest
+    env:
+      DB_USER: ${{ secrets.DB_USER }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      DB_HOST: ${{ secrets.DB_HOST }}
+      CORE_DB: ${{ secrets.CORE_DB }}
+      PGSSLMODE: 'require'
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Node.js + deps
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - run: npm ci
+
+      - name: Backup rollenrechte-enterprise.yaml
+        run: node tools/permissions/backup-yaml.mjs
+
+      - name: Sync YAML to all Tenants
+        run: node tools/permissions/sync-yaml-multi-tenant.mjs
+
+      - name: Export Roles & Permissions CSV
+        run: node tools/roles/export-roles-csv.mjs
+
+      - name: Commit Export CSV
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "ci@sanovia.local"
+          git add export/rollen_berechtigungen_export.csv
+          git commit -m "📤 Auto-Export Rollen/Berechtigungen"
+          git push
+        continue-on-error: true  # Nicht blockieren bei „Nothing to commit“

@@ -1,0 +1,31 @@
+<div class="app-card">
+  <div class="app-card-header">
+    Trends (letzte 30 Tage)
+  </div>
+  <div class="app-card-body">
+
+  
+      <% if (!trends) { %>
+        <p class="text-muted">Keine Trenddaten verfügbar.</p>
+      <% } else { %>
+  
+        <div class="engine-metric">
+          <span>Neue Tickets</span>
+          <strong><%= trends?.ticketsCreated || 0 %></strong>
+        </div>
+  
+        <div class="engine-metric">
+          <span>Abgeschlossene Tickets</span>
+          <strong><%= trends?.ticketsClosed || 0 %></strong>
+        </div>
+  
+        <div class="engine-metric">
+          <span>Neue Maßnahmen</span>
+          <strong><%= trends?.massnahmenCreated || 0 %></strong>
+        </div>
+  
+      <% } %>
+  
+    </div>
+  </div>
+  

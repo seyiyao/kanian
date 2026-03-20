@@ -1,0 +1,68 @@
+{
+    "Pflegehilfskraft": [],
+    "Pflegefachkraft": [],
+    "Azubi/FSJ/Praktikant": [],
+    "Praxisanleitung": [],
+    "Wohnbereichsleitung": [],
+    "Stellvertretende PDL": ["Wohnbereichsleitung"],
+    "PDL": ["Wohnbereichsleitung", "Stellvertretende PDL"],
+    "Einrichtungsleitung": ["Wohnbereichsleitung", "Stellvertretende PDL", "PDL"],
+    "QMB": ["Wohnbereichsleitung", "Stellvertretende PDL", "PDL", "Einrichtungsleitung"],
+    "Geschäftsführer": ["Wohnbereichsleitung", "Stellvertretende PDL", "PDL", "Einrichtungsleitung", "QMB"],
+  
+    "Reinigungskraft": [],
+    "Wäschereimitarbeiter": [],
+    "Küchenhilfe": [],
+  
+    "Reinigungsleitung": ["Reinigungskraft"],
+    "Wäschereileitung": ["Wäschereimitarbeiter"],
+    "Küchenleitung": ["Küchenhilfe"],
+  
+    "Hauswirtschaftsleitung": [
+      "Reinigungskraft",
+      "Reinigungsleitung",
+      "Wäschereimitarbeiter",
+      "Wäschereileitung",
+      "Küchenhilfe",
+      "Küchenleitung"
+    ],
+  
+    "Haustechniker": [],
+    "Technische Leitung": ["Haustechniker"],
+  
+    "Soziale Betreuung": [],
+    "Sozialdienstleitung": ["Soziale Betreuung"],
+  
+    "Sicherheitsbeauftragte": [],
+    "Brandschutzbeauftragte": [],
+    "Hygienebeauftragte": [],
+  
+    "Verwaltung": [],
+    "Ehrenamtliche": [],
+    "Externe Therapeuten": [],
+    "Externe Prüfer (Nur-Lesen)": [],
+    "Datenschutzbeauftragte": [],
+  
+    "Admin": [
+      "Einrichtungsleitung",
+      "PDL",
+      "QMB",
+      "Technische Leitung",
+      "Hauswirtschaftsleitung"
+    ],
+  
+    "Superadmin": [
+      "Admin",
+      "Einrichtungsleitung",
+      "PDL",
+      "QMB",
+      "Technische Leitung",
+      "Hauswirtschaftsleitung",
+      "Sozialdienstleitung",
+      "Reinigungsleitung",
+      "Wäschereileitung",
+      "Küchenleitung",
+      "Datenschutzbeauftragte"
+    ]
+  }
+  

@@ -1,0 +1,193 @@
+/* ======================================================
+   CORE AUDIT LOG PAGE
+   Platform Domain
+====================================================== */
+
+.core-audit-log-page {
+
+    width: 100%;
+    max-width: 1300px;
+  
+    margin: 0 auto;
+  
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Header
+  -------------------------------------------------- */
+  
+  .core-page-header {
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+  }
+  
+  .core-page-title {
+  
+    font-size: 1.5rem;
+    font-weight: 600;
+  
+    margin: 0;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Toolbar
+  -------------------------------------------------- */
+  
+  .core-audit-toolbar {
+  
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+  }
+  
+  .core-audit-filters {
+  
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  
+  }
+  
+  .core-label {
+  
+    font-weight: 500;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Table Container
+  -------------------------------------------------- */
+  
+  .core-audit-table-container {
+  
+    background: #ffffff;
+  
+    border-radius: 10px;
+  
+    border: 1px solid rgba(0,0,0,0.06);
+  
+    padding: 18px;
+  
+    overflow-x: auto;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Table
+  -------------------------------------------------- */
+  
+  .core-table {
+  
+    width: 100%;
+  
+    border-collapse: collapse;
+  
+    font-size: 0.9rem;
+  
+  }
+  
+  .core-table th {
+  
+    text-align: left;
+  
+    font-weight: 600;
+  
+    padding: 10px;
+  
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  
+  }
+  
+  .core-table td {
+  
+    padding: 10px;
+  
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Hover
+  -------------------------------------------------- */
+  
+  .core-table tbody tr:hover {
+  
+    background: #f7f9fc;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Action Badge
+  -------------------------------------------------- */
+  
+  .core-action-badge {
+  
+    display: inline-block;
+  
+    font-size: 0.75rem;
+  
+    padding: 4px 8px;
+  
+    border-radius: 6px;
+  
+    background: #eef2f7;
+  
+    color: #1f3b63;
+  
+    font-weight: 500;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Pagination
+  -------------------------------------------------- */
+  
+  .core-pagination {
+  
+    margin-top: 20px;
+  
+    display: flex;
+  
+    justify-content: center;
+  
+    gap: 8px;
+  
+  }
+  
+  .core-page-btn {
+  
+    border: 1px solid rgba(0,0,0,0.1);
+  
+    background: white;
+  
+    padding: 6px 12px;
+  
+    border-radius: 6px;
+  
+    cursor: pointer;
+  
+  }
+  
+  .core-page-btn.active {
+  
+    background: #1f3b63;
+  
+    color: white;
+  
+  }

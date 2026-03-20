@@ -1,0 +1,93 @@
+// =======================================================
+// 🎨 Kanian Stylesheet (Bootstrap + Custom SCSS)
+// =======================================================
+
+
+// =======================================================
+// 1️⃣ DESIGN TOKENS (globale Rohwerte)
+// =======================================================
+
+@use 'tokens/design-tokens' as *;
+
+
+// =======================================================
+// 2️⃣ SEMANTIC TOKENS (Usage Layer)
+// =======================================================
+
+@use 'tokens/semantic-tokens' as *;
+
+
+// =======================================================
+// 3️⃣ Bootstrap Basis
+// =======================================================
+
+// Base Variablen zuerst, damit Bootstrap sie übernehmen kann
+@use 'base/variables' as *;
+
+// Dann Bootstrap laden
+@use "bootstrap/scss/bootstrap" as *;
+
+
+// =======================================================
+// 4️⃣ Eigene Basis-Definitionen
+// =======================================================
+
+@use 'base/typography' as *;
+
+
+// =======================================================
+// 5️⃣ Layout
+// =======================================================
+
+@use 'layout/footer' as *;
+@use 'layout/sidebar' as *;
+
+
+// =======================================================
+// 6️⃣ Komponenten
+// =======================================================
+
+@use 'components/header-layout' as *;
+@use 'components/userbar' as *;
+@use 'components/dropdown' as *;
+@use 'components/theme-toggle' as *;
+@use 'components/button' as *;
+@use 'components/card' as *;
+@use 'components/flash' as *;
+@use 'components/form' as *;
+@use 'components/form-fields' as *;
+@use 'components/table-material' as *;
+@use 'components/cleaning-form' as *;
+@use 'components/lagerorte' as *;
+@use 'components/subbereiche-zuweisung' as *;
+@use 'components/antwort-block' as *;
+@use 'components/tables' as *;
+@use 'components/badges' as *;
+@use 'components/cases-detail' as *;
+@use 'components/table-universal' as *;
+@use 'components/module-subnav' as *;
+@use 'components/drawer' as *;
+
+// =======================================================
+// 7️⃣ Seiten
+// =======================================================
+
+@use 'pages/auth' as *;
+@use 'pages/dashboard-layout' as *;
+@use 'pages/tickets-list' as *;
+@use 'pages/kanban' as *;
+@use 'pages/module-dashboard' as *;
+@use 'pages/qualitaetsradar-stats' as *; 
+
+// =======================================================
+// 8️⃣ Utilities
+// =======================================================
+
+@use 'utilities/media' as *;
+
+
+// =======================================================
+// 9️⃣ Dark Mode (IMMER GANZ ZULETZT)
+// =======================================================
+
+@use 'base/dark-mode' as *;

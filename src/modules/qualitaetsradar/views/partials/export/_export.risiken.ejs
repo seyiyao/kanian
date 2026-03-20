@@ -1,0 +1,69 @@
+<% if (includeRisiken && Array.isArray(themeRisks) && themeRisks.length > 0) { %>
+
+    <div class="chart-section">
+      <h2>
+        <span class="badge bg-danger">Top-Risiken</span>
+        Strategische Themen
+      </h2>
+  
+      <table>
+        <thead>
+          <tr>
+            <th>Thema</th>
+            <th>Negativquote</th>
+            <th>Trend</th>
+            <th>Offen</th>
+            <th>Überfällig</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% themeRisks
+               .sort((a,b)=>b.trendDelta-a.trendDelta)
+               .slice(0,5)
+               .forEach(risk => { %>
+            <tr>
+              <td><%= risk.theme %></td>
+              <td><%= risk.negativquoteAktuell %> %</td>
+              <td><%= risk.trendDelta %> %</td>
+              <td><%= risk.offeneMassnahmen %></td>
+              <td><%= risk.ueberfaelligeMassnahmen %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  
+  <% } %>
+  
+  
+  <% if (includeRisiken && Array.isArray(repeatRisks) && repeatRisks.length > 0) { %>
+  
+    <div class="chart-section">
+      <h2>
+        <span class="badge bg-secondary">Systemisch</span>
+        Wiederkehrende Kernprobleme
+      </h2>
+  
+      <table>
+        <thead>
+          <tr>
+            <th>Frage</th>
+            <th>Prüfbereich</th>
+            <th>Thema</th>
+            <th>Wiederholungen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% repeatRisks.slice(0,5).forEach(risk => { %>
+            <tr>
+              <td><%= risk.frageTitel %></td>
+              <td><%= risk.pruefbereich || '-' %></td>
+              <td><%= risk.theme || '-' %></td>
+              <td><%= risk.anzahl %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  
+  <% } %>

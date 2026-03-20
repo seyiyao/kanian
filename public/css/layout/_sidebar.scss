@@ -1,0 +1,155 @@
+/* =====================================================
+   🧱 SaaS App Layout – Enterprise Stable Version
+===================================================== */
+
+/* =========================================
+   HEIGHT FOUNDATION (CRITICAL)
+========================================= */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+/* =========================================
+   APP WRAPPER
+========================================= */
+
+.app-layout {
+  display: flex;
+  min-height: calc(100vh - var(--header-h));
+  transition: var(--transition-default);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.main-sidebar {
+  position: relative;
+
+  width: 260px;
+  height: calc(100vh - var(--header-h));
+
+  padding: 24px 18px;
+
+  background: var(--surface);
+  border-right: 1px solid var(--card-border);
+
+  overflow-y: auto;
+  flex-shrink: 0;
+
+  transition: width var(--transition-default),
+              padding var(--transition-default);
+}
+
+/* =========================================
+   SIDEBAR NAV STRUCTURE
+========================================= */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-section {
+  margin-top: 28px;
+}
+
+.sidebar-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* =========================================
+   SIDEBAR LINKS
+========================================= */
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+
+  text-decoration: none;
+  font-size: var(--font-size-base);
+  font-weight: 500;
+
+  color: var(--text);
+  transition: var(--transition-default);
+}
+
+.sidebar-link:hover {
+  background: var(--surface-alt);
+}
+
+/* =========================================
+   ACTIVE STATES
+========================================= */
+
+.sidebar-link.active-dashboard {
+  background: var(--platform);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sidebar-link.active-tasks {
+  background: var(--engine-tasks);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sidebar-link.active-governance {
+  background: var(--engine-governance);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* =========================================
+   CONTENT AREA
+========================================= */
+
+.app-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* 🔥 prevents overflow bugs */
+}
+
+.main-container {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  width: 100%;
+  padding: var(--space-xxl);
+  background: var(--bg);
+  box-sizing: border-box;
+}
+
+/* =========================================
+   COLLAPSIBLE SIDEBAR
+========================================= */
+
+.app-layout.collapsed .main-sidebar {
+  width: 72px;
+  padding: 24px 10px;
+}
+
+.app-layout.collapsed .sidebar-title,
+.app-layout.collapsed .sidebar-link span {
+  display: none;
+}
+
+.app-layout.collapsed .sidebar-link {
+  justify-content: center;
+}
+
+

@@ -1,0 +1,119 @@
+<% layout = 'public-layout' %>
+<% title = 'Mitarbeiterbefragung' %>
+
+<div class="container my-5" style="max-width: 720px;">
+
+  <h1 class="mb-3 text-center">
+    <i class="fa fa-clipboard-list text-primary me-2"></i>
+    Mitarbeiterbefragung
+  </h1>
+
+  <p class="text-muted text-center mb-4">
+    Bitte beantworten Sie die folgenden Fragen.
+    Ihre Angaben sind anonym und werden vertraulich behandelt.
+  </p>
+
+  <form method="post" action="/public/form/<%= token %>/submit" novalidate>
+
+    <% (fragen || []).forEach((frage, index) => { 
+         const werte = Array.isArray(frage?.antwortset?.werte)
+           ? frage.antwortset.werte
+           : [];
+         const required = !!frage.pflichtfeld;
+         const fieldName = `antworten[${index}]`;
+
+         let comp = 'TextInput';
+         if (frage.answer_set_key) {
+           if (frage.answer_set_key.startsWith('LIKERT')) comp = 'LikertScale';
+           else if (frage.answer_set_key.startsWith('YES_NO')) comp = 'RadioGroup';
+           else if (frage.answer_set_key.startsWith('CHECKBOX')) comp = 'CheckboxGroup';
+         }
+    %>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">
+          <%= index + 1 %>. <%= frage.frage %>
+          <% if (required) { %><span class="text-danger">*</span><% } %>
+        </label>
+
+        <% if (frage.beschreibung) { %>
+          <div class="form-text mb-2"><%= frage.beschreibung %></div>
+        <% } %>
+
+        <% if (comp === 'TextInput') { %>
+          <input type="text"
+                 name="<%= fieldName %>[antwort]"
+                 class="form-control"
+                 <%= required ? 'required' : '' %>>
+
+        <% } else if (comp === 'RadioGroup') { %>
+          <% werte.forEach((opt, i) => { 
+               const id = `radio-${frage.uuid}-${i}`;
+          %>
+            <div class="form-check">
+              <input class="form-check-input"
+                     type="radio"
+                     id="<%= id %>"
+                     name="<%= fieldName %>[antwort]"
+                     value="<%= opt %>"
+                     <%= required ? 'required' : '' %>>
+              <label class="form-check-label" for="<%= id %>"><%= opt %></label>
+            </div>
+          <% }) %>
+
+        <% } else if (comp === 'CheckboxGroup') { %>
+          <% werte.forEach((opt, i) => { 
+               const id = `cb-${frage.uuid}-${i}`;
+          %>
+            <div class="form-check">
+              <input class="form-check-input"
+                     type="checkbox"
+                     id="<%= id %>"
+                     name="<%= fieldName %>[antwort][]"
+                     value="<%= opt %>">
+              <label class="form-check-label" for="<%= id %>"><%= opt %></label>
+            </div>
+          <% }) %>
+
+        <% } else if (comp === 'LikertScale') { %>
+          <div class="d-flex gap-2 flex-wrap">
+            <% werte.forEach((opt, i) => { 
+                 const id = `likert-${frage.uuid}-${i}`;
+            %>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input"
+                       type="radio"
+                       id="<%= id %>"
+                       name="<%= fieldName %>[antwort]"
+                       value="<%= opt %>"
+                       <%= required ? 'required' : '' %>>
+                <label class="form-check-label" for="<%= id %>"><%= opt %></label>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+
+        <input type="hidden"
+               name="<%= fieldName %>[frage_id]"
+               value="<%= frage.uuid %>">
+
+        <textarea name="<%= fieldName %>[kommentar]"
+                  class="form-control mt-2"
+                  rows="2"
+                  placeholder="Optionaler Kommentar"></textarea>
+      </div>
+
+    <% }) %>
+
+    <div class="d-grid mt-4">
+      <button type="submit" class="btn btn-primary btn-lg">
+        <i class="fa fa-paper-plane me-1"></i>
+        Antworten absenden
+      </button>
+    </div>
+
+    <p class="text-muted small text-center mt-3">
+      Nach dem Absenden ist dieser Link nicht mehr gültig.
+    </p>
+  </form>
+</div>

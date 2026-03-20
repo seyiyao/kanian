@@ -1,0 +1,37 @@
+document.addEventListener("DOMContentLoaded", () => {
+
+    const ticketId =
+      document.body.dataset.ticketId;
+  
+    if (!ticketId) return;
+  
+    // ===============================
+    // Socket.IO
+    // ===============================
+    const socket = io("/tasks/tickets");
+  
+    socket.on("ticketCommentAdded", data => {
+      if (data.ticketId === ticketId) {
+        location.reload();
+      }
+    });
+  
+    socket.on("ticketStatusUpdated", data => {
+      if (data.id === ticketId) {
+        location.reload();
+      }
+    });
+  
+    // ===============================
+    // Broadcast Channel
+    // ===============================
+    const channel = new BroadcastChannel("ticket-updates");
+  
+    channel.onmessage = e => {
+      if (e.data.id === ticketId) {
+        location.reload();
+      }
+    };
+  
+  });
+  

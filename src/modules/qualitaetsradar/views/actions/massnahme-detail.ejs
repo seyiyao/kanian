@@ -1,0 +1,150 @@
+<% layout = 'layout' %>
+<% title = 'Maßnahme – Detail' %>
+
+<main class="container py-4">
+
+
+  <!-- 🧱 Workspace Header -->
+  <div class="workspace-header">
+
+    <div>
+      <h1 class="workspace-title">
+        🛠 Maßnahme – Detail
+      </h1>
+      <div class="workspace-subtitle">
+        Einzeldarstellung & Statusverlauf
+      </div>
+    </div>
+
+    <% if (hasPermission('begehungen.massnahmen.export')) { %>
+      <a href="/qualitaetsradar/massnahmen/<%= massnahme.uuid %>/export/pdf" 
+         class="btn btn-outline-danger btn-sm">
+        📕 PDF Export
+      </a>
+    <% } %>
+
+  </div>
+
+  <!-- ============================= -->
+  <!-- 📄 Maßnahme Informationen -->
+  <!-- ============================= -->
+
+  <div class="card mb-4">
+    <div class="card-body">
+
+      <p><strong>Frage:</strong> <%= escapeHtml(massnahme.frage) %></p>
+      <p><strong>Beschreibung (ursprünglich):</strong> <%= escapeHtml(massnahme.beschreibung || '—') %></p>
+      <p><strong>Konkrete Maßnahme:</strong> <%= escapeHtml(massnahme.massnahme_text || '—') %></p>
+      <p><strong>Kategorie:</strong> <%= escapeHtml(massnahme.kategorie_titel) %></p>
+      <p><strong>Sitzung:</strong> <%= new Date(massnahme.durchfuehrung).toLocaleDateString('de-DE') %></p>
+
+      <p><strong>Status:</strong>
+        <% if (massnahme.ticket_status) { %>
+          <span class="badge-status info">
+            <i class="fa fa-ticket-alt"></i> <%= mapTicketStatus(massnahme.ticket_status) %>
+          </span>
+        <% } else if (massnahme.status === 'erledigt') { %>
+          <span class="badge-status erledigt">
+            <i class="fa fa-check"></i> Erledigt
+          </span>
+        <% } else if (massnahme.status === 'offen') { %>
+          <span class="badge-status offen">
+            <i class="fa fa-hourglass-half"></i> Offen
+          </span>
+        <% } else { %>
+          <span class="badge-status neutral"><%= massnahme.status %></span>
+        <% } %>
+      </p>
+
+      <p><strong>Ticket:</strong>
+        <% if (massnahme.ticket_id && hasPermission('tickets.read')) { %>
+          <a href="/tasks/<%= massnahme.ticket_id %>" 
+             class="btn btn-sm btn-outline-warning">
+            <i class="fa fa-ticket-alt me-1"></i>
+            #<%= massnahme.ticket_nr || massnahme.ticket_id %>
+          </a>
+        <% } else { %>
+          —
+        <% } %>
+      </p>
+
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!-- 👥 Bestätigungen -->
+  <!-- ============================= -->
+
+  <div class="card mb-4">
+    <div class="card-header">
+      👥 Bestätigungen (<%= bestaetigungen?.length || 0 %>)
+    </div>
+    <div class="card-body">
+
+      <% if (Array.isArray(bestaetigungen) && bestaetigungen.length > 0) { %>
+        <ul class="list-group">
+          <% bestaetigungen.forEach(b => { %>
+            <li class="list-group-item">
+              <strong><%= escapeHtml(b.user_name || 'Unbekannt') %></strong> – 
+              <%= escapeHtml(b.antwort) %>
+              <% if (b.kommentar) { %>
+                <br><em><%= escapeHtml(b.kommentar) %></em>
+              <% } %>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p class="text-muted">Noch keine weiteren Bestätigungen.</p>
+      <% } %>
+
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!-- 💬 Kommentare -->
+  <!-- ============================= -->
+
+  <div class="card mb-4">
+    <div class="card-header">
+      💬 Kommentare
+    </div>
+    <div class="card-body">
+
+      <% if (Array.isArray(comments) && comments.length > 0) { %>
+        <% comments.forEach(c => { %>
+          <div class="card mb-2">
+            <div class="card-body">
+              <strong><%= escapeHtml(c.user_name) %></strong>:
+              <%= escapeHtml(c.text) %>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p class="text-muted">Keine Kommentare vorhanden.</p>
+      <% } %>
+
+      <% if (hasPermission('begehungen.massnahmen.comment')) { %>
+        <form method="post"
+              action="/qualitaetsradar/massnahmen/<%= massnahme.uuid %>/comment"
+              enctype="multipart/form-data"
+              class="mt-3">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <textarea name="comment"
+                    class="form-control mb-2"
+                    placeholder="Kommentar hinzufügen..."></textarea>
+          <input type="file" name="files" multiple class="form-control mb-2">
+          <button class="btn btn-primary btn-sm">
+            Kommentar speichern
+          </button>
+        </form>
+      <% } %>
+
+    </div>
+  </div>
+
+  <a href="/qualitaetsradar/actions/grouped"
+     class="btn btn-outline-secondary btn-sm">
+    ← Zurück
+  </a>
+
+</main>

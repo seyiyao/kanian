@@ -1,0 +1,39 @@
+<%
+const path = typeof currentPath !== 'undefined' ? currentPath : '';
+const isAdminArea = path.startsWith('/admin');
+%>
+
+<aside class="main-sidebar">
+  <nav class="sidebar-nav">
+
+<% if (!isAdminArea) { %>
+
+<!-- ============================= -->
+<!-- 🟦 BUSINESS NAVIGATION -->
+<!-- ============================= -->
+
+<!-- Cockpit -->
+<a href="/dashboard"
+   class="sidebar-link <%= path === '/dashboard' ? 'active-dashboard' : '' %>">
+  <i class="fa fa-home"></i>
+  <span>Cockpit</span>
+</a>
+
+<!-- Aufgaben -->
+<a href="/tasks/my"
+   class="sidebar-link <%= path.startsWith('/tasks') ? 'active-tasks' : '' %>">
+  <i class="fa fa-tasks"></i>
+  <span>Aufgaben</span>
+</a>
+
+<!-- Begehungen -->
+<a href="/qualitaetsradar/completed"
+   class="sidebar-link <%= path.startsWith('/qualitaetsradar') ? 'active-governance' : '' %>">
+  <i class="fa fa-clipboard-list"></i>
+  <span>Begehungen</span>
+</a>
+
+<% } %>
+
+  </nav>
+</aside>

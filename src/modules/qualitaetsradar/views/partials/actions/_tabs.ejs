@@ -1,0 +1,16 @@
+<!-- 📑 Tabs -->
+<ul class="nav nav-tabs mb-3" id="actionsTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="vorschlaege-tab" data-bs-toggle="tab" data-bs-target="#vorschlaege" type="button" role="tab">
+        Vorschläge <span class="badge bg-secondary"><%= grouped?.length || 0 %></span>
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="offene-tab" data-bs-toggle="tab" data-bs-target="#offene" type="button" role="tab">
+        Offene Maßnahmen
+        <span class="badge bg-warning text-dark">
+          <%= offeneCount || 0 %>
+        </span>
+      </button>
+    </li>
+  </ul>

@@ -1,0 +1,68 @@
+// =======================================
+// 🌐 Media Utilities (global für alle Module)
+// Datei: public/css/utilities/_media.scss
+// =======================================
+// 📸 Bilder – Detailansicht (mittelgroß & zentriert)
+.img-limited {
+  display: block;
+  margin: 1rem auto;
+  max-width: 400px;      // mittelgroß (ca. halbe Seite)
+  max-height: 300px;     // hält es kompakt
+  width: auto;
+  height: auto;
+  object-fit: contain;   // keine Verzerrung
+  border-radius: 0.5rem;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+// 🖼️ Thumbnails (für Listen/Dashboards)
+
+.img-thumbnail {
+  display: inline-block;
+  max-width: 150px;
+  max-height: 120px;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0.25rem;
+  border: 1px solid #dee2e6;
+}
+
+// 🎥 Videos – responsive
+.video-responsive {
+  position: relative;
+  padding-bottom: 56.25%; // 16:9
+  padding-top: 25px;
+  height: 0;
+}
+
+.video-responsive iframe,
+.video-responsive video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.25rem;
+}
+
+// 📑 PDFs – eingebettet (Preview/iframe)
+.pdf-viewer {
+  display: block;
+  margin: 1rem auto;
+  width: 100%;
+  max-width: 100%;      // volle Breite nutzen
+  height: 80vh;         // 80% der Bildschirmhöhe
+  min-height: 500px;    // Mindesthöhe Desktop
+  border: 1px solid #ccc;
+  border-radius: 0.25rem;
+  box-shadow: var(--elevation-low);
+}
+
+// 📱 Mobile Optimierung
+@media (max-width: 768px) {
+  .pdf-viewer {
+    height: 60vh;       // auf kleineren Screens nicht zu hoch
+    min-height: 400px;
+  }
+}

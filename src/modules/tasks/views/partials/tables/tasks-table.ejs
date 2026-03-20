@@ -1,0 +1,30 @@
+<table class="table-universal">
+    <thead>
+      <tr>
+        <% columns.forEach(c => { %>
+          <th><%= c.label %></th>
+        <% }) %>
+      </tr>
+    </thead>
+  
+    <tbody>
+      <% if (!tickets || tickets.length === 0) { %>
+        <tr>
+          <td colspan="<%= columns.length %>" class="text-center text-muted py-4">
+            Keine Einträge vorhanden.
+          </td>
+        </tr>
+      <% } %>
+  
+      <% tickets.forEach(t => { 
+           const st = (typeof ticketStatusLabel === 'function')
+             ? ticketStatusLabel(t.status)
+             : { label: t.status || '–', color: 'secondary' };
+      %>
+        <tr class="clickable-row" data-href="/tasks/<%= t.id %>">
+          <%- row(t, st) %>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  

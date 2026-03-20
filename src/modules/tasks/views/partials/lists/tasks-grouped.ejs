@@ -1,0 +1,93 @@
+<%
+const sections = [
+  { key: 'overdue', title: '🔴 Überfällig' },
+  { key: 'today', title: '🟠 Heute' },
+  { key: 'week', title: '🟡 Diese Woche' },
+  { key: 'month', title: '🟢 Dieser Monat' },
+  { key: 'later', title: '🔵 Später' },
+  { key: 'noDueDate', title: '⚪ Ohne Fälligkeitsdatum' }
+];
+
+const columns = [
+  { label: `${label}-Nr` },
+  { label: 'Titel' },
+  { label: 'Ort' },
+  { label: 'Priorität' },
+  { label: 'Status' },
+  { label: 'Fällig am' },
+  { label: 'Team' },
+  { label: 'Erstellt am' }
+];
+
+const row = (t, st) => `
+  <td class="text-muted small fw-semibold text-primary">
+    #${t.ticket_nr || t.id}
+  </td>
+
+  <td class="fw-medium">
+    ${escapeHtml(t.title || '–')}
+  </td>
+
+  <td>
+    ${escapeHtml(t.location_readable || t.location || '–')}
+  </td>
+
+  <td>
+    <span class="badge-status ${
+      t.urgency === 'high'
+        ? 'danger'
+        : t.urgency === 'medium'
+        ? 'warning'
+        : 'success'
+    } sm">
+      ${t.urgency || '–'}
+    </span>
+  </td>
+
+  <td>
+    <span class="badge-status ${st.color} sm">
+      ${st.label}
+    </span>
+  </td>
+
+  <td>
+    ${
+      t.due_date
+        ? new Date(t.due_date).toLocaleDateString('de-DE')
+        : '–'
+    }
+  </td>
+
+  <td>
+    ${escapeHtml(t.assignee_team_name || '–')}
+  </td>
+
+  <td>
+    ${
+      t.created_at
+        ? new Date(t.created_at).toLocaleString('de-DE')
+        : '–'
+    }
+  </td>
+`;
+%>
+
+<% sections.forEach(section => { 
+  const list = groupedTickets?.[section.key] || [];
+  if (!list.length) return;
+%>
+
+  <h5 class="mt-4 mb-3 fw-semibold">
+    <%= section.title %> (<%= list.length %>)
+  </h5>
+
+  <div class="table-responsive shadow-sm rounded mb-4">
+    <%- include('../tables/tasks-table', {
+      tickets: list,
+      columns,
+      row,
+      ticketStatusLabel
+    }) %>
+  </div>
+
+<% }) %>

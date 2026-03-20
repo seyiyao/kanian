@@ -1,0 +1,130 @@
+<div class="drawer-overlay" data-drawer-close></div>
+
+<div class="drawer-panel">
+
+  <div class="drawer-header">
+    <h5 class="drawer-title">
+      🔐 Berechtigungen – <%= role.name %>
+    </h5>
+
+    <button
+      type="button"
+      class="btn-close"
+      data-drawer-close>
+    </button>
+  </div>
+
+  <form
+    method="POST"
+    action="/admin/roles/<%= role.id %>/permissions/update"
+    data-drawer-form
+    class="d-flex flex-column h-100">
+
+    <div class="drawer-body">
+
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <%
+      const roleName = (role.name || '').toLowerCase();
+
+      // 🔒 Nur echte RBAC Rollen dürfen Permissions besitzen
+      const allowedRoles = [
+        'employee',
+        'lead',
+        'expert',
+        'management',
+        'qm',
+        'admin'
+      ];
+
+      if (!allowedRoles.includes(roleName)) {
+        throw new Error('Invalid role for permissions drawer');
+      }
+
+      const groups = {};
+
+      permissions.forEach(p => {
+
+        const group = p.key.split('.')[0] || 'system';
+
+        // 🔒 Admin Permissions nur für Admin Rollen sichtbar
+        if (group === 'admin' && roleName !== 'admin') {
+          return;
+        }
+
+        if (!groups[group]) {
+          groups[group] = [];
+        }
+
+        groups[group].push(p);
+
+      });
+      %>
+
+      <% Object.keys(groups).sort().forEach(group => { %>
+
+        <div class="drawer-section">
+
+          <div class="drawer-section-title">
+            <%= group.toUpperCase() %>
+          </div>
+
+          <div class="permissions-grid">
+
+            <% groups[group].forEach(p => { %>
+
+              <label class="permission-item">
+
+                <input
+                  type="checkbox"
+                  name="permissions"
+                  value="<%= p.id %>"
+                  <%= p.assigned ? 'checked' : '' %>
+                >
+
+                <div class="permission-content">
+
+                  <span class="permission-key">
+                    <%= p.key %>
+                  </span>
+
+                  <% if (p.description) { %>
+                    <span class="permission-desc">
+                      <%= p.description %>
+                    </span>
+                  <% } %>
+
+                </div>
+
+              </label>
+
+            <% }) %>
+
+          </div>
+
+        </div>
+
+      <% }) %>
+
+    </div>
+
+    <div class="drawer-footer">
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        data-drawer-close>
+        Abbrechen
+      </button>
+
+      <button
+        type="submit"
+        class="btn btn-primary">
+        Speichern
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

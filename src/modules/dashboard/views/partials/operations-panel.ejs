@@ -1,0 +1,33 @@
+<div class="app-card">
+  <div class="app-card-header">
+    Operative Übersicht
+  </div>
+  <div class="app-card-body">
+
+
+    <!-- 🧪 Neue Begehungen (30 Tage) -->
+    <div class="engine-metric">
+      <span>Neue Begehungen (30 Tage)</span>
+      <strong>
+        <%= trends?.sessionsCreated || 0 %>
+      </strong>
+    </div>
+
+    <!-- 📄 Neue Tickets (30 Tage) -->
+    <div class="engine-metric">
+      <span>Neue Tickets (30 Tage)</span>
+      <strong>
+        <%= trends?.ticketsCreated || 0 %>
+      </strong>
+    </div>
+
+    <!-- 🧰 Neue Maßnahmen (30 Tage) -->
+    <div class="engine-metric">
+      <span>Neue Maßnahmen (30 Tage)</span>
+      <strong>
+        <%= trends?.massnahmenCreated || 0 %>
+      </strong>
+    </div>
+
+  </div>
+</div>

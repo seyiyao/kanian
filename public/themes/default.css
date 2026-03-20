@@ -1,0 +1,27 @@
+:root {
+  --tenant-color: #004aad; /* Hauptfarbe Kanian */
+  --tenant-accent: #0076ff;
+  --tenant-bg: #f8fafc;
+  --tenant-text: #1a1a1a;
+}
+
+
+/* Tenant Branding anwenden */
+.app-header {
+  background: linear-gradient(90deg, var(--tenant-color), var(--tenant-accent));
+}
+
+.btn-primary,
+.dropdown__button,
+button {
+  background-color: var(--tenant-color);
+  border-color: var(--tenant-color);
+}
+
+a {
+  color: var(--tenant-color);
+}
+
+a:hover {
+  color: var(--tenant-accent);
+}

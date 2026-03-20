@@ -1,0 +1,25 @@
+<% const flashTypes = ['success', 'error', 'info', 'warning']; %>
+
+
+
+<script nonce="<%= cspNonce %>">
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log("✅ Flash-Script läuft!");
+
+    <% flashTypes.forEach(type => { %>
+      <% const key = type + 'Messages'; %>
+      <% const messages = (locals[key] || []); %>
+      <% messages.forEach(msg => { %>
+        console.log("➡️ Zeige Toast:", "<%= type %>", <%- JSON.stringify(msg) %>);
+        toastr.options = {
+          closeButton: true,
+          progressBar: true,
+          positionClass: "toast-top-center",
+          timeOut: <%= type === 'error' ? 0 : 5000 %>,
+          extendedTimeOut: <%= type === 'error' ? 0 : 1000 %>
+        };
+        toastr["<%= type %>"](<%- JSON.stringify(msg) %>);
+      <% }); %>
+    <% }); %>
+  });
+</script>

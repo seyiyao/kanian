@@ -1,0 +1,67 @@
+<% layout = 'core-layout' %>
+<% title = 'Core Login' %>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>👑 Core Login</h2>
+
+    <% if (flash.error && flash.error.length) { %>
+      <p style="color:red;"><%= flash.error.join('<br>') %></p>
+    <% } %>
+
+    <form method="POST" action="/core/login">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <label>
+        <span>📧 E-Mail</span>
+        <input type="email" name="email" required autocomplete="username" />
+      </label>
+
+      <label>
+        <span>🔑 Passwort</span>
+        <input type="password" name="password" required autocomplete="current-password" />
+      </label>
+
+      <button type="submit" class="btn-primary">Anmelden</button>
+    </form>
+  </div>
+</div>
+
+<style>
+  body.auth-page {
+    background: #f4f6fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  .auth-container { text-align: center; }
+  .auth-card {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 350px;
+    margin: auto;
+  }
+  .auth-card h2 {
+    margin-bottom: 1rem;
+    color: #1e2a5a;
+  }
+  .auth-card input {
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  .btn-primary {
+    background: #0056b3;
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #004190; }
+</style>

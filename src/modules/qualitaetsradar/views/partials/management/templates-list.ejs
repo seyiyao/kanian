@@ -1,0 +1,72 @@
+<% if (!templates.length) { %>
+
+    <div class="dashboard-card text-center py-5">
+      Keine Templates vorhanden.
+    </div>
+  
+  <% } else { %>
+  
+    <% templates.forEach(t => { %>
+  
+      <div class="dashboard-card mb-4">
+  
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0">
+            Version v<%= t.version %>
+          </h5>
+  
+          <form method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button
+              formaction="/qualitaetsradar/management/templates/<%= t.id %>"
+              class="btn btn-sm btn-success">
+              Freigeben
+            </button>
+          </form>
+        </div>
+  
+        <% if (!t.fragen || !t.fragen.length) { %>
+  
+          <div class="text-muted">
+            Keine Fragen im Template.
+          </div>
+  
+        <% } else { %>
+  
+          <% t.fragen.forEach((frage, index) => { %>
+  
+            <div class="mb-3 p-3 border rounded">
+  
+              <div class="fw-semibold">
+                <%= index + 1 %>. <%= frage.frage %>
+              </div>
+  
+              <% if (frage.beschreibung) { %>
+                <div class="small text-muted mt-1">
+                  <%= frage.beschreibung %>
+                </div>
+              <% } %>
+  
+              <% if (frage.antwortset) { %>
+                <div class="small text-muted mt-1">
+                  Antwortset: <%= frage.antwortset.label %>
+                </div>
+              <% } %>
+  
+              <% if (frage.pflichtfeld) { %>
+                <span class="badge bg-warning text-dark mt-2">
+                  Pflichtfeld
+                </span>
+              <% } %>
+  
+            </div>
+  
+          <% }) %>
+  
+        <% } %>
+  
+      </div>
+  
+    <% }) %>
+  
+  <% } %>

@@ -1,0 +1,151 @@
+<% layout = 'admin-layout' %>
+<% title = "Rollenverwaltung" %>
+<% bodyClass = "admin-roles-page" %>
+
+<main class="admin-roles">
+
+<% if (message) { %>
+<div class="flash <%= message.type %>">
+<%= message.text %>
+</div>
+<% } %>
+
+<!-- ============================= -->
+<!-- OBJECT HEADER -->
+<!-- ============================= -->
+
+<header class="admin-object-header">
+
+<div class="object-title-group">
+  <h1 class="object-title">Rollenverwaltung</h1>
+  <p class="object-subtitle">
+    Verwaltung der Systemrollen und Berechtigungen
+  </p>
+</div>
+
+<div class="object-actions">
+
+  <a
+    href="/admin/roles/export"
+    class="btn-secondary">
+    📤 Export CSV
+  </a>
+
+</div>
+
+</header>
+
+
+<!-- ============================= -->
+<!-- TABLE CARD -->
+<!-- ============================= -->
+
+<div class="admin-table-card">
+
+<!-- ============================= -->
+<!-- TABLE TOOLBAR -->
+<!-- ============================= -->
+
+<div class="table-toolbar">
+
+<input
+type="text"
+id="searchRoles"
+class="table-search"
+placeholder="🔎 Rolle suchen">
+
+</div>
+
+
+<!-- ============================= -->
+<!-- ROLES TABLE -->
+<!-- ============================= -->
+
+<table
+id="rolesTable"
+class="admin-table"
+data-sort-order="asc">
+
+<thead>
+
+<tr>
+
+<th onclick="sortTable(0)">
+Name
+</th>
+
+<th onclick="sortTable(1)">
+Beschreibung
+</th>
+
+<th onclick="sortTable(2)">
+Permissions
+</th>
+
+<th class="actions-column">
+Aktionen
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<% rolesActive.forEach(r => { %>
+
+<tr>
+
+<td>
+
+<strong>
+<%= r.name %>
+</strong>
+
+</td>
+
+<td>
+
+<%= r.description || '-' %>
+
+</td>
+
+<td class="permission-count">
+
+<span class="badge badge-permissions">
+<%= r.permission_count || 0 %>
+</span>
+
+</td>
+
+<td class="table-actions">
+
+<button
+type="button"
+class="action-primary"
+data-drawer-url="/admin/roles/<%= r.id %>/permissions/drawer">
+
+Rechte bearbeiten
+
+</button>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+</main>
+
+<div id="drawer-root"></div>
+
+<script
+src="/js/admin/user-roles.js"
+nonce="<%= cspNonce %>"
+defer></script>

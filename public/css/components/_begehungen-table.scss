@@ -1,0 +1,167 @@
+// ==========================================
+// 📋 Begehungen-Tabelle (SaaS-konform, mit klaren Spalten)
+// ==========================================
+.begehungen-table {
+  width: 100%;
+  border-collapse: collapse;            // sorgt für klare Spaltengrenzen
+  border: 1px solid var(--card-border); // Gesamtrahmen
+  font-size: 0.9rem;
+  background-color: var(--card-bg);
+  color: var(--text);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--elevation-low);
+
+  thead {
+    background-color: var(--surface-alt);
+    color: var(--heading);
+    font-weight: 600;
+
+    th {
+      padding: 0.75rem;
+      text-align: left;
+      border: 1px solid var(--card-border); // Spaltentrennung im Header
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    tr {
+      transition: background-color 0.2s ease;
+
+      &:nth-child(odd) {
+        background-color: var(--surface);
+      }
+      &:nth-child(even) {
+        background-color: var(--surface-alt);
+      }
+      &:hover {
+        background-color: var(--surface-hover);
+      }
+    }
+
+    td {
+      padding: 0.75rem;
+      border: 1px solid var(--card-border); // jede Spalte trennen
+      vertical-align: middle;
+      word-break: break-word;
+    }
+  }
+
+  // 🔹 Status-Badges
+  .badge {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+  }
+
+  // 🔹 Aktionen-Spalte
+  .actions-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    select,
+    input[type="date"],
+    input[type="text"] {
+      flex: 1;
+      min-width: 110px;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    button {
+      white-space: nowrap;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+  }
+}
+
+// ==========================================
+// 📱 Responsive Optimierung
+// ==========================================
+@media (max-width: 768px) {
+  .begehungen-table {
+    thead {
+      display: none;
+    }
+
+    tbody {
+      display: block;
+
+      tr {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 1rem;
+        border-radius: var(--radius-md);
+        box-shadow: var(--elevation-low);
+        padding: 1rem;
+        border: 1px solid var(--card-border);
+      }
+
+      td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.4rem 0;
+        border: none;
+
+        &::before {
+          content: attr(data-label);
+          font-weight: 600;
+          color: var(--text-muted);
+          flex-basis: 40%;
+          flex-shrink: 0;
+        }
+      }
+
+      .actions-form {
+        flex-direction: column;
+        gap: 0.5rem;
+
+        select,
+        input,
+        button {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// 📋 Begehungen-Tabellen – Spezialfälle
+// (Basis kommt aus _tables.scss)
+// ==========================================
+
+.begehungen-table {
+  // Begehungen sollen strikte Spaltentrennung haben
+  td, th {
+    border: 1px solid var(--card-border);
+  }
+
+  // Aktionen-Spalte individuell
+  .actions-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    select,
+    input[type="date"],
+    input[type="text"] {
+      flex: 1;
+      min-width: 110px;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    button {
+      white-space: nowrap;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+  }
+}

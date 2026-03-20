@@ -1,0 +1,113 @@
+<% layout = 'layout' %>
+
+<% const label = taskLabel(user.targetRole); %>
+<% title = `📝 Meine ${label}n` %>
+
+<main class="container py-4">
+
+  <!-- 🧱 Workspace Header -->
+  <div class="workspace-header">
+
+    <div>
+      <h1 class="workspace-title">
+        📝 Meine <%= label %>n
+      </h1>
+      <div class="workspace-subtitle">
+        Übersicht deiner offenen und zugewiesenen Aufgaben
+      </div>
+    </div>
+
+  </div>
+
+
+
+  <!-- ============================= -->
+  <!-- 📋 Tabelle -->
+  <!-- ============================= -->
+
+  <% if (!tickets || tickets.length === 0) { %>
+
+    <%- include('../../partials/alerts/empty-state', {
+      title: `Keine ${label}n gefunden`,
+      message: 'Für diesen Filter sind aktuell keine Aufgaben vorhanden.'
+    }) %>
+
+  <% } else { %>
+
+    <%
+      const columns = [
+        { label: `${label}-Nr` },
+        { label: 'Titel' },
+        { label: 'Ort' },
+        { label: 'Priorität' },
+        { label: 'Status' },
+        { label: 'Fällig am' },
+        { label: 'Team' },
+        { label: 'Erstellt am' }
+      ];
+
+      const row = (t, st) => `
+        <td class="text-muted small fw-semibold text-primary">
+          #${t.ticket_nr || t.id}
+        </td>
+
+        <td class="fw-medium">
+          ${escapeHtml(t.title || '–')}
+        </td>
+
+        <td>
+          ${escapeHtml(t.location_readable || t.location || '–')}
+        </td>
+
+        <td>
+          <span class="badge-status ${
+            t.urgency === 'high'
+              ? 'danger'
+              : t.urgency === 'medium'
+              ? 'warning'
+              : 'success'
+          } sm">
+            ${t.urgency || '–'}
+          </span>
+        </td>
+
+        <td>
+          <span class="badge-status ${st.color} sm">
+            ${st.label}
+          </span>
+        </td>
+
+        <td>
+          ${
+            t.due_date
+              ? new Date(t.due_date).toLocaleDateString('de-DE')
+              : '–'
+          }
+        </td>
+
+        <td>
+          ${escapeHtml(t.assignee_team_name || '–')}
+        </td>
+
+        <td>
+          ${
+            t.created_at
+              ? new Date(t.created_at).toLocaleString('de-DE')
+              : '–'
+          }
+        </td>
+      `;
+    %>
+
+    <div class="table-responsive shadow-sm rounded">
+      <%- include('../../partials/tables/tasks-table', {
+        tickets,
+        columns,
+        row,
+        ticketStatusLabel
+      }) %>
+    </div>
+
+  <% } %>
+
+</main>

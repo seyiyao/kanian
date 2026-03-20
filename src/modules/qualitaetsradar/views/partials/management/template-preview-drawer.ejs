@@ -1,0 +1,42 @@
+<div class="drawer-overlay" data-drawer-close></div>
+
+<div class="drawer-panel">
+
+  <div class="drawer-header">
+    <h5 class="drawer-title">
+      Template v<%= template.version %>
+    </h5>
+    <button class="btn-close" data-drawer-close></button>
+  </div>
+
+  <div class="drawer-body">
+
+    <% fragen.forEach(frage => { %>
+
+      <div class="mb-4">
+        <strong><%= frage.frage %></strong>
+
+        <% if (frage.beschreibung) { %>
+          <div class="small text-muted">
+            <%= frage.beschreibung %>
+          </div>
+        <% } %>
+
+        <% if (frage.antwortset) { %>
+          <div class="small text-muted mt-1">
+            Antwortset: <%= frage.antwortset.label %>
+          </div>
+        <% } %>
+      </div>
+
+    <% }) %>
+
+  </div>
+
+  <div class="drawer-footer">
+    <button class="btn btn-outline-secondary" data-drawer-close>
+      Schließen
+    </button>
+  </div>
+
+</div>

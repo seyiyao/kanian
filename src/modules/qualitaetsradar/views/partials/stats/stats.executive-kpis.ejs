@@ -1,0 +1,94 @@
+<% if (executiveKpis) { %>
+
+  <div class="dashboard-card mt-4">
+    <header>Executive Kennzahlen</header>
+
+    <% if (escalation) { %>
+      <div class="mb-3">
+        <span class="badge 
+          <%= escalation.level === 'kritisch'
+                ? 'bg-danger'
+                : escalation.level === 'erhoeht'
+                  ? 'bg-warning text-dark'
+                  : 'bg-success' %>">
+          <%= escalation.label %>
+        </span>
+      </div>
+    <% } %>
+
+    <div class="row mt-3 g-3">
+
+      <!-- Risk Index -->
+      <div class="col-md-2">
+        <div class="card text-center p-3 border-0 shadow-sm">
+          <div class="fw-bold mb-1">Risk Index</div>
+          <div class="fs-4 text-<%= getKpiColor('riskIndex', executiveKpis.riskIndex) %>">
+            <%= executiveKpis.riskIndex %>
+          </div>
+          <div class="small text-muted mt-2">
+            Gewichteter Risikoindikator aus:<br>
+            Überfälligkeit, Wiederholung und Trend.
+          </div>
+        </div>
+      </div>
+
+      <!-- Überfälligkeit -->
+      <div class="col-md-2">
+        <div class="card text-center p-3 border-0 shadow-sm">
+          <div class="fw-bold mb-1">Überfällig %</div>
+          <div class="fs-4 text-<%= getKpiColor('overdueRate', executiveKpis.overdueRate) %>">
+            <%= executiveKpis.overdueRate %>
+          </div>
+          <div class="small text-muted mt-2">
+            Anteil offener Maßnahmen,<br>
+            deren Frist überschritten ist.
+          </div>
+        </div>
+      </div>
+
+      <!-- Ø Dauer -->
+      <div class="col-md-2">
+        <div class="card text-center p-3 border-0 shadow-sm">
+          <div class="fw-bold mb-1">Ø Dauer</div>
+          <div class="fs-4 text-<%= getKpiColor('avgResolutionDays', executiveKpis.avgResolutionDays) %>">
+            <%= executiveKpis.avgResolutionDays %>
+          </div>
+          <div class="small text-muted mt-2">
+            Durchschnittliche Bearbeitungszeit<br>
+            erledigter Maßnahmen (in Tagen).
+          </div>
+        </div>
+      </div>
+
+      <!-- Wiederholung -->
+      <div class="col-md-2">
+        <div class="card text-center p-3 border-0 shadow-sm">
+          <div class="fw-bold mb-1">Wiederholung %</div>
+          <div class="fs-4 text-<%= getKpiColor('repeatRate', executiveKpis.repeatRate) %>">
+            <%= executiveKpis.repeatRate %>
+          </div>
+          <div class="small text-muted mt-2">
+            Anteil strukturell mehrfach<br>
+            auftretender Mängel (6 Monate).
+          </div>
+        </div>
+      </div>
+
+      <!-- Negativtrend -->
+      <div class="col-md-2">
+        <div class="card text-center p-3 border-0 shadow-sm">
+          <div class="fw-bold mb-1">Negativtrend %</div>
+          <div class="fs-4 text-<%= getKpiColor('negativeTrend', executiveKpis.negativeTrend) %>">
+            <%= executiveKpis.negativeTrend %>
+          </div>
+          <div class="small text-muted mt-2">
+            Veränderung negativer Antworten<br>
+            im Vergleich zur Vorperiode (3 Monate).
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<% } %>

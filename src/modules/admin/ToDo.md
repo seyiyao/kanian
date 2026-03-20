@@ -1,0 +1,1 @@
+DSGVO-konform	🟡	Logging passiert verschlüsselt, aber ggf. ergänzen: Consent-Hinweis im UI

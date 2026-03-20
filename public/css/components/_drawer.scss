@@ -1,0 +1,125 @@
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 1040;
+    animation: fadeIn 0.15s ease-out;
+  }
+  
+  .drawer-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 640px;
+    max-width: 96%;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    background: #ffffff;
+    z-index: 1050;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.18s ease-out;
+    border-left: 1px solid #e5e7eb;
+  }
+  
+  .drawer-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .drawer-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  
+  .drawer-body {
+    flex: 1 1 auto;
+    min-height: 0;
+  
+    padding: 1.5rem;
+  
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .drawer-section {
+    margin-bottom: 2rem;
+  }
+  
+  .drawer-section-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+    margin-bottom: 1rem;
+  }
+  
+  .drawer-footer {
+    position: sticky;
+    bottom: 0;
+  
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    background: #ffffff;
+  
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  
+    z-index: 2;
+  }
+  
+  @keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .permissions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+    gap: 0.75rem 1rem;
+  }
+  
+  .permission-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  
+  .permission-item:hover {
+    background: #f8fafc;
+  }
+  
+  .permission-content {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .permission-key {
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: #111827;
+  }
+  
+  .permission-desc {
+    font-size: 0.78rem;
+    color: #6b7280;
+  }

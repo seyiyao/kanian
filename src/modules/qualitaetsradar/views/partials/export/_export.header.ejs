@@ -1,0 +1,16 @@
+<h1 style="color:#0d3c6e; font-weight:600; margin-bottom:5px;">
+    Begehungs-Statistiken
+  </h1>
+  
+  <p>
+    <small>Exportiert am: <%= new Date().toLocaleString('de-DE') %></small>
+  </p>
+  
+  <% if (from || to || selectedKategorie) { %>
+    <p>
+      <strong>Filter:</strong>
+      <% if (from) { %> Von: <%= from %> <% } %>
+      <% if (to) { %> Bis: <%= to %> <% } %>
+      <% if (selectedKategorie) { %> Kategorie: <%= selectedKategorie %> <% } %>
+    </p>
+  <% } %>

@@ -1,0 +1,17 @@
+<% var layout = typeof layout !== 'undefined' ? layout : 'layout'; %>
+<% var title = typeof title !== 'undefined' ? title : 'Nicht berechtigt'; %>
+<% var bodyClass = typeof bodyClass !== 'undefined' ? bodyClass : 'unauthorized-page'; %>
+
+<main class="flex flex-col items-center justify-center min-h-screen p-6 text-center bg-gray-50">
+  <div class="max-w-md">
+    <div class="text-8xl mb-6">🚫</div>
+    <h1 class="text-4xl font-bold text-red-600 mb-4">403 – Kein Zugriff</h1>
+    <p class="text-lg text-gray-700 mb-6">
+      Du hast keine Berechtigung, diese Seite aufzurufen.<br>
+      Bitte wende dich an deinen Administrator, um entsprechende Zugriffsrechte zu erhalten.
+    </p>
+    <a href="/" class="inline-block bg-blue-600 text-white font-semibold py-2 px-4 rounded hover:bg-blue-700 transition">
+      🔙 Zurück zur Startseite
+    </a>
+  </div>
+</main>

@@ -1,0 +1,42 @@
+<div class="dashboard-card mt-4">
+
+    <table class="table table-striped align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Datum</th>
+          <th>Prüfbereich</th>
+          <th>Durchführer</th>
+          <th class="text-end">Aktion</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+        <% sessions.forEach(s => { %>
+          <tr>
+            <td>
+              <%= new Date(s.durchfuehrung).toLocaleString('de-DE') %>
+            </td>
+  
+            <td>
+              <%= s.kategorie_titel || '—' %>
+            </td>
+  
+            <td>
+              <%= s.durchfuehrender_name || '—' %>
+            </td>
+  
+            <td class="text-end">
+              <% if (hasPermission('begehungen.read')) { %>
+                <a href="/qualitaetsradar/session/<%= s.uuid %>"
+                   class="btn btn-sm btn-outline-primary">
+                  Details
+                </a>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+  
+    </table>
+  
+  </div>

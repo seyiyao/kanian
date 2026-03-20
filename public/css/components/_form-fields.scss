@@ -1,0 +1,60 @@
+// ========================================
+// 🧩 Form Fields – Standard, Fokus, Fehler
+// ========================================
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="search"],
+textarea,
+select,
+.form-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+
+  &:focus {
+    background-color: var(--surface-alt);
+    border-color: var(--primary);
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: var(--surface-alt);
+  }
+
+  &.error {
+    border-color: var(--danger);
+  }
+}
+
+/* 📅 Kalender- und Uhr-Button bei datetime-local sichtbar machen */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  background-color: var(--primary);
+  color: #fff;
+  border-radius: 0.3rem;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+/* Hover-Effekt */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+  background-color: var(--primary-dark, #0b5ed7);
+}

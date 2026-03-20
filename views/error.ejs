@@ -1,0 +1,36 @@
+<% 
+  var layout = typeof layout !== 'undefined' ? layout : 'layout'; 
+  var title = typeof title !== 'undefined' ? title : 'Fehler'; 
+  var bodyClass = typeof bodyClass !== 'undefined' ? bodyClass : 'error-page'; 
+  var errorCodeSafe = typeof errorCode !== 'undefined' ? errorCode : 500;
+  var errorTitleSafe = typeof errorTitle !== 'undefined' ? errorTitle : 'Ein Fehler ist aufgetreten';
+  var errorMessageSafe = typeof errorMessage !== 'undefined' ? errorMessage : 'Bitte versuchen Sie es später erneut.';
+%>
+
+<main class="container text-center mt-5">
+  <h1 style="font-size: 5rem;">😵</h1>
+  
+  <h2 class="mt-4 mb-2 text-danger">
+    <%= errorCodeSafe %> – <%= errorTitleSafe %>
+  </h2>
+  
+  <p class="lead mt-3">
+    <%= errorMessageSafe %>
+  </p>
+
+  <% if (errorCodeSafe === 403 && errorTitleSafe === 'Setup gesperrt') { %>
+    <p class="text-muted mt-3">
+      Der Zugriff auf die Setup-Seite ist in der Produktivumgebung deaktiviert, sobald ein Benutzer vorhanden ist.
+      Bitte wende dich an den Administrator oder technischen Support.
+    </p>
+  <% } %>
+
+  <% if (typeof errorStack !== 'undefined' && errorStack && process.env.NODE_ENV !== 'production') { %>
+    <hr>
+    <pre style="text-align: left; background: #f8f8f8; padding: 20px; overflow-x: auto; border: 1px solid #ddd;">
+<%= errorStack %>
+    </pre>
+  <% } %>
+
+  <a href="/" class="btn btn-primary mt-4">🔙 Zurück zur Startseite</a>
+</main>

@@ -1,0 +1,47 @@
+<%
+  const activeTab = req.query.tab || 'executive';
+  const baseQuery = { ...req.query, tab: activeTab };
+%>
+
+<div class="workspace-header">
+  <div>
+    <h1 class="workspace-title">Begehungsstatistiken</h1>
+    <div class="workspace-subtitle">
+      Strategische & operative Qualitätsanalyse
+    </div>
+  </div>
+
+  <% if (hasPermission('begehungen.stats.export')) { %>
+    <div class="d-flex gap-2 flex-wrap">
+
+      <!-- ============================= -->
+      <!-- 📄 PDF (alle Tabs erlaubt)   -->
+      <!-- ============================= -->
+      <a href="/qualitaetsradar/stats/export/pdf?<%= new URLSearchParams(baseQuery).toString() %>"
+         class="btn btn-outline-danger btn-sm">
+        <i class="fa fa-file-pdf me-1"></i> PDF
+      </a>
+
+      <!-- ============================= -->
+      <!-- 📊 PowerPoint (nur Operativ) -->
+      <!-- ============================= -->
+      <% if (activeTab === 'operativ') { %>
+        <a href="/qualitaetsradar/stats/export/ppt?<%= new URLSearchParams(baseQuery).toString() %>"
+           class="btn btn-outline-warning btn-sm">
+          <i class="fa fa-file-powerpoint me-1"></i> PowerPoint
+        </a>
+      <% } %>
+
+      <!-- ============================= -->
+      <!-- 📈 Excel (nur Operativ)      -->
+      <!-- ============================= -->
+      <% if (activeTab === 'operativ') { %>
+        <a href="/qualitaetsradar/export/audit/matrix/excel?<%= new URLSearchParams(baseQuery).toString() %>"
+           class="btn btn-outline-success btn-sm">
+          <i class="fa fa-file-excel me-1"></i> Excel
+        </a>
+      <% } %>
+
+    </div>
+  <% } %>
+</div>

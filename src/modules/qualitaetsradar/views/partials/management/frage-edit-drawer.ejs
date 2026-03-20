@@ -1,0 +1,100 @@
+<div class="drawer-overlay" data-drawer-close></div>
+
+<div class="drawer-panel">
+
+  <div class="drawer-header">
+    <h5 class="drawer-title">Frage bearbeiten</h5>
+    <button type="button" class="btn-close" data-drawer-close></button>
+  </div>
+
+  <form method="POST"
+        action="/qualitaetsradar/management/fragen/<%= frage.uuid %>"
+        data-drawer-form
+        class="d-flex flex-column h-100">
+
+    <div class="drawer-body">
+
+      <!-- 🔔 GOVERNANCE HINWEIS -->
+      <div class="alert alert-info small mb-4">
+        <strong>Hinweis zur Struktur:</strong><br>
+        • Der Prüfbereich ist fest zugeordnet und kann nicht geändert werden.<br>
+        • Eine Änderung des Antwortsets erzeugt automatisch eine neue Version der Frage.<br>
+        • Bereits durchgeführte Begehungen bleiben unverändert.
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-title">Grunddaten</div>
+
+        <div class="mb-3">
+          <label class="form-label">Fragetext</label>
+          <input type="text"
+                 name="frage"
+                 value="<%= frage.frage %>"
+                 class="form-control form-control-lg"
+                 required />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Beschreibung</label>
+          <textarea name="beschreibung"
+                    class="form-control"
+                    rows="3"><%= frage.beschreibung || '' %></textarea>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-title">Antwortlogik</div>
+
+        <div class="mb-3">
+          <label class="form-label">Antwortset</label>
+          <select name="answer_set_key"
+                  class="form-select"
+                  required>
+            <% antwortsets.forEach(set => { %>
+              <option value="<%= set.key %>"
+                <%= frage.answer_set_key === set.key ? 'selected' : '' %>>
+                <%= set.label %> (v<%= set.version %>)
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input"
+                 type="checkbox"
+                 name="pflichtfeld"
+                 <%= frage.pflichtfeld ? 'checked' : '' %> />
+          <label class="form-check-label">
+            Pflichtfeld
+          </label>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-title">Zuordnung</div>
+
+        <input type="text"
+               class="form-control"
+               value="<%= frage.pruefbereich?.titel || '' %>"
+               disabled />
+      </div>
+
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button"
+              class="btn btn-outline-secondary"
+              data-drawer-close>
+        Abbrechen
+      </button>
+      <button type="submit"
+              class="btn btn-primary">
+        Speichern
+      </button>
+    </div>
+
+  </form>
+
+</div>

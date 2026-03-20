@@ -1,0 +1,40 @@
+<% title = "Admin Cockpit" %>
+<% bodyClass = "admin-cockpit-page" %>
+
+<div class="admin-cockpit">
+
+  <% if (message) { %>
+    <div class="flash <%= message.type %>">
+      <%= message.text %>
+    </div>
+  <% } %>
+
+  <header class="admin-cockpit-header">
+
+    <h1>Admin Cockpit</h1>
+
+    <p class="info-text">
+      Mandantenadministration und Systemkontrolle
+    </p>
+
+  </header>
+
+
+  <!-- KPI ROW -->
+
+  <%- include('./partials/admin-kpi-row', { kpis }) %>
+
+
+  <!-- PANELS -->
+
+  <div class="admin-panels-grid">
+
+    <%- include('./partials/admin-organisation-panel') %>
+
+    <%- include('./partials/admin-security-panel', { user }) %>
+
+    <%- include('./partials/admin-system-panel') %>
+
+  </div>
+
+</div>

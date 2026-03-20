@@ -1,0 +1,66 @@
+<% layout = 'core-layout' %>
+<% title = '🏢 Tenants verwalten' %>
+
+<main class="container py-4">
+  <h1>🏢 Tenants verwalten</h1>
+<div class="mb-3">
+  <a href="/admin/audit-log" class="btn btn-secondary">🧾 Audit-Protokoll anzeigen</a>
+</div>
+  <!-- Neuer Tenant -->
+<form method="POST" action="/core/admin/tenants/create">
+
+  <%- include('partials/csrf-field') %>    <div class="col-md-4">
+      <input type="text" class="form-control" name="name" placeholder="Name" required>
+    </div>
+    <div class="col-md-4">
+      <input type="text" class="form-control" name="address" placeholder="Adresse">
+    </div>
+    <div class="col-md-4">
+      <input type="email" class="form-control" name="contact_email" placeholder="Kontakt E-Mail" required>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-success">➕ Hinzufügen</button>
+    </div>
+  </form>
+
+  <!-- Liste -->
+  <table class="table table-striped">
+    <thead><tr><th>Name</th><th>Adresse</th><th>E-Mail</th><th>Status</th><th>Aktionen</th></tr></thead>
+    <tbody>
+      <% tenants.forEach(t => { %>
+        <tr>
+          <td><%= t.name %></td>
+          <td><%= t.address || '-' %></td>
+          <td><%= t.contact_email %></td>
+          <td><%= t.is_active ? '✅ Aktiv' : '❌ Inaktiv' %></td>
+          <td>
+            <form method="POST" action="/admin/tenants/toggle" style="display:inline;">
+  <%- include('partials/csrf-field') %>              <input type="hidden" name="id" value="<%= t.id %>">
+              <input type="hidden" name="isActive" value="<%= t.is_active ? 0 : 1 %>">
+              <button class="btn btn-sm <%= t.is_active ? 'btn-warning' : 'btn-success' %>">
+                <%= t.is_active ? 'Deaktivieren' : 'Aktivieren' %>
+              </button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  <nav aria-label="Tenant navigation">
+    <ul class="pagination justify-content-center">
+      <% if (currentPage > 1) { %>
+        <li class="page-item"><a class="page-link" href="?page=<%= currentPage - 1 %>">Zurück</a></li>
+      <% } %>
+      <% for (let i = 1; i <= totalPages; i++) { %>
+        <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+          <a class="page-link" href="?page=<%= i %>"><%= i %></a>
+        </li>
+      <% } %>
+      <% if (currentPage < totalPages) { %>
+        <li class="page-item"><a class="page-link" href="?page=<%= currentPage + 1 %>">Weiter</a></li>
+      <% } %>
+    </ul>
+  </nav>
+</main>

@@ -1,0 +1,8 @@
+<!--📁 src/modules/reports/views/mdk-report.ejs -->
+<h1>MDK / QM-Report</h1>
+<table>
+  <tr><th>Ticket</th><th>Status</th><th>Erstellt am</th></tr>
+  <% data.forEach(t => { %>
+    <tr><td><%= t.title %></td><td><%= t.status %></td><td><%= t.created_at %></td></tr>
+  <% }) %>
+</table>

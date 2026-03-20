@@ -1,0 +1,26 @@
+<% layout = 'layout' %>
+<% title = 'Meine Aktivitäten – Kanian' %>
+<% bodyClass = 'audit-logs-page' %>
+
+<h2>🕵️‍♂️ Meine Aktivitäten</h2>
+
+<table class="audit-table">
+  <thead>
+    <tr>
+      <th>Zeitpunkt</th>
+      <th>Aktion</th>
+      <th>IP-Adresse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% logs.forEach(log => { %>
+      <tr>
+        <td><%= new Date(log.created_at).toLocaleString('de-DE') %></td>
+        <td><%= log.action %></td>
+        <td><%= log.ip %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<a href="/profil" class="btn-small">⬅️ Zurück</a>

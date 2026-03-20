@@ -1,0 +1,40 @@
+<% if (pagination && pagination.totalPages > 1) { %>
+  <%
+    const qs = new URLSearchParams(queryString || '');
+    qs.delete('page');
+  %>
+  
+  <nav aria-label="Seiten">
+    <ul class="pagination justify-content-center">
+  
+      <li class="page-item <%= pagination.page === 1 ? 'disabled' : '' %>">
+        <a class="page-link"
+           href="?<%= qs.toString() %>&page=<%= pagination.page - 1 %>">
+          Zurück
+        </a>
+      </li>
+  
+      <% for (let p = 1; p <= pagination.totalPages; p++) { %>
+        <li class="page-item <%= p === pagination.page ? 'active' : '' %>">
+          <a class="page-link"
+             href="?<%= qs.toString() %>&page=<%= p %>">
+            <%= p %>
+          </a>
+        </li>
+      <% } %>
+  
+      <li class="page-item <%= pagination.page === pagination.totalPages ? 'disabled' : '' %>">
+        <a class="page-link"
+           href="?<%= qs.toString() %>&page=<%= pagination.page + 1 %>">
+          Weiter
+        </a>
+      </li>
+    </ul>
+  
+    <p class="text-center text-muted small">
+      Seite <%= pagination.page %> von <%= pagination.totalPages %>
+      (Gesamt: <%= pagination.totalCount %>)
+    </p>
+  </nav>
+  <% } %>
+  

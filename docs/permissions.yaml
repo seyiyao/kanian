@@ -1,0 +1,106 @@
+permissions:
+
+  # -----------------------------
+  # ADMIN SYSTEM
+  # -----------------------------
+
+  - key: admin.panel.view
+    description: Admin Panel anzeigen
+
+  - key: admin.users.manage
+    description: Benutzerverwaltung
+
+  - key: admin.roles.manage
+    description: Rollen verwalten
+
+  - key: admin.permissions.manage
+    description: Berechtigungen verwalten
+
+  - key: logs.security.view
+    description: Sicherheitslogs einsehen
+
+
+  # -----------------------------
+  # USERS
+  # -----------------------------
+
+  - key: users.view
+    description: Benutzer einsehen
+
+  - key: users.create
+    description: Benutzer erstellen
+
+  - key: users.edit
+    description: Benutzer bearbeiten
+
+  - key: users.delete
+    description: Benutzer löschen
+
+  - key: users.reset_password
+    description: Passwort zurücksetzen
+
+  - key: users.security
+    description: Sicherheitsdaten einsehen
+
+
+  # -----------------------------
+  # MODULE ACCESS
+  # -----------------------------
+
+  - key: module.dashboard
+    description: Zugriff auf Dashboard
+
+  - key: module.begehungen
+    description: Zugriff auf Begehungen Modul
+
+  - key: module.tasks
+    description: Zugriff auf Tasks Modul
+
+
+  # -----------------------------
+  # BEGEHUNGEN
+  # -----------------------------
+
+  - key: begehungen.view
+    description: Begehungen einsehen
+
+  - key: begehungen.edit
+    description: Begehungen bearbeiten
+
+  - key: begehungen.execute
+    description: Begehungen durchführen
+
+  - key: begehungen.stats.view
+    description: Statistiken im Qualitätsradar ansehen
+
+  - key: begehungen.governance
+    description: Governance Zugriff Begehungen
+
+  - key: begehungen.massnahmen.create
+    description: Maßnahmen aus Begehungen freigeben
+
+  - key: begehungen.massnahmen.ignore
+    description: Maßnahmenvorschläge verwerfen
+  # -----------------------------
+  # TASKS / TICKETS
+  # -----------------------------
+
+  - key: tasks.tickets.view
+    description: Tickets einsehen
+
+  - key: tasks.tickets.create
+    description: Tickets erstellen
+
+  - key: tasks.tickets.update
+    description: Tickets bearbeiten
+
+  - key: tasks.tickets.assign
+    description: Tickets zuweisen
+
+  - key: tasks.tickets.close
+    description: Tickets schließen
+
+  - key: tasks.tickets.export
+    description: Tickets exportieren
+  - key: tasks.tickets.comment
+    description: Kommentare zu Tickets hinzufügen

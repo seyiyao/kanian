@@ -1,0 +1,37 @@
+/api/v1/catalog:
+  get:
+    summary: Liste aller Assets
+    tags: [Catalog]
+    security: [{ BearerAuth: [] }]
+    parameters:
+      - in: query
+        name: showArchived
+        schema: { type: string, enum: ['0','1'] }
+      - in: query
+        name: mpg
+        schema: { type: string, enum: ['0','1'] }
+      - in: query
+        name: geraete
+        schema: { type: string, enum: ['0','1'] }
+      - in: query
+        name: q
+        schema: { type: string }
+    responses:
+      '200':
+        description: Erfolgreich
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CatalogListResponse'
+  post:
+    summary: Neues Asset anlegen
+    tags: [Catalog]
+    security: [{ BearerAuth: [] }]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CatalogCreate'
+    responses:
+      '201': { description: Erstellt }

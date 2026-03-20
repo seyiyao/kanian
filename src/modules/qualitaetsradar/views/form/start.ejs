@@ -1,0 +1,61 @@
+<% layout = 'layout' %>
+<% title = title || 'Begehung starten' %>
+
+<div class="container mt-4">
+
+  <!-- 🔷 Workspace Header -->
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">
+        Begehung starten
+      </h1>
+      <div class="workspace-subtitle">
+        Neue Sitzung beginnen
+      </div>
+    </div>
+  </div>
+
+
+  <form
+    action="/qualitaetsradar/form/start"
+    method="POST"
+  >
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <% if (Array.isArray(kategorien) && kategorien.length) { %>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">
+          Kategorie wählen
+        </label>
+
+        <select
+          name="pruefbereich_id"
+          class="form-select"
+          required
+        >
+          <option value="">Bitte auswählen</option>
+
+          <% kategorien.forEach(k => { %>
+            <option value="<%= k.uuid %>">
+              <%= k.titel %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        <i class="fa fa-play"></i> Sitzung starten
+      </button>
+
+    <% } else { %>
+
+      <div class="alert alert-warning">
+        Keine aktiven Kategorien vorhanden.
+      </div>
+
+    <% } %>
+
+  </form>
+
+</div>

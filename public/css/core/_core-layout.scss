@@ -1,0 +1,34 @@
+/* ======================================================
+   CORE LAYOUT
+   Platform Domain
+====================================================== */
+
+.core-app {
+
+    background: #f5f7fa;
+    min-height: 100vh;
+  
+    display: flex;
+    flex-direction: column;
+  
+  }
+  
+  .core-container {
+  
+    width: 100%;
+    max-width: 1280px;
+  
+    margin: 0 auto;
+  
+    padding: 32px;
+  
+  }
+  
+  .core-cockpit-grid {
+  
+    display: flex;
+    flex-direction: column;
+  
+    gap: 28px;
+  
+  }

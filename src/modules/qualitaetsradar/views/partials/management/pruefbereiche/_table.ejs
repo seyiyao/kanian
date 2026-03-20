@@ -1,0 +1,70 @@
+<div class="dashboard-card">
+
+    <% if (!kategorien || kategorien.length === 0) { %>
+  
+      <div class="text-center text-muted py-5">
+        Keine Prüfbereiche vorhanden.
+      </div>
+  
+    <% } else { %>
+  
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Titel</th>
+            <th>Theme</th>
+            <th>Status</th>
+            <th class="text-center">Aktionen</th>
+          </tr>
+        </thead>
+  
+        <tbody>
+          <% kategorien.forEach(k => { %>
+            <tr>
+  
+              <td>
+                <strong><%= k.titel %></strong>
+              </td>
+  
+              <td class="text-muted">
+                <%= begehungThemes[k.theme] || k.theme %>
+              </td>
+  
+              <td>
+                <% if (k.aktiv) { %>
+                  <span class="badge bg-success">Aktiv</span>
+                <% } else { %>
+                  <span class="badge bg-secondary">Deaktiviert</span>
+                <% } %>
+              </td>
+  
+              <td class="text-center">
+  
+                <% if (k.aktiv) { %>
+                  <form method="POST" class="d-inline"
+                        action="/qualitaetsradar/management/pruefbereiche/<%= k.uuid %>/delete">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                    <button type="submit" class="btn btn-sm btn-danger">
+                      Deaktivieren
+                    </button>
+                  </form>
+                <% } else { %>
+                  <form method="POST" class="d-inline"
+                        action="/qualitaetsradar/management/pruefbereiche/<%= k.uuid %>/reactivate">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                    <button type="submit" class="btn btn-sm btn-outline-success">
+                      Reaktivieren
+                    </button>
+                  </form>
+                <% } %>
+  
+              </td>
+  
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+  
+    <% } %>
+  
+  </div>

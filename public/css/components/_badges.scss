@@ -1,0 +1,230 @@
+// ===================================================================
+// 🧱 STATUS BADGES – ENTERPRISE DESIGN SYSTEM (SaaS-ready, clean, WCAG)
+// ===================================================================
+
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  text-transform: none;
+  user-select: none;
+  transition: 
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  // ----------------------------
+  // Größenvarianten
+  // ----------------------------
+  &.sm {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-xs);
+  }
+
+  &.md {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.65rem;
+  }
+
+  &.lg {
+    font-size: 0.9rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-md);
+  }
+
+  // ----------------------------
+  // Farbvarianten (Corporate / SaaS Standard)
+  // ----------------------------
+
+  &.primary {
+    background-color: var(--primary);
+    color: var(--btn-primary-text, #fff);
+  }
+
+  &.success {
+    background-color: var(--success);
+    color: #fff;
+  }
+
+  &.warning {
+    background-color: var(--warning);
+    color: #222;
+  }
+
+  &.danger {
+    background-color: var(--danger);
+    color: #fff;
+  }
+
+  &.info {
+    background-color: var(--info);
+    color: #fff;
+  }
+
+  &.neutral {
+    background-color: var(--surface-alt);
+    color: var(--text);
+  }
+
+  // ----------------------------
+  // Light / Outline Variants (Neutral UI)
+  // ----------------------------
+
+  &.light {
+    background-color: var(--surface);
+    color: var(--heading);
+    border: 1px solid var(--card-border);
+    font-weight: 500;
+  }
+
+  &.outline {
+    background-color: transparent;
+    border: 1px solid currentColor;
+    color: inherit;
+    font-weight: 500;
+
+    &.primary   { color: var(--primary); }
+    &.success   { color: var(--success); }
+    &.warning   { color: var(--warning); }
+    &.danger    { color: var(--danger); }
+    &.info      { color: var(--info); }
+    &.neutral   { color: var(--text-muted); }
+  }
+
+  // ----------------------------
+  // Interactive States
+  // ----------------------------
+
+  &:hover {
+    filter: brightness(0.95);
+  }
+
+  &.clickable {
+    cursor: pointer;
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+  }
+
+  &.disabled,
+  &[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.badge-ticket {
+  @extend .badge-status;
+  font-size: 0.78rem;
+  text-transform: none;
+
+  &.success  { background-color: var(--success);  color:#fff; }
+  &.primary  { background-color: var(--primary);  color:#fff; }
+  &.warning  { background-color: var(--warning);  color:#222; }
+  &.info     { background-color: var(--info);     color:#fff; }
+  &.secondary{ background-color: var(--surface-alt); color:var(--text); }
+  &.danger   { background-color: var(--danger);   color:#fff; }
+  &.dark     { background-color: var(--surface);  color:#fff; }
+}
+
+/* =======================================================
+   🪄 TICKET STATUS SELECTOR – Jira/Linear Style Upgrade
+   ======================================================= */
+
+/* =======================================================
+   🪄 TICKET STATUS SELECTOR – Semantic Token Based
+======================================================= */
+
+.status-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+
+  button,
+  .status-chip {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    background-color: var(--surface-muted);
+    color: var(--text-body);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+
+    &:hover {
+      background-color: var(--primary);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+
+    &.active {
+      background-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      pointer-events: none;
+    }
+
+    /* ===== Semantic Status Tokens ===== */
+
+    &.open {
+      background-color: var(--status-open-bg);
+      color: var(--status-open-text);
+    }
+
+    &.in_progress {
+      background-color: var(--status-progress-bg);
+      color: var(--status-progress-text);
+    }
+
+    &.review {
+      background-color: var(--status-review-bg);
+      color: var(--status-review-text);
+    }
+
+    &.closed {
+      background-color: var(--status-closed-bg);
+      color: var(--status-closed-text);
+    }
+
+    &.cancelled {
+      background-color: var(--status-cancelled-bg);
+      color: var(--status-cancelled-text);
+    }
+
+    &.archived {
+      background-color: var(--status-archived-bg);
+      color: var(--status-archived-text);
+    }
+  }
+}
+
+
+// =======================================================
+// 🔐 ROLE PERMISSION COUNT BADGE
+// =======================================================
+
+.badge-permissions {
+  @extend .badge-status;
+  @extend .primary;
+
+  min-width: 28px;
+  justify-content: center;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.55rem;
+}

@@ -1,0 +1,66 @@
+<footer class="core-footer text-center">
+  <div class="footer-inner">
+    <p>© <%= new Date().getFullYear() %> Kanian Core-Admin</p>
+    <p class="footer-links">
+      <a href="/core/admin" class="footer-link">🏠 Dashboard</a>
+      <span>|</span>
+      <a href="/core/logs" class="footer-link">🧾 Logs</a>
+      <span>|</span>
+      <a href="/core/settings" class="footer-link">⚙️ Einstellungen</a>
+    </p>
+  </div>
+
+  <!-- Optional: CSP-sicherer Inline-Script-Block -->
+  <script nonce="<%= cspNonce %>">
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log("✅ Core-Footer geladen (CSP Nonce aktiv)");
+    });
+  </script>
+</footer>
+
+<style>
+  .core-footer {
+    background: #1e1e2f;
+    color: #d1d1d1;
+    padding: 1.25rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .core-footer .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .core-footer p {
+    margin: 0.3rem 0;
+  }
+
+  .core-footer .footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .core-footer .footer-link {
+    color: #8ab4f8;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .core-footer .footer-link:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 600px) {
+    .core-footer {
+      font-size: 0.8rem;
+      padding: 1rem;
+    }
+  }
+</style>

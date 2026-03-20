@@ -1,0 +1,102 @@
+<% layout = 'layout' %>
+<% title = 'Frage bearbeiten' %>
+
+<div class="container mt-4">
+
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">
+        Frage bearbeiten
+      </h1>
+      <div class="workspace-subtitle">
+        <%= frage.frage %>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-card mt-4">
+
+    <form method="POST"
+          action="/qualitaetsradar/management/fragen/<%= frage.uuid %>">
+
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+      <!-- Fragetext -->
+      <div class="mb-3">
+        <label class="form-label">Fragetext</label>
+        <input type="text"
+               name="frage"
+               value="<%= frage.frage %>"
+               class="form-control"
+               required />
+      </div>
+
+      <!-- Beschreibung -->
+      <div class="mb-3">
+        <label class="form-label">Beschreibung</label>
+        <input type="text"
+               name="beschreibung"
+               value="<%= frage.beschreibung || '' %>"
+               class="form-control" />
+      </div>
+
+      <!-- AnswerSet editierbar -->
+      <div class="mb-3">
+        <label class="form-label">Antwortset</label>
+
+        <select name="answer_set_key"
+                class="form-select"
+                required>
+          <% antwortsets.forEach(set => { %>
+            <option value="<%= set.key %>"
+              <%= frage.answer_set_key === set.key ? 'selected' : '' %>>
+              <%= set.label %> (v<%= set.version %>)
+            </option>
+          <% }) %>
+        </select>
+
+        <input type="hidden"
+               name="answer_set_version"
+               value="<%= frage.answer_set_version %>" />
+
+        <div class="alert alert-warning mt-3 mb-0">
+          <strong>Strukturhinweis:</strong><br>
+          Eine Änderung des Antwortsets erzeugt technisch eine neue Frage.
+          Bestehende Sessions bleiben unverändert.
+          Bereits gespeicherte Antworten werden nicht angepasst.
+        </div>
+      </div>
+
+      <!-- Pflichtfeld -->
+      <div class="form-check mb-3">
+        <input class="form-check-input"
+               type="checkbox"
+               name="pflichtfeld"
+               <%= frage.pflichtfeld ? 'checked' : '' %> />
+        <label class="form-check-label">
+          Pflichtfeld
+        </label>
+      </div>
+
+      <!-- Prüfbereich readonly -->
+      <div class="mb-3">
+        <label class="form-label">Prüfbereich</label>
+        <input type="text"
+               class="form-control"
+               value="<%= frage.pruefbereich.titel %>"
+               disabled />
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        <i class="fa fa-save"></i> Speichern
+      </button>
+
+      <a href="/qualitaetsradar/management/fragen"
+         class="btn btn-secondary ms-2">
+        Abbrechen
+      </a>
+
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,33 @@
+// =========================================
+// 🎯 Bootstrap Bridge – ONLY Sass Variables
+// =========================================
+
+// Bootstrap Farben
+$primary:   #0055a5 !default;
+$secondary: #6c757d !default;
+$success:   #198754 !default;
+$info:      #0dcaf0 !default;
+$warning:   #ffc107 !default;
+$danger:    #dc3545 !default;
+$light:     #f8f9fa !default;
+$dark:      #212529 !default;
+
+// Body
+$body-bg:    #ffffff !default;
+$body-color: #212529 !default;
+
+// Cards
+$card-bg:            #ffffff !default;
+$card-border-color:  #e0e0e0 !default;
+
+// Bootstrap Theme Map
+$theme-colors: (
+  "primary":   $primary,
+  "secondary": $secondary,
+  "success":   $success,
+  "info":      $info,
+  "warning":   $warning,
+  "danger":    $danger,
+  "light":     $light,
+  "dark":      $dark
+);

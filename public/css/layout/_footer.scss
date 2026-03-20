@@ -1,0 +1,58 @@
+// ===================================================
+// 🔻 Optimierter Footer – visuelle Trennung, leserlich
+// ===================================================
+
+.footer {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg) var(--space-md);
+  font-size: 0.9rem;
+  text-align: center;
+  background-color: var(--surface);
+  color: var(--text-muted);
+  border-top: 1px solid var(--card-border);
+  box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.04); // 🌟 Abgrenzung nach oben
+  line-height: 1.6;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-sm);
+  }
+
+  &__text {
+    margin: 0.3rem 0;
+  }
+
+  &__link {
+    color: var(--primary);
+    text-decoration: underline;
+    font-weight: 500;
+    transition: color 0.2s ease-in-out, text-decoration 0.2s ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--primary-dark);
+      text-decoration: none;
+      outline: none;
+    }
+  }
+}
+
+// 🌚 Dark Mode
+html.dark .footer {
+  background-color: var(--surface-alt);
+  color: var(--text-muted);
+  border-top-color: var(--surface-border);
+}
+
+// 📱 Mobile Optimization
+@media (max-width: 576px) {
+  .footer {
+    font-size: 0.85rem;
+    padding: var(--space-md) var(--space-sm);
+
+    &__text {
+      margin: 0.4rem 0;
+    }
+  }
+}

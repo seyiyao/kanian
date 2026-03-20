@@ -1,0 +1,182 @@
+<% layout = 'core-layout' %>
+<% title = 'Platform Audit Log' %>
+
+<div class="core-audit-log-page">
+
+  <div class="core-page-header">
+
+    <h2 class="core-page-title">
+      Platform Audit Log
+    </h2>
+
+  </div>
+
+
+  <!-- FILTER BAR -->
+
+  <div class="core-audit-toolbar">
+
+    <div class="core-audit-filters">
+
+      <label class="core-label">
+        Tenant
+      </label>
+
+      <select
+        id="tenantFilter"
+        class="form-select"
+      >
+
+        <option value="">
+          Alle Tenants
+        </option>
+
+        <% tenants.forEach(t => { %>
+
+          <option value="<%= t.id %>">
+            <%= t.slug %>
+          </option>
+
+        <% }) %>
+
+      </select>
+
+    </div>
+
+  </div>
+
+
+  <!-- TABLE -->
+
+  <div class="core-audit-table-container">
+
+    <div id="auditTable" class="core-loading">
+      Lade Audit Logs…
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<script nonce="<%= cspNonce %>">
+
+async function loadLogs(page = 1) {
+
+  const tenant_id =
+    document.getElementById('tenantFilter').value || '';
+
+  const res = await fetch(
+    `/core/admin/audit-log/paginated?page=${page}&tenant_id=${tenant_id}`,
+    { credentials: 'same-origin' }
+  );
+
+  const data = await res.json();
+
+
+  const table = document.createElement('table');
+
+  table.className = 'core-table';
+
+
+  table.innerHTML = `
+
+  <thead>
+
+    <tr>
+      <th>Datum</th>
+      <th>Tenant</th>
+      <th>Aktion</th>
+      <th>User</th>
+      <th>Beschreibung</th>
+      <th>Modul</th>
+    </tr>
+
+  </thead>
+
+  <tbody>
+
+    ${data.logs.map(l => `
+
+      <tr>
+
+        <td>
+          ${new Date(l.timestamp).toLocaleString('de-DE')}
+        </td>
+
+        <td>
+          ${l.tenant_slug}
+        </td>
+
+        <td>
+          <span class="core-action-badge">
+            ${l.action}
+          </span>
+        </td>
+
+        <td>
+          ${l.user_label || l.user_id || '-'}
+        </td>
+
+        <td>
+          ${l.description || '-'}
+        </td>
+
+        <td>
+          ${l.module || '-'}
+        </td>
+
+      </tr>
+
+    `).join('')}
+
+  </tbody>
+
+  `;
+
+
+  const pagination = document.createElement('div');
+
+  pagination.className = 'core-pagination';
+
+
+  const totalPages = Math.ceil(data.total / 50);
+
+
+  pagination.innerHTML = `
+
+  ${Array.from({ length: totalPages }, (_, i) => `
+
+    <button
+      class="core-page-btn ${i+1 === page ? 'active' : ''}"
+      onclick="loadLogs(${i+1})"
+    >
+      ${i+1}
+    </button>
+
+  `).join('')}
+
+  `;
+
+
+  const container =
+    document.getElementById('auditTable');
+
+  container.innerHTML = '';
+
+  container.appendChild(table);
+
+  container.appendChild(pagination);
+
+}
+
+
+document
+  .getElementById('tenantFilter')
+  .addEventListener('change', () => loadLogs(1));
+
+
+loadLogs();
+
+</script>

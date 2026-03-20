@@ -1,0 +1,34 @@
+<%
+const safeTitle = typeof title !== 'undefined' ? title : null;
+const safeMessage = typeof message !== 'undefined' ? message : null;
+const safeActions = Array.isArray(typeof actions !== 'undefined' ? actions : null)
+  ? actions
+  : [];
+%>
+
+<div class="alert alert-light border text-center py-5">
+
+  <% if (safeTitle) { %>
+    <h5 class="fw-semibold mb-2">
+      <%= safeTitle %>
+    </h5>
+  <% } %>
+
+  <% if (safeMessage) { %>
+    <p class="text-muted mb-3">
+      <%= safeMessage %>
+    </p>
+  <% } %>
+
+  <% if (safeActions.length) { %>
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+      <% safeActions.forEach(a => { %>
+        <a href="<%= a.href %>"
+           class="btn btn-sm <%= a.class || 'btn-primary' %>">
+          <%= a.label %>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+
+</div>

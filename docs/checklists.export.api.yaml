@@ -1,0 +1,247 @@
+openapi: 3.0.3
+info:
+  title: Sanovia-X04 – Checklisten-Export API
+  version: 1.0.0
+  description: |
+    API zum Exportieren von Checklisten und Fotos (PDF, CSV, XLSX).
+    Unterstützt Hygiene, Facility, Technik, Pflege und weitere Module.
+  contact:
+    name: Sanovia IT-Support
+    email: support@sanovia.de
+    url: https://sanovia.de
+
+tags:
+  - name: Checklists Export
+    description: Endpunkte für Checklisten- und Foto-Exporte (PDF, CSV, XLSX, ZIP)
+
+  - name: Checklists Verwaltung
+    description: Update, Delete und Statistik-Funktionen für Checklisten
+
+paths:
+  /api/v1/checklists/{module}/{id}/export-pdf:
+    get:
+      summary: Einzelne Checkliste als PDF exportieren
+      tags:
+        - Checklists Export
+      parameters:
+        - name: module
+          in: path
+          required: true
+          description: Modulname (z.B. hygiene, technik, facility)
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          description: ID der Checkliste
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Erfolgreicher PDF-Download
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Checkliste nicht gefunden
+        '500':
+          description: Fehler beim PDF-Export
+
+  /api/v1/checklists/{module}/{id}/export-photos:
+    get:
+      summary: Alle Fotos einer Checkliste als ZIP-Archiv exportieren
+      tags:
+        - Checklists Export
+      parameters:
+        - name: module
+          in: path
+          required: true
+          description: Modulname (z.B. hygiene, technik, facility)
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          description: ID der Checkliste
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Erfolgreicher ZIP-Download
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Fotos nicht gefunden
+        '500':
+          description: Fehler beim ZIP-Export
+
+  /api/v1/checklists/{module}/export:
+    get:
+      summary: Gesamtexport aller Checklisten eines Moduls (PDF, CSV, XLSX)
+      tags:
+        - Checklists Export
+      parameters:
+        - name: module
+          in: path
+          required: true
+          description: Modulname (z.B. hygiene, technik, facility)
+          schema:
+            type: string
+        - name: format
+          in: query
+          required: false
+          description: Exportformat (pdf, csv, xlsx)
+          schema:
+            type: string
+            enum: [pdf, csv, xlsx]
+            default: pdf
+        - name: from
+          in: query
+          required: false
+          description: Startdatum (YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          required: false
+          description: Enddatum (YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Erfolgreicher Dateiexport
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+            text/csv:
+              schema:
+                type: string
+        '204':
+          description: Keine Checklisten gefunden
+        '400':
+          description: Ungültige Anfrageparameter
+        '500':
+          description: Fehler beim Export
+
+  /api/v1/checklists/{module}/{id}/update:
+    put:
+      summary: Aktualisiert eine bestehende Checkliste (nur Metadaten, keine Items)
+      tags:
+        - Checklists Verwaltung
+      parameters:
+        - name: module
+          in: path
+          required: true
+          description: Modulname (z.B. hygiene, technik, etc.)
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          description: ID der Checkliste
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - type
+                - user_id
+              properties:
+                type:
+                  type: string
+                user_id:
+                  type: integer
+      responses:
+        '200':
+          description: Checkliste erfolgreich aktualisiert
+        '400':
+          description: Ungültige Eingabedaten
+        '404':
+          description: Checkliste nicht gefunden
+        '500':
+          description: Fehler beim Aktualisieren
+
+  /api/v1/checklists/{module}/{id}/delete:
+    delete:
+      summary: Löscht eine bestehende Checkliste inkl. aller Items
+      tags:
+        - Checklists Verwaltung
+      parameters:
+        - name: module
+          in: path
+          required: true
+          description: Modulname (z.B. hygiene, technik, etc.)
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          description: ID der Checkliste
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Checkliste erfolgreich gelöscht
+        '404':
+          description: Checkliste nicht gefunden
+        '500':
+          description: Fehler beim Löschen
+
+  /api/v1/checklists/{module}/stats:
+    get:
+      summary: Statistik zu einem Checklisten-Modul abrufen (Durchschnitt, Defizite etc.)
+      tags:
+        - Checklists Verwaltung
+      parameters:
+        - name: module
+          in: path
+          required: true
+          description: Modulname (z.B. hygiene, technik, etc.)
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Erfolgreiche Statistik
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalItems:
+                    type: integer
+                  avgScore:
+                    type: string
+                  stats:
+                    type: object
+                    properties:
+                      "1":
+                        type: integer
+                      "2":
+                        type: integer
+                      "3":
+                        type: integer
+                      "4":
+                        type: integer
+                      "5":
+                        type: integer
+        '204':
+          description: Keine Checklisten gefunden
+        '500':
+          description: Fehler beim Abrufen der Statistik

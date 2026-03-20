@@ -1,0 +1,112 @@
+
+// =======================================================
+// 🏷️ Subbereiche-Zuweisung – Formularlayout & Responsivität
+// =======================================================
+
+.subbereich-box {
+  background-color: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  box-shadow: var(--elevation-low);
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem; // Mehr Abstand zwischen Subbereichen
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--elevation-medium);
+  }
+}
+.subbereich-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 1.2rem;
+  border-bottom: 2px solid var(--card-border);
+  padding-bottom: 0.5rem;
+}
+.station-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.station-card {
+  flex: 1 1 300px; // ca. 2-3 pro Zeile
+  min-width: 250px;
+}
+
+  .station-filter {
+    font-size: 0.95rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--card-border);
+  }
+
+  .no-results {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .sticky-bottom {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background-color: var(--surface);
+    border-top: 1px solid var(--card-border);
+    padding: 1rem 1rem;
+  }
+
+.form-check.station-check {
+  background-color: var(--surface-light);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid transparent;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  transition: background 0.2s ease;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  &:hover {
+    background-color: var(--surface-hover);
+    border-left-color: var(--primary);
+  }
+
+  input[type="checkbox"]:checked + label {
+    background-color: var(--success-bg);
+    border-left: 4px solid var(--success);
+    padding-left: 0.75rem;
+  }
+
+  .form-check-input {
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .form-check-label {
+    flex-grow: 1;
+    font-size: 0.95rem;
+
+    strong {
+      font-weight: 600;
+      color: var(--heading);
+      display: block;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .subbereich-box {
+    padding: 1rem;
+  }
+
+  .subbereich-title {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .station-card {
+    flex: 1 1 100%;
+  }
+}

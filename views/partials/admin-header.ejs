@@ -1,0 +1,47 @@
+<header class="admin-header">
+
+  <!-- Logo -->
+
+  <a href="/admin" class="logo" aria-label="Admin Cockpit">
+    <img src="/logo/kanian-logo.png" alt="Kanian">
+  </a>
+
+  <!-- Admin Navigation -->
+
+  <nav class="admin-nav" aria-label="Admin Navigation">
+
+    <a href="/admin/users" class="logo" aria-label="Admin">
+      Cockpit
+    </a>
+
+    <a href="/admin/teams">
+      Teams
+    </a>
+
+    <a href="/admin/roles">
+      Roles
+    </a>
+
+    <a href="/admin/audit/audit-log">
+      Audit
+    </a>
+
+    <!-- Logout -->
+
+    <form action="/logout" method="POST" class="admin-logout-form">
+
+      <input
+        type="hidden"
+        name="_csrf"
+        value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>"
+      >
+
+      <button type="submit" class="admin-logout-btn">
+        Logout
+      </button>
+
+    </form>
+
+  </nav>
+
+</header>

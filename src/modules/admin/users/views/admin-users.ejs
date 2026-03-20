@@ -1,0 +1,164 @@
+<% layout = 'admin-layout' %>
+<% title = "Benutzerverwaltung" %>
+<% bodyClass = "admin-users-page" %>
+
+<main class="admin-users">
+
+<% if (message) { %>
+  <div class="flash <%= message.type %>">
+    <%- message.text %>
+  </div>
+<% } %>
+
+<!-- ============================= -->
+<!-- OBJECT HEADER -->
+<!-- ============================= -->
+
+<header class="admin-object-header">
+
+  <div class="object-title-group">
+    <h1 class="object-title">Benutzerverwaltung</h1>
+    <p class="object-subtitle">
+      Verwaltung der Mandantenbenutzer und Positionen
+    </p>
+  </div>
+
+  <div class="object-actions">
+    <button
+      type="button"
+      class="btn-primary"
+      data-drawer-url="/admin/users/create/drawer">
+      ➕ Benutzer anlegen
+    </button>
+  </div>
+
+</header>
+
+<!-- ============================= -->
+<!-- USERS TABLE -->
+<!-- ============================= -->
+
+<div class="admin-table-card">
+
+<table class="admin-table">
+
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>E-Mail</th>
+      <th>Position</th>
+      <th class="actions-column">Aktionen</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+  <% (users || []).forEach(u => { %>
+
+    <tr>
+
+      <!-- NAME -->
+      <td class="user-name">
+
+        <strong><%= u.name %></strong>
+
+        <% if (u.id === user.id) { %>
+          <div class="user-meta">
+            <span class="badge badge-self">Du selbst</span>
+          </div>
+        <% } %>
+
+      </td>
+
+
+      <!-- EMAIL -->
+      <td class="user-email">
+        <%= u.email %>
+      </td>
+      
+      <td class="user-role">
+
+        <% if (u.role_name) { %>
+      
+          <span class="role-badge role-position">
+            <%= u.role_name %>
+          </span>
+      
+          <% if (u.system_role) { %>
+            <span class="role-system">
+              (<%= u.system_role %>)
+            </span>
+          <% } %>
+      
+        <% } else { %>
+      
+          <span class="role-badge role-none">
+            Keine Position
+          </span>
+      
+        <% } %>
+      
+      </td>
+
+      <!-- ACTIONS -->
+      <td class="table-actions">
+
+      <% if (u.id !== user.id) { %>
+
+        <!-- POSITION -->
+        <button
+          type="button"
+          class="action-primary"
+          data-drawer-url="/admin/users/<%= u.id %>/roles/drawer">
+          Position ändern
+        </button>
+
+        <!-- RESET -->
+        <button
+          type="button"
+          class="action-secondary"
+          data-drawer-url="/admin/users/<%= u.id %>/reset-password/drawer">
+          🔐 Passwort
+        </button>
+
+        <!-- DELETE -->
+        <button
+          type="button"
+          class="action-danger"
+          data-drawer-url="/admin/users/<%= u.id %>/delete/drawer">
+          🗑 Löschen
+        </button>
+
+      <% } else { %>
+
+        <span class="system-protected">
+          🛡 Geschützt
+        </span>
+
+      <% } %>
+
+      </td>
+
+    </tr>
+
+  <% }) %>
+
+  <% if (!users || users.length === 0) { %>
+
+    <tr>
+      <td colspan="4" class="table-empty">
+        Keine Benutzer vorhanden
+      </td>
+    </tr>
+
+  <% } %>
+
+  </tbody>
+
+</table>
+
+</div>
+
+</main>
+
+<div id="drawer-root"></div>

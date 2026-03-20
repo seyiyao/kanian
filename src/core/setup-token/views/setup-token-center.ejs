@@ -1,0 +1,159 @@
+<% layout = 'layout' %>
+<% title = "Setup-Token-Center" %>
+<% bodyClass = "setup-token-center" %>
+
+<%
+const safeBaseUrl = typeof baseUrlFor === 'function'
+  ? baseUrlFor
+  : (tenant) => (process.env.BASE_URL || 'http://localhost:3000').replace('{tenant}', tenant);
+%>
+
+<h2>🔐 Setup-Token-Center</h2>
+
+<!-- ➕ Token erstellen -->
+<form method="POST" action="/core-admin/setup-tokens/create">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <div class="form-group">
+    <label>Mandant (Slug)</label>
+    <input type="text" name="tenant" class="form-control" required>
+  </div>
+  <div class="form-group">
+    <label>Gültigkeit (in Stunden)</label>
+    <input type="number" name="validHours" class="form-control" value="24" min="1">
+  </div>
+  <div class="form-group">
+    <label>Max. Nutzungen (Registrierungen)</label>
+    <input type="number" name="maxRegistrations" class="form-control" value="1" min="1">
+  </div>
+
+  <button type="submit" class="btn btn-primary">➕ Token erstellen</button>
+</form>
+
+<hr>
+
+<h3>🗂️ Aktive Tokens</h3>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Mandant</th>
+      <th>Erstellt</th>
+      <th>Ablauf</th>
+      <th>Max. Nutzungen</th>
+      <th>Verwendet</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% invites.forEach(t => { %>
+      <tr>
+        <td>
+          <a href="<%= safeBaseUrl(t.tenant) %>/setup?token=<%= t.token %>"
+             target="_blank" title="Setup-Link öffnen">
+            <code><%= t.token.slice(0, 12) %>…</code>
+          </a>
+          <div class="mt-1 d-flex align-items-center gap-2">
+            <input id="token-<%= t.id %>" type="text"
+                   class="form-control form-control-sm" readonly
+                   value="<%= safeBaseUrl(t.tenant) %>/setup?token=<%= t.token %>"
+                   style="max-width: 280px;">
+            <button type="button" class="btn btn-sm btn-outline-secondary"
+                    onclick="copyToClipboard('<%= t.id %>', this)"
+                    title="In Zwischenablage kopieren">📋</button>
+          </div>
+        </td>
+        <td><%= t.tenant %></td>
+        <td><%= new Date(t.created_at).toLocaleString() %></td>
+        <td><%= new Date(t.expires_at).toLocaleString() %></td>
+        <td><%= t.max_registrations || 1 %></td>
+        <td><%= t.used_count || 0 %></td>
+        <td>
+          <% if (t.used) { %>
+            <span class="badge bg-secondary">verwendet</span>
+          <% } else if (new Date(t.expires_at) < new Date()) { %>
+            <span class="badge bg-warning">abgelaufen</span>
+          <% } else { %>
+            <span class="badge bg-success">aktiv</span>
+          <% } %>
+        </td>
+        <td>
+          <% if (!t.used && new Date(t.expires_at) > new Date()) { %>
+            <form method="POST" action="/core-admin/setup-tokens/<%= t.id %>/revoke" style="display:inline">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn btn-sm btn-danger">🛑 Revoke</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<hr>
+
+<h3>🕵️ Token-Historie</h3>
+<table class="table table-sm table-hover">
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Mandant</th>
+      <th>E-Mail</th>
+      <th>IP</th>
+      <th>Status</th>
+      <th>Zeitpunkt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (inviteLogs && inviteLogs.length > 0) { %>
+      <% inviteLogs.forEach(log => { %>
+        <tr>
+          <td><code><%= log.token?.slice(0, 12) || '—' %>…</code></td>
+          <td><%= log.tenant %></td>
+          <td><%= log.email || '-' %></td>
+          <td><%= log.ip_address || '-' %></td>
+          <td>
+            <% if (log.valid) { %>
+              <span class="badge bg-success">gültig</span>
+            <% } else { %>
+              <span class="badge bg-danger">ungültig</span>
+            <% } %>
+          </td>
+          <td><%= new Date(log.created_at).toLocaleString() %></td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr>
+        <td colspan="6" class="text-muted text-center">Keine Einträge</td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
+
+<hr>
+
+<form method="POST" action="/core-admin/setup-tokens/cleanup">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <button type="submit" class="btn btn-outline-secondary">🧹 Alte Tokens bereinigen</button>
+</form>
+
+<script nonce="<%= cspNonce %>">
+  function copyToClipboard(tokenId, button) {
+    const input = document.getElementById(`token-${tokenId}`);
+    input.select();
+    input.setSelectionRange(0, 99999);
+    document.execCommand('copy');
+
+    const original = button.innerHTML;
+    button.innerHTML = '✅';
+    button.classList.remove('btn-outline-secondary');
+    button.classList.add('btn-success');
+
+    setTimeout(() => {
+      button.innerHTML = original;
+      button.classList.remove('btn-success');
+      button.classList.add('btn-outline-secondary');
+    }, 1500);
+  }
+</script>

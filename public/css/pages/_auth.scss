@@ -1,0 +1,136 @@
+/* ====================================== */
+/* 📄 Auth Page Layout (Login, Registrierung) */
+/* Nur Layout & Struktur – kein Design */
+/* ====================================== */
+
+/* === RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* === WRAPPER (Seitenhintergrund) === */
+.auth-wrapper {
+  background: linear-gradient(145deg, #eef2fb, #d8e3f7);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle at top left, #d0e0ff 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    top: 0;
+    left: 0;
+  }
+}
+
+/* === CONTAINER === */
+.auth-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+
+  > .logo {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    img {
+      max-width: 180px;
+      height: auto;
+    }
+  }
+}
+
+/* === CARD === */
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: var(--elevation-medium);
+  width: 100%;
+  max-width: 440px;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-default);
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--heading);
+  }
+
+  p.intro {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+  }
+}
+
+/* === Footer / Branding === */
+.brand-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  opacity: 0.9;
+
+  a {
+    color: var(--primary-dark);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+  }
+}
+
+/* === Responsivität === */
+@media (max-width: 600px) {
+  .auth-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .auth-wrapper::before {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-container > .logo img {
+    max-width: 120px;
+  }
+}
+
+/* === Back-Link (nur Positionierung, nicht Farbe) === */
+.back-link {
+  margin-top: 1.5rem;
+  text-align: center;
+}

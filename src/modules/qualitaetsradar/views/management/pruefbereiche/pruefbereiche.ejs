@@ -1,0 +1,45 @@
+<% layout = 'layout' %>
+<% title = 'Prüfbereiche verwalten' %>
+
+<div class="container mt-4">
+
+  <!-- Workspace Header -->
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">Prüfbereiche</h1>
+      <div class="workspace-subtitle">
+        Strukturelle Governance-Ebene des Qualitätsradars
+      </div>
+    </div>
+  </div>
+
+  <%- include('../../partials/management/pruefbereiche/_governance') %>
+
+  <div class="row">
+    <div class="col-12">
+
+      <%- include('../../partials/management/pruefbereiche/_filter', {
+        search,
+        sort,
+        showAll
+      }) %>
+
+      <%- include('../../partials/management/pruefbereiche/_create', {
+        csrfToken,
+        begehungThemes
+      }) %>
+
+      <%- include('../../partials/management/pruefbereiche/_table', {
+        kategorien,
+        csrfToken,
+        begehungThemes
+      }) %>
+
+    </div>
+    <%- include('../../../../views/partials/pagination', {
+      pagination,
+      queryString
+    }) %>
+  </div>
+
+</div>

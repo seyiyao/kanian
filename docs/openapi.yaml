@@ -1,0 +1,31 @@
+/api/v1/tickets:
+  get:
+    summary: Liste aller Tickets
+    tags: [Tickets]
+    parameters:
+      - in: query
+        name: status
+        schema: { type: string }
+      - in: query
+        name: urgency
+        schema: { type: string }
+      - in: query
+        name: page
+        schema: { type: integer, default: 1 }
+      - in: query
+        name: limit
+        schema: { type: integer, default: 25 }
+    responses:
+      200: { description: Erfolgreich }
+
+  post:
+    summary: Neues Ticket anlegen
+    tags: [Tickets]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/TicketCreate'
+    responses:
+      201: { description: Erstellt }

@@ -1,0 +1,83 @@
+<% layout = 'layout' %>
+<% title = 'Templates importieren' %>
+
+<div class="container mt-4">
+
+  <!-- Workspace Header -->
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">
+        Template importieren
+      </h1>
+      <div class="workspace-subtitle">
+        Excel- oder CSV-Datei hochladen
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-card mt-4">
+
+    <!-- Governance Hinweis -->
+    <div class="alert alert-info small">
+      <strong>Governance-Hinweis:</strong><br>
+      Der Import dient ausschließlich der strukturellen Erstellung eines Template-Entwurfs (Status: Draft).<br>
+      Es werden keine bestehenden Fragen, Begehungen, Antworten oder Maßnahmen verändert.
+    </div>
+
+    <div class="alert alert-warning small mt-3">
+      <strong>Fachliche Verantwortung:</strong><br>
+      Die fachliche Identität einer Frage ergibt sich aus:
+      <code>Fragetext</code>, <code>Antwortset</code> und <code>Prüfbereich</code>.<br>
+      Der Import prüft technische Struktur, jedoch nicht die fachliche Richtigkeit oder regulatorische Vollständigkeit.<br>
+      Die fachliche Prüfung obliegt der verantwortlichen Person.
+    </div>
+
+    <p class="text-muted mt-3 mb-1">
+      Unterstützte Felder:
+    </p>
+
+    <p class="text-muted small">
+      <code>theme</code>,
+      <code>kategorie</code>,
+      <code>frage</code>,
+      <code>beschreibung</code>,
+      <code>antworttyp</code>,
+      <code>pflicht</code>
+    </p>
+
+    <p>
+      <a href="/templates/begehungen_template.xlsx" target="_blank">
+        📑 Vorlage herunterladen
+      </a>
+    </p>
+
+    <form method="POST"
+          action="/qualitaetsradar/management/templates/import"
+          enctype="multipart/form-data">
+
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+      <div class="mb-3">
+        <input
+          type="file"
+          name="file"
+          class="form-control"
+          accept=".xlsx,.csv"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-success">
+        <i class="fa fa-upload"></i> Import starten
+      </button>
+
+      <a href="/qualitaetsradar/management/templates"
+         class="btn btn-outline-secondary ms-2">
+        Zurück
+      </a>
+
+    </form>
+
+  </div>
+
+</div>

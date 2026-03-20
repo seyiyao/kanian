@@ -1,0 +1,95 @@
+<% layout = 'layout' %>
+<% const label = taskLabel(user.targetRole); %>
+<% title = `Kanban-Board – ${label}n` %>
+
+<div class="container-fluid mt-4">
+
+
+
+  <!-- 🧱 Workspace Header -->
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">
+        📋 Kanban-Board
+      </h1>
+      <div class="workspace-subtitle">
+        Workflow-Übersicht
+      </div>
+    </div>
+  </div>
+
+  <%
+  const hasTickets =
+    Object.values(ticketsByStatus || {})
+      .some(arr => arr && arr.length > 0);
+  %>
+
+  <% if (!hasTickets) { %>
+    <div class="alert alert-light border text-center py-5 mb-4">
+      <h5 class="fw-semibold mb-2">
+        Noch keine <%= label %>n im System
+      </h5>
+      <p class="text-muted mb-3">
+        Sobald <%= label %>n entstehen,
+        erscheinen sie hier automatisch im Workflow.
+      </p>
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <a href="/tasks/new" class="btn btn-primary btn-sm">
+          ➕ <%= label %> erstellen
+        </a>
+        <a href="/begehungen" class="btn btn-outline-secondary btn-sm">
+          🧪 Begehung starten
+        </a>
+      </div>
+    </div>
+  <% } %>
+
+  <!-- 📱 Mobile Tabs -->
+  <div class="kanban-tabs d-md-none mb-3 text-center">
+    <% statuses.forEach((s, i) => { %>
+      <button class="btn btn-sm <%= i === 0 ? 'btn-primary' : 'btn-outline-primary' %> mx-1"
+              data-target="<%= s.key %>">
+        <%= s.label %>
+      </button>
+    <% }) %>
+  </div>
+
+  <div class="kanban-board" id="kanbanBoard">
+
+    <% statuses.forEach(column => { %>
+
+      <%- include('../../partials/kanban/column', {
+        column,
+        tickets: ticketsByStatus[column.key] || [],
+        ticketStatusLabel,
+        escapeHtml,
+        statuses
+      }) %>
+
+    <% }) %>
+
+  </div>
+
+</div>
+
+<!-- 🔔 Kanban Toast -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="kanbanToast"
+       class="toast align-items-center text-bg-warning border-0"
+       role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="kanbanToastBody"></div>
+      <button type="button"
+              class="btn-close btn-close-white me-2 m-auto"
+              data-bs-dismiss="toast"
+              aria-label="Schließen"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.tenantSlug = "<%= tenantSlug %>";
+</script>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/kanban.js" defer></script>

@@ -1,0 +1,21 @@
+
+
+<!-- 📎 Anhänge -->
+<% if (ticket.attachments?.length) { %>
+    <section class="mb-5">
+      <h5 class="fw-semibold mb-3">Anhänge</h5>
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <ul class="list-unstyled mb-0">
+            <% ticket.attachments.forEach(file => { %>
+              <li class="mb-2">
+                <a href="<%= escapeHtml(file.path) %>" target="_blank" class="text-decoration-none">
+                  📎 <%= escapeHtml(file.originalname || file.filename) %>
+                </a>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+    </section>
+  <% } %>

@@ -1,0 +1,63 @@
+.admin-header {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  background: #1f3b63;
+
+  padding: 14px 26px;
+
+  border-bottom: 3px solid #4a7bd1;
+
+}
+
+.admin-header .logo img {
+
+  height: 34px;
+
+}
+
+.admin-nav {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 22px;
+
+}
+
+.admin-nav a {
+
+  color: white;
+
+  text-decoration: none;
+
+  font-size: .95rem;
+
+  font-weight: 500;
+
+}
+
+.admin-nav a:hover {
+
+  opacity: .8;
+
+}
+
+.admin-logout-btn {
+
+  border: none;
+
+  background: transparent;
+
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+}

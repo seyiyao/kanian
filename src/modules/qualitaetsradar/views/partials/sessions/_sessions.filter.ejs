@@ -1,0 +1,53 @@
+<form method="GET"
+      action="/qualitaetsradar/completed"
+      class="row g-2 mt-3 align-items-end">
+
+  <!-- Zeitraum von -->
+  <div class="col-md-2">
+    <label class="form-label small text-muted">Von</label>
+    <input type="date"
+           name="from"
+           value="<%= query?.from || '' %>"
+           class="form-control form-control-sm">
+  </div>
+
+  <!-- Zeitraum bis -->
+  <div class="col-md-2">
+    <label class="form-label small text-muted">Bis</label>
+    <input type="date"
+           name="to"
+           value="<%= query?.to || '' %>"
+           class="form-control form-control-sm">
+  </div>
+
+  <!-- Prüfbereich -->
+  <div class="col-md-3">
+    <label class="form-label small text-muted">Prüfbereich</label>
+    <select name="kategorie"
+            class="form-select form-select-sm">
+      <option value="">Alle Prüfbereiche</option>
+      <% pruefbereiche?.forEach(p => { %>
+        <option value="<%= p.uuid %>"
+          <%= query?.kategorie === p.uuid ? 'selected' : '' %>>
+          <%= p.titel %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+
+  <!-- Aktionen -->
+  <div class="col-md-3 d-flex gap-2">
+
+    <button type="submit"
+            class="btn btn-primary btn-sm flex-fill">
+      Filtern
+    </button>
+
+    <a href="/qualitaetsradar/completed"
+       class="btn btn-outline-secondary btn-sm flex-fill">
+      Reset
+    </a>
+
+  </div>
+
+</form>

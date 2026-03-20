@@ -1,0 +1,36 @@
+<%
+  const _inputClass = typeof inputClass !== 'undefined' ? inputClass : '';
+  const _required = typeof required !== 'undefined' && required;
+  const _placeholder = typeof placeholder !== 'undefined' ? placeholder : null;
+  const _rows = typeof rows !== 'undefined' ? rows : 4;
+  const _value = typeof value !== 'undefined' ? value : '';
+%>
+
+<div class="mb-3">
+  <% if (typeof label !== 'undefined') { %>
+    <label for="<%= id %>" class="form-label fw-medium">
+      <%= label %>
+    </label>
+  <% } %>
+
+  <textarea
+    id="<%= id %>"
+    name="<%= name %>"
+    rows="<%= _rows %>"
+    class="form-control <%= _inputClass %>"
+    <%= _required ? 'required' : '' %>
+    <%= _placeholder ? `placeholder="${_placeholder}"` : '' %>
+  ><%= _value %></textarea>
+
+  <% if (typeof invalidMessage !== 'undefined') { %>
+    <div class="invalid-feedback">
+      <%= invalidMessage %>
+    </div>
+  <% } %>
+
+  <% if (typeof helpText !== 'undefined') { %>
+    <div class="form-text text-muted">
+      <%= helpText %>
+    </div>
+  <% } %>
+</div>

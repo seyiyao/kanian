@@ -1,0 +1,20 @@
+<div class="col-md-3">
+    <div class="card kpi-card <%= variantClass %>">
+      <div class="card-body text-center py-4">
+        <h3 class="fw-bold display-6 mb-1">
+          <%= value || 0 %>
+        </h3>
+  
+        <p class="fw-semibold mb-2">
+          <%= label %>
+        </p>
+  
+        <% if (badgeLabel) { %>
+          <span class="badge-status <%= badgeColor || 'primary' %> sm">
+            <%= badgeLabel %>
+          </span>
+        <% } %>
+      </div>
+    </div>
+  </div>
+  

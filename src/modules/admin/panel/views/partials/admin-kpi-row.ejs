@@ -1,0 +1,41 @@
+<section class="admin-kpis">
+
+    <div class="admin-kpi">
+  
+      <span class="kpi-label">
+        Users
+      </span>
+  
+      <span class="kpi-value">
+        <%= typeof kpis !== 'undefined' ? kpis.userCount : 0 %>
+      </span>
+  
+    </div>
+  
+  
+    <div class="admin-kpi">
+  
+      <span class="kpi-label">
+        Roles
+      </span>
+  
+      <span class="kpi-value">
+        <%= typeof kpis !== 'undefined' ? kpis.roleCount : 0 %>
+      </span>
+  
+    </div>
+  
+  
+    <div class="admin-kpi">
+  
+      <span class="kpi-label">
+        Teams
+      </span>
+  
+      <span class="kpi-value">
+        <%= typeof kpis !== 'undefined' ? kpis.teamCount : 0 %>
+      </span>
+  
+    </div>
+  
+  </section>

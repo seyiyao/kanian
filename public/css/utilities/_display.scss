@@ -1,0 +1,104 @@
+// ===============================
+// 🧰 Utility Display & Layout
+// ===============================
+
+// === Textfarben ===
+.text-primary   { color: var(--primary); }
+.text-muted     { color: var(--text-muted); }
+.text-danger    { color: var(--danger); }
+.text-success   { color: var(--success); }
+.text-heading   { color: var(--heading); }
+.text-white     { color: #fff; }
+.text-dark      { color: #000; }
+
+// === Hintergründe ===
+.bg-primary     { background-color: var(--primary); }
+.bg-surface     { background-color: var(--surface); }
+.bg-alt         { background-color: var(--surface-alt); }
+.bg-danger      { background-color: var(--danger); }
+.bg-success     { background-color: var(--success); }
+.bg-warning     { background-color: var(--warning); }
+.bg-white       { background-color: #fff; }
+.bg-dark        { background-color: #000; }
+
+// === Border Radius ===
+.rounded        { border-radius: 0.5rem; }
+.rounded-sm     { border-radius: 0.25rem; }
+.rounded-lg     { border-radius: 1rem; }
+.rounded-xl     { border-radius: 1.5rem; }
+
+// === Schriftgrößen ===
+.text-xs        { font-size: 0.75rem; }
+.text-sm        { font-size: 0.875rem; }
+.text-base      { font-size: 1rem; }
+.text-lg        { font-size: 1.125rem; }
+.text-xl        { font-size: 1.25rem; }
+.text-2xl       { font-size: 1.5rem; }
+.text-3xl       { font-size: 2rem; }
+
+// === Schriftgewicht ===
+.font-thin      { font-weight: 100; }
+.font-light     { font-weight: 300; }
+.font-normal    { font-weight: 400; }
+.font-medium    { font-weight: 500; }
+.font-bold      { font-weight: 700; }
+
+// === Textausrichtung ===
+.text-left      { text-align: left; }
+.text-center    { text-align: center; }
+.text-right     { text-align: right; }
+
+// === Flex/Grid ===
+.d-flex         { display: flex; }
+.flex-row       { flex-direction: row; }
+.flex-column    { flex-direction: column; }
+.flex-wrap      { flex-wrap: wrap; }
+.justify-start  { justify-content: flex-start; }
+.justify-center { justify-content: center; }
+.justify-end    { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+.align-start    { align-items: flex-start; }
+.align-center   { align-items: center; }
+.align-end      { align-items: flex-end; }
+
+.d-grid         { display: grid; }
+.grid-2         { grid-template-columns: repeat(2, 1fr); }
+.grid-3         { grid-template-columns: repeat(3, 1fr); }
+.grid-gap-1     { gap: var(--space-sm); }
+.grid-gap-2     { gap: var(--space-md); }
+
+// === Sichtbarkeit ===
+.hidden         { display: none !important; }
+.visible        { display: block !important; }
+
+// === Cursor / Select ===
+.cursor-pointer     { cursor: pointer; }
+.user-select-none   { user-select: none; }
+
+// === Schatten ===
+.shadow-sm      { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.shadow-md      { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+.shadow-lg      { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+
+// === Border Utilities ===
+.border         { border: 1px solid var(--card-border); }
+.border-top     { border-top: 1px solid var(--card-border); }
+.border-bottom  { border-bottom: 1px solid var(--card-border); }
+.border-primary { border-color: var(--primary); }
+
+// === Transitions ===
+.transition     { transition: all 0.3s ease; }
+.hover-raise:hover { transform: translateY(-2px); }
+
+// === Max-Width ===
+.max-w-sm       { max-width: 400px; }
+.max-w-md       { max-width: 640px; }
+.max-w-lg       { max-width: 960px; }
+.max-w-xl       { max-width: 1200px; }
+
+// === Responsive (Mobile-First) ===
+@media (min-width: 768px) {
+  .d-md-none        { display: none !important; }
+  .text-md-center   { text-align: center; }
+  .flex-md-column   { flex-direction: column; }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<%
+  const bodyClassSafe = typeof bodyClass !== 'undefined' ? bodyClass : '';
+  const isAuthPage = bodyClassSafe.includes('auth');
+
+  const currentPathSafe =
+  typeof currentPath !== 'undefined'
+    ? currentPath
+    : '';
+
+const context =
+  currentPathSafe.split('/')[1] || 'dashboard';
+%>
+
+<html lang="de"
+      class="<%= isAuthPage ? '' : (typeof themeClass !== 'undefined' ? themeClass : '') %>">
+
+<%- include('./partials/head', { 
+  title: typeof title !== 'undefined' ? title : 'Kanian', 
+  csrfToken: typeof csrfToken !== 'undefined' ? csrfToken : null, 
+  cspNonce: typeof cspNonce !== 'undefined' ? cspNonce : '' 
+}) %>
+
+<body class="app <%= bodyClassSafe %>">
+
+  <% if (!isAuthPage) { %>
+    <%- include('./partials/header', { 
+      user: typeof user !== 'undefined' ? user : null,
+      csrfToken: typeof csrfToken !== 'undefined' ? csrfToken : null
+    }) %>
+  
+<%- include('./partials/module-subnav', {
+  context,
+  currentPath: currentPathSafe,
+  user: typeof user !== 'undefined' ? user : null,
+  scope: typeof scope !== 'undefined' ? scope : null,
+  query: typeof query !== 'undefined' ? query : {}
+}) %>
+
+  
+  <% } %>
+  
+
+<% if (isAuthPage) { %>
+
+  <!-- ============================= -->
+  <!-- 🔐 Auth Layout -->
+  <!-- ============================= -->
+
+  <%- include('./partials/auth-layout', { 
+    body,
+    csrfToken,
+    cspNonce,
+    bodyClass: bodyClassSafe,
+    title 
+  }) %>
+
+<% } else { %>
+
+  <!-- ============================= -->
+  <!-- 🧱 SaaS App Layout -->
+  <!-- ============================= -->
+
+  <div class="app-layout">
+
+    <% if (!currentPathSafe.startsWith('/admin')) { %>
+      <%- include('./partials/sidebar', { 
+        user,
+        currentPath: currentPathSafe,
+        context
+      }) %>
+    <% } %>
+  
+    <div class="app-content">
+
+      <main class="main-container">
+
+        <!-- 🔔 Flash Fallback (Server-Rendered Alerts) -->
+        <% if (successMessages && successMessages.length) { %>
+          <div class="alert alert-success">
+            <% successMessages.forEach(msg => { %>
+              <div><%= msg %></div>
+            <% }) %>
+          </div>
+        <% } %>
+      
+        <% if (errorMessages && errorMessages.length) { %>
+          <div class="alert alert-danger">
+            <% errorMessages.forEach(msg => { %>
+              <div><%= msg %></div>
+            <% }) %>
+          </div>
+        <% } %>
+      
+        <% if (infoMessages && infoMessages.length) { %>
+          <div class="alert alert-info">
+            <% infoMessages.forEach(msg => { %>
+              <div><%= msg %></div>
+            <% }) %>
+          </div>
+        <% } %>
+      
+        <% if (warningMessages && warningMessages.length) { %>
+          <div class="alert alert-warning">
+            <% warningMessages.forEach(msg => { %>
+              <div><%= msg %></div>
+            <% }) %>
+          </div>
+        <% } %>
+      
+        <%- body %>
+      
+      </main>
+
+      <%- include('./partials/footer') %>
+
+    </div>
+
+  </div>
+
+<% } %>
+
+
+<%- include('./partials/auto-logout', { 
+  user: typeof user !== 'undefined' ? user : null,
+  csrfToken: typeof csrfToken !== 'undefined' ? csrfToken : null,
+  cspNonce: typeof cspNonce !== 'undefined' ? cspNonce : ''
+}) %>
+
+<script nonce="<%= cspNonce %>">
+  window.user =
+    <%- typeof user !== 'undefined'
+      ? JSON.stringify(user)
+      : 'null' %>;
+</script>
+<script src="/js/tables-clickable.js" nonce="<%= cspNonce %>"></script>
+
+<script nonce="<%= cspNonce %>">
+  document.addEventListener("DOMContentLoaded", () => {
+  
+    const token = "<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>";
+    if (!token) return;
+  
+    const forms = document.querySelectorAll("form");
+  
+    forms.forEach(form => {
+  
+      const method = (form.getAttribute("method") || "").toLowerCase();
+  
+      if (method !== "post") return;
+  
+      if (form.querySelector('input[name="_csrf"]')) return;
+  
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = "_csrf";
+      input.value = token;
+  
+      form.prepend(input);
+  
+    });
+  
+  });
+  </script>
+</body>
+</html>

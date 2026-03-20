@@ -1,0 +1,149 @@
+<% if (user.targetRole === 'employee') { %>
+  <div class="alert alert-danger m-4">
+    ❌ Zugriff auf die Ticketsübersicht nicht erlaubt.
+  </div>
+  <% return; %>
+<% } %>
+
+<% layout = 'layout' %>
+<% title = 'Aufgabenübersicht' %>
+
+<main class="container py-4">
+
+
+
+  <!-- 🧱 Workspace Header -->
+  <div class="workspace-header">
+
+    <div>
+      <h1 class="workspace-title">
+        <span class="me-2"><%= workspaceIcon || '📊' %></span>
+        <%= workspaceTitle || 'Aufgabenübersicht' %>
+      </h1>
+      
+      <div class="workspace-subtitle">
+        <%= workspaceSubtitle || 'Zentrale Filter- und Exportansicht' %>
+      </div>
+      
+    </div>
+
+  </div>
+
+  <%- include('../../partials/lists/list-filter', {
+    mode,
+    query,
+    teams,
+    queryString,
+    escapeHtml
+  }) %>
+  
+  <%
+  const columns = [
+    { label: 'Ticket-Nr' },
+    { label: 'Titel' },
+    { label: 'Ort' },
+    { label: 'Priorität' },
+    { label: 'Status' },
+    { label: 'Fällig am' },
+    { label: 'Team' },
+    { label: 'Tags' },
+    { label: 'Quelle' },
+    { label: 'Erstellt am' }
+  ];
+  
+  const row = (t, st) => `
+  <td class="text-muted small fw-semibold text-primary">
+    #${t.ticket_nr}
+  </td>
+
+  <td class="fw-medium">
+    ${escapeHtml(t.title || '–')}
+  </td>
+
+  <td>
+    ${escapeHtml(t.location_readable || t.location || '–')}
+  </td>
+
+  <td>
+    <span class="badge-status ${
+      t.urgency === 'high' ? 'danger'
+      : t.urgency === 'medium' ? 'warning'
+      : 'success'
+    } sm">
+      ${t.urgency || '–'}
+    </span>
+  </td>
+
+  <td>
+    <span class="badge-status ${st.color} sm">
+      ${st.label}
+    </span>
+  </td>
+
+  <td>
+    ${
+      t.due_date
+        ? new Date(t.due_date).toLocaleDateString('de-DE')
+        : '–'
+    }
+  </td>
+
+  <td>
+    ${escapeHtml(t.assignee_team_name || '–')}
+  </td>
+
+  <td>
+    ${
+      t.tags?.length
+        ? t.tags.map(tag =>
+            `<span class="badge-ticket secondary sm">
+              ${escapeHtml(tag)}
+            </span>`
+          ).join('')
+        : '–'
+    }
+  </td>
+
+  <td>
+    <span class="badge bg-info text-dark">
+      ${t.source_type === 'begehung'
+        ? 'Begehung'
+        : (t.source_type || '–')}
+    </span>
+  </td>
+
+  <td>
+    ${
+      t.created_at
+        ? new Date(t.created_at).toLocaleString('de-DE')
+        : '–'
+    }
+  </td>
+`;
+
+  %>
+  
+
+  <% if (!tickets?.length) { %>
+
+    <%- include('../../partials/alerts/empty-state', {
+      title: 'Keine Aufgaben gefunden',
+      message: 'Für die aktuellen Filter gibt es keine Treffer.'
+    }) %>
+
+  <% } else { %>
+
+    <div class="table-responsive shadow-sm rounded">
+      <%- include('../../partials/tables/tasks-table', {
+        tickets,
+        columns,
+        row,
+        ticketStatusLabel
+      }) %>
+    </div>
+
+  <% } %>
+
+  <%- include('../../../../views/partials/pagination', { pagination, queryString }) %>
+
+</main>

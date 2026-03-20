@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<%- include('./partials/head', { 
+  title: typeof title !== 'undefined' ? title : 'Admin Cockpit',
+  csrfToken: typeof csrfToken !== 'undefined' ? csrfToken : null,
+  cspNonce: typeof cspNonce !== 'undefined' ? cspNonce : '',
+  assetVersion: typeof assetVersion !== 'undefined' ? assetVersion : '1.0.0',
+  cssFile: '/css/admin/admin.css'
+}) %>
+
+<body class="admin-app <%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+
+<%- include('./partials/admin-header', { 
+  csrfToken: typeof csrfToken !== 'undefined' ? csrfToken : null
+}) %>
+
+<main class="admin-container">
+  <div class="admin-content">
+    <%- body %>
+  </div>
+</main>
+
+<!-- ===================================== -->
+<!-- AUTO LOGOUT (GLOBAL SECURITY) -->
+<!-- ===================================== -->
+
+<%- include('./partials/auto-logout', {
+  csrfToken: typeof csrfToken !== 'undefined' ? csrfToken : null,
+  user: typeof user !== 'undefined' ? user : null,
+  cspNonce: typeof cspNonce !== 'undefined' ? cspNonce : ''
+}) %>
+
+
+<!-- ===================================== -->
+<!-- GLOBAL DRAWER ROOT -->
+<!-- ===================================== -->
+
+<div id="drawer-root"></div>
+
+
+<!-- ===================================== -->
+<!-- GLOBAL JS -->
+<!-- ===================================== -->
+
+<script src="/js/core/drawer.js" defer></script>
+
+</body>
+</html>

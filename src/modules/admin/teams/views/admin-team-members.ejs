@@ -1,0 +1,153 @@
+<div class="drawer-overlay" data-drawer-close></div>
+
+<div class="drawer-panel">
+
+<div class="drawer-header">
+
+<h5 class="drawer-title">
+👥 Team-Mitglieder
+</h5>
+
+<button class="btn-close" data-drawer-close></button>
+
+</div>
+
+<form
+method="POST"
+action="/admin/teams/<%= teamId %>/members/save"
+data-drawer-form
+class="d-flex flex-column h-100">
+
+<div class="drawer-body">
+
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+<div class="drawer-section">
+
+<div class="drawer-section-title">
+➕ Mitglied hinzufügen
+</div>
+
+<select name="userId" required class="form-select mb-2">
+
+<% users.forEach(u => { %>
+
+<option value="<%= u.id %>">
+<%= u.name %> (<%= u.email %>)
+</option>
+
+<% }) %>
+
+</select>
+
+<select name="role" class="form-select mb-3">
+
+<option value="member">Mitglied</option>
+<option value="lead">Teamleitung</option>
+
+</select>
+
+<button class="btn btn-primary mb-4">
+💾 Speichern
+</button>
+
+</div>
+
+
+<div class="drawer-section">
+
+<div class="drawer-section-title">
+📋 Aktuelle Mitglieder
+</div>
+
+<table class="table table-sm">
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Rolle</th>
+<th></th>
+</tr>
+</thead>
+
+<tbody>
+
+<% if (members && members.length) { %>
+
+<% members.forEach(m => { %>
+
+<tr>
+
+<td>
+<strong><%= m.name %></strong><br>
+<small><%= m.email %></small>
+</td>
+
+<td>
+
+<span class="badge <%= m.role === 'lead' ? 'bg-success' : 'bg-secondary' %>">
+<%= m.role %>
+</span>
+
+</td>
+
+<td>
+
+<form
+method="POST"
+action="/admin/teams/<%= teamId %>/members/remove"
+data-drawer-form>
+
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<input type="hidden" name="userId" value="<%= m.id %>">
+
+<button
+class="btn btn-sm btn-danger"
+onclick="return confirm('Mitglied entfernen?')">
+
+🗑️
+
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+<% } else { %>
+
+<tr>
+<td colspan="3">
+Keine Mitglieder im Team.
+</td>
+</tr>
+
+<% } %>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="drawer-footer">
+
+<button
+type="button"
+class="btn btn-outline-secondary"
+data-drawer-close>
+
+Schließen
+
+</button>
+
+</div>
+
+</form>
+
+</div>

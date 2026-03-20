@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Statistik Export</title>
+  <%- include('partials/export/_export.styles.ejs') %>
+</head>
+<body>
+
+  <%- include('partials/export/_export.header.ejs') %>
+
+  <% if (includeExecutive) { %>
+    <%- include('partials/export/_export.executive.ejs') %>
+  <% } %>
+
+  <% if (includeRisiken) { %>
+    <%- include('partials/export/_export.risiken.ejs') %>
+  <% } %>
+
+  <% if (includeOperativ) { %>
+    <%- include('partials/export/_export.operativ.ejs') %>
+  <% } %>
+
+</body>
+</html>

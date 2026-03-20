@@ -1,0 +1,38 @@
+<% layout = 'core/admin/views/core-layout' %>
+<% title = "🔧 Module verwalten" %>
+
+<section class="admin-section">
+  <h2>🔧 Module verwalten für Tenant <%= tenantId %></h2>
+
+  <form method="POST" action="/core/admin/tenants/<%= tenantId %>/modules">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <table class="table table-striped mt-4">
+      <thead>
+        <tr>
+          <th>Aktiv</th>
+          <th>Modul</th>
+          <th>Pfad</th>
+          <th>Icon</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% modules.forEach(m => { %>
+          <tr>
+            <td>
+              <input type="checkbox" name="modules" value="<%= m.key %>" <%= m.active ? 'checked' : '' %> />
+            </td>
+            <td><%= m.title %></td>
+            <td><code><%= m.path %></code></td>
+            <td><%= m.icon %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <div class="text-center mt-4">
+      <button type="submit" class="btn btn-primary">💾 Änderungen speichern</button>
+      <a href="/core/admin/tenants" class="btn btn-secondary">🔙 Zurück</a>
+    </div>
+  </form>
+</section>

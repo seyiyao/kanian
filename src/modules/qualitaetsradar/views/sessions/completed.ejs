@@ -1,0 +1,59 @@
+<% layout = 'layout' %>
+<% title = title || 'Sitzungen' %>
+
+<div class="container mt-4">
+
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">
+        Sitzungen
+      </h1>
+      <div class="workspace-subtitle">
+        Durchgeführte Begehungen
+      </div>
+    </div>
+
+    <% if (hasPermission('begehungen.export')) { %>
+      <% 
+        const queryString = Object.keys(query || {}).length
+          ? '?' + new URLSearchParams(query).toString()
+          : '';
+      %>
+
+      <div class="d-flex gap-2">
+        <a href="/qualitaetsradar/export/audit/sessions/pdf<%= queryString %>"
+           class="btn btn-outline-danger btn-sm">
+          <i class="fa fa-file-pdf me-1"></i> PDF Export
+        </a>
+
+        <a href="/qualitaetsradar/export/audit/matrix/excel<%= queryString %>"
+           class="btn btn-outline-success btn-sm">
+          <i class="fa fa-file-excel me-1"></i> Matrix Excel
+        </a>
+      </div>
+    <% } %>
+  </div>
+
+  <%- include('../partials/sessions/_sessions.filter.ejs', {
+            query,
+        pruefbereiche
+      }) %>
+
+  <% if (!sessions || sessions.length === 0) { %>
+
+    <div class="dashboard-card mt-4">
+      <div class="alert alert-info mb-0">
+        Keine Sitzungen vorhanden.
+      </div>
+    </div>
+
+  <% } else { %>
+
+    <%- include('../partials/sessions/_sessions.table.ejs', {
+    sessions,
+          hasPermission
+        }) %>
+
+  <% } %>
+
+</div>

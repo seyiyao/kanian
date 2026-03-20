@@ -1,0 +1,148 @@
+/* ======================================================
+   TABLE ACTIONS
+   ====================================================== */
+
+   .table-actions {
+
+    display: flex;
+  
+    align-items: center;
+  
+    gap: 12px;
+  
+  }
+  
+  .actions-column {
+  
+    width: 220px;
+  
+  }
+  
+  
+  /* ======================================================
+     PRIMARY ACTION
+     ====================================================== */
+  
+  .action-primary {
+  
+    font-size: .85rem;
+  
+    text-decoration: none;
+  
+    color: #1f3b63;
+  
+    font-weight: 500;
+  
+  }
+  
+  .action-primary:hover {
+  
+    text-decoration: underline;
+  
+  }
+  
+  
+  /* ======================================================
+     ACTION MENU
+     ====================================================== */
+  
+  .action-menu {
+  
+    position: relative;
+  
+  }
+  
+  .action-menu-trigger {
+  
+    border: none;
+  
+    background: transparent;
+  
+    font-size: 18px;
+  
+    cursor: pointer;
+  
+    padding: 4px 6px;
+  
+  }
+  
+  
+  /* DROPDOWN */
+  
+  .action-menu-dropdown {
+  
+    position: absolute;
+  
+    right: 0;
+  
+    top: 24px;
+  
+    background: white;
+  
+    border: 1px solid rgba(0,0,0,.08);
+  
+    border-radius: 8px;
+  
+    min-width: 180px;
+  
+    display: none;
+  
+    flex-direction: column;
+  
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+  
+    z-index: 100;
+  
+  }
+  
+  .action-menu:hover .action-menu-dropdown {
+  
+    display: flex;
+  
+  }
+  
+  
+  /* ======================================================
+     MENU ITEMS
+     ====================================================== */
+  
+  .menu-item {
+  
+    border: none;
+  
+    background: transparent;
+  
+    padding: 10px 14px;
+  
+    text-align: left;
+  
+    font-size: .85rem;
+  
+    cursor: pointer;
+  
+  }
+  
+  .menu-item:hover {
+  
+    background: #f5f7fa;
+  
+  }
+  
+  .menu-item.danger {
+  
+    color: #c62828;
+  
+  }
+  
+  
+  /* ======================================================
+     MENU DIVIDER
+     ====================================================== */
+  
+  .menu-divider {
+  
+    height: 1px;
+  
+    background: #eef2f7;
+  
+  }

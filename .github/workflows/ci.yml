@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: npm ci
+
+      # 🔍 Sanity: ENV-Datei & Linting
+      - name: Check .env.example
+        run: test -f .env.example && echo "✅ .env.example vorhanden" || (echo "❌ .env.example fehlt!" && exit 1)
+
+      - run: npm run lint --if-present
+      - run: npm test -- --runInBand

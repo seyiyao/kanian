@@ -1,0 +1,37 @@
+<% layout = 'admin-layout' %>
+<% bodyClass = "admin-page" %>
+
+<div class="admin-panel admin-audit-log-page">
+
+  <div class="admin-page-header">
+    <h2 class="admin-page-title">
+      Audit-Log
+    </h2>
+  </div>
+
+  <%- include('./partials/audit-export-bar') %>
+
+  <%- include('./partials/audit-search') %>
+
+  <%- include('./partials/audit-filters') %>
+
+  <div class="audit-info-text">
+    Automatische Aktualisierung alle
+    <strong>30 Sekunden</strong>
+  </div>
+
+  <%- include('./partials/audit-table') %>
+
+  <div id="pagination" class="audit-pagination"></div>
+
+  <%- include('./partials/audit-user-modal') %>
+
+</div>
+
+<script nonce="<%= cspNonce %>">
+  window.AUDIT_CONFIG = {
+    canViewUsers: <%= hasPermission('users.view') ? 'true' : 'false' %>
+  };
+  </script>
+  
+  <script src="/js/admin/audit-log.js" nonce="<%= cspNonce %>" defer></script>

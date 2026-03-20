@@ -1,0 +1,116 @@
+// =====================================
+// 🔘 Buttons – Basis, Variationen, Responsivität
+// =====================================
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  border: none;
+  text-decoration: none;
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: var(--transition-default);
+
+  &:hover,
+  &:focus {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled,
+  &.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  i {
+    margin-right: 0.4rem;
+  }
+}
+
+// === Variationen ===
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+
+  &:hover {
+    background-color: var(--primary-dark);
+  }
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: #fff;
+
+  &:hover {
+    background-color: var(--btn-secondary-hover);
+  }
+}
+
+.btn-success {
+  background-color: var(--success);
+  color: #fff;
+
+  &:hover {
+    background-color: var(--primary-dark); // ✅ Task 6 Fix
+  }
+}
+
+.btn-danger {
+  background-color: var(--danger);
+  color: #fff;
+
+  &:hover {
+    opacity: 0.9; // ✅ Task 6 Fix
+  }
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid currentColor;
+  color: var(--primary);
+
+  &:hover {
+    background-color: var(--surface-hover);
+  }
+}
+
+// === Größen ===
+.btn-small {
+  padding: 0.3rem 0.7rem;
+  font-size: var(--font-size-sm);
+}
+
+.btn-wide {
+  padding: 0.75rem 1.25rem;
+  font-weight: 500;
+}
+
+// === Gruppen ===
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+// 🛠 Fix für gleichmäßige Buttons bei Formularen
+button.btn {
+  width: auto;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border-radius: var(--radius-md);
+  background-color: inherit; // übernimmt die jeweilige btn-Variante
+  color: inherit;
+}

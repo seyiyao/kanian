@@ -1,0 +1,27 @@
+<div class="mb-2">
+    <div class="small text-muted mb-1">
+      Statusverlauf
+    </div>
+  
+    <div class="d-flex flex-wrap align-items-center gap-2 small">
+      <% steps.forEach((s, i) => { %>
+        <span class="badge 
+          <%= i < currentIndex ? 'bg-success' 
+            : i === currentIndex ? 'bg-primary' 
+            : 'bg-light text-muted border' %>">
+          <%= s.label %>
+        </span>
+        <% if (i < steps.length - 1) { %>
+          <span class="text-muted">→</span>
+        <% } %>
+      <% }) %>
+    </div>
+  </div>
+  
+  <% if (nextAction?.label) { %>
+    <div class="alert alert-primary py-2 mb-3">
+      <strong>👉 Nächster empfohlener Schritt</strong><br>
+      <%= nextAction.label %>
+    </div>
+  <% } %>
+  

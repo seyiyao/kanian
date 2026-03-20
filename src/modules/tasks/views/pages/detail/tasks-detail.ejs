@@ -1,0 +1,192 @@
+<% layout = 'layout' %>
+<% const label = isSelfTask ? '📝 Persönliche Aufgabe' : taskLabel(user.targetRole); %>
+<% title = `${label}` %>
+
+<main class="container py-4">
+
+  <!-- ===================================================== -->
+  <!-- 🔵 HEADER -->
+  <!-- ===================================================== -->
+
+  <div class="object-header mb-4">
+    <div class="d-flex justify-content-between flex-wrap gap-4 align-items-start">
+
+      <!-- Titel -->
+      <div>
+        <h1 class="object-title mb-2">
+          <% if (!isSelfTask) { %>
+            <%= label %> <%= escapeHtml(ticket.ticket_nr) %> –
+          <% } %>
+          <%= escapeHtml(ticket.title) %>
+        </h1>
+
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+
+          <div>
+            <strong>Status:</strong>
+            <span class="badge-status <%= ticketStatusLabel(ticket.status).color %>">
+              <%= ticketStatusLabel(ticket.status).label %>
+            </span>
+          </div>
+
+          <% if (ticket.urgency) { %>
+            <div>
+              <strong>Priorität:</strong>
+              <%= escapeHtml(ticket.urgency) %>
+            </div>
+          <% } %>
+
+          <% if (ticket.due_date) { %>
+            <div>
+              <strong>Fällig:</strong>
+              <%= new Date(ticket.due_date).toLocaleDateString('de-DE') %>
+            </div>
+          <% } %>
+
+          <% if (!isSelfTask && ticket.assignee_name) { %>
+            <div>
+              <strong>Bearbeiter:</strong>
+              <%= escapeHtml(ticket.assignee_name) %>
+            </div>
+          <% } %>
+
+        </div>
+      </div>
+
+      <!-- Aktionen -->
+      <div class="d-flex gap-2 flex-wrap">
+
+        <% if (!isSelfTask && permissions.assign && teamMembers?.length) { %>
+          <form method="POST"
+                action="/tasks/<%= ticket.id %>/assign"
+                class="d-inline-flex gap-1 align-items-center flex-wrap">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <select name="user_id"
+                    class="form-select form-select-sm"
+                    required>
+              <option value="">👤 Bearbeiter wählen…</option>
+              <% teamMembers.forEach(m => { %>
+                <option value="<%= m.id %>"
+                  <%= ticket.assignee_id === m.id ? 'selected' : '' %>>
+                  <%= escapeHtml(m.name) %>
+                </option>
+              <% }) %>
+            </select>
+
+            <input type="text"
+                   name="comment"
+                   class="form-control form-control-sm"
+                   placeholder="Kommentar (optional)" />
+
+            <button type="submit"
+                    class="btn btn-outline-secondary btn-sm">
+              📌 Zuweisen
+            </button>
+          </form>
+        <% } %>
+
+        <% if (permissions.export && !isRealSelfTicket) { %>
+          <a href="/tasks/<%= ticket.id %>/export"
+             class="btn btn-outline-primary btn-sm">
+            📄 PDF
+          </a>
+        <% } %>
+
+        <!-- Status Actions -->
+        <div class="d-flex align-items-center gap-2 ms-3 border-start ps-3">
+
+          <% if (ticketStatusVM?.allowed?.length) { %>
+
+            <% const primary = ticketStatusVM.allowed[0]; %>
+            <% const secondary = ticketStatusVM.allowed.slice(1); %>
+
+            <form method="POST"
+                  action="/tasks/<%= ticket.id %>/status"
+                  class="d-inline">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="status" value="<%= primary.key %>">
+
+              <button type="submit"
+                      class="btn btn-primary btn-sm">
+                ▶ <%= primary.label %>
+              </button>
+            </form>
+
+            <% if (secondary.length) { %>
+              <% secondary.forEach(tr => { %>
+                <form method="POST"
+                      action="/tasks/<%= ticket.id %>/status"
+                      class="d-inline ms-2">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="status" value="<%= tr.key %>">
+
+                  <button type="submit"
+                          class="btn btn-outline-secondary btn-sm">
+                    <%= tr.label %>
+                  </button>
+                </form>
+              <% }) %>
+            <% } %>
+
+          <% } else { %>
+            <span class="text-muted small">
+              Keine weiteren Aktionen möglich.
+            </span>
+          <% } %>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- 🟢 BESCHREIBUNG -->
+  <!-- ===================================================== -->
+
+  <% if (ticket.description) { %>
+    <section class="mb-4">
+      <h5 class="fw-semibold mb-2">Beschreibung</h5>
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <%= escapeHtml(ticket.description) %>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+
+  <!-- ===================================================== -->
+  <!-- 📎 ANHÄNGE -->
+  <!-- ===================================================== -->
+
+  <%- include('../../widgets/tasks-attachments', {
+    ticket,
+    escapeHtml
+  }) %>
+
+
+  <!-- ===================================================== -->
+  <!-- 💬 KOMMENTARE (IMMER SICHTBAR – ENTERPRISE) -->
+  <!-- ===================================================== -->
+
+  <%- include('../../widgets/tasks-comments', {
+    ticket,
+    comments,
+    csrfToken,
+    escapeHtml
+  }) %>
+
+
+  <!-- ===================================================== -->
+  <!-- 🧾 SYSTEM-HISTORIE -->
+  <!-- ===================================================== -->
+
+  <%- include('../../widgets/tasks-history', {
+    history,
+    escapeHtml,
+    mapTicketStatus
+  }) %>
+
+</main>

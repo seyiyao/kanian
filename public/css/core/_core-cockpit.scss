@@ -1,0 +1,131 @@
+/* ======================================================
+   CORE COCKPIT
+   Platform Dashboard
+====================================================== */
+
+.core-cockpit {
+
+    width: 100%;
+  
+    display: flex;
+    flex-direction: column;
+  
+    gap: 24px;
+  
+  }
+  
+  .core-cockpit-header h1 {
+  
+    font-size: 1.8rem;
+    font-weight: 600;
+  
+  }
+  
+  .info-text {
+  
+    font-size: 0.9rem;
+  
+    color: #6c757d;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     KPI Row
+  -------------------------------------------------- */
+  
+  .core-kpis {
+  
+    display: grid;
+  
+    grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+  
+    gap: 16px;
+  
+  }
+  
+  .core-kpi {
+  
+    background: #ffffff;
+  
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 10px;
+  
+    padding: 16px;
+  
+    display: flex;
+    flex-direction: column;
+  
+  }
+  
+  .kpi-label {
+  
+    font-size: 0.8rem;
+    color: #6c757d;
+  
+  }
+  
+  .kpi-value {
+  
+    font-size: 1.6rem;
+    font-weight: 600;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Panels
+  -------------------------------------------------- */
+  
+  .core-panels-grid {
+  
+    display: grid;
+  
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  
+    gap: 20px;
+  
+  }
+  
+  .core-panel {
+  
+    background: #ffffff;
+  
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 10px;
+  
+    padding: 18px;
+  
+    display: flex;
+    flex-direction: column;
+  
+    gap: 12px;
+  
+  }
+  
+  .core-panel header h3 {
+  
+    font-size: 1.2rem;
+    font-weight: 600;
+  
+  }
+  
+  .core-action {
+  
+    padding: 8px 10px;
+  
+    border-radius: 6px;
+  
+    background: #f5f7fa;
+  
+    color: #1f3b63;
+  
+    text-decoration: none;
+  
+  }
+  
+  .core-action:hover {
+  
+    background: #e9edf3;
+  
+  }

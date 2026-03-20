@@ -1,0 +1,131 @@
+/* ======================================================
+   ADMIN USERS PAGE
+   ====================================================== */
+
+   .admin-users {
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  
+  }
+  
+  .admin-page-header h1 {
+  
+    font-size: 1.6rem;
+    font-weight: 600;
+  
+  }
+  
+  .admin-page-subtitle {
+  
+    font-size: .9rem;
+    color: #6c757d;
+  
+  }
+  
+  
+  /* ======================================================
+     ROLE BADGE
+     ====================================================== */
+  
+  .role-badge {
+  
+    display: inline-block;
+  
+    padding: 4px 10px;
+  
+    font-size: .75rem;
+  
+    font-weight: 600;
+  
+    border-radius: 6px;
+  
+    background: #eef2f7;
+  
+    color: #1f3b63;
+  
+  }
+  
+  .role-none {
+  
+    opacity: .6;
+  
+  }
+  
+  
+  /* ======================================================
+     SELF BADGE
+     ====================================================== */
+  
+  .badge-self {
+  
+    font-size: .7rem;
+  
+    background: #eef2f7;
+  
+    padding: 3px 8px;
+  
+    border-radius: 6px;
+  
+    margin-top: 4px;
+  
+    display: inline-block;
+  
+  }
+  
+  
+  /* ======================================================
+     SYSTEM PROTECTED
+     ====================================================== */
+  
+  .system-protected {
+  
+    font-size: .8rem;
+  
+    color: #6c757d;
+  
+  }
+  
+  
+  /* ======================================================
+     PAGE ACTIONS
+     ====================================================== */
+  
+  .admin-page-actions {
+  
+    display: flex;
+  
+    justify-content: center;
+  
+    gap: 14px;
+  
+  }
+  
+  .btn-primary {
+  
+    background: #1f3b63;
+  
+    color: white;
+  
+    padding: 10px 16px;
+  
+    border-radius: 6px;
+  
+    text-decoration: none;
+  
+  }
+  
+  .btn-secondary {
+  
+    background: #e9edf3;
+  
+    color: #1f3b63;
+  
+    padding: 10px 16px;
+  
+    border-radius: 6px;
+  
+    text-decoration: none;
+  
+  }

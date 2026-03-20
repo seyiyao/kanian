@@ -1,0 +1,8 @@
+<% layout = 'layout' %>
+<h1>🏢 Organisation einrichten</h1>
+<form method="post" action="/onboarding/org">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input type="hidden" name="tenant" value="<%= tenant %>">
+  <div class="mb-3"><label>Organisationsname</label><input name="orgName" class="form-control" required></div>
+  <button class="btn btn-primary">Abschließen</button>
+</form>

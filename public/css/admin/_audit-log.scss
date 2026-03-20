@@ -1,0 +1,286 @@
+/* ======================================================
+   ADMIN AUDIT LOG PAGE
+   Tenant Admin Domain UI
+   Enterprise Safe Layout
+====================================================== */
+
+.admin-audit-log-page {
+
+    width: 100%;
+    max-width: 1280px;
+  
+    margin: 0 auto;
+  
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Page Header
+  -------------------------------------------------- */
+  
+  .admin-page-header {
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+  }
+  
+  .admin-page-title {
+  
+    font-size: 1.5rem;
+    font-weight: 600;
+  
+    margin: 0;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Toolbar (Search + Export)
+  -------------------------------------------------- */
+  
+  .audit-toolbar {
+  
+    display: flex;
+    flex-wrap: wrap;
+  
+    align-items: center;
+    justify-content: space-between;
+  
+    gap: 12px;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Export Buttons
+  -------------------------------------------------- */
+  
+  .audit-export-bar {
+  
+    display: flex;
+    gap: 10px;
+  
+    flex-wrap: wrap;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Search
+  -------------------------------------------------- */
+  
+  .audit-search {
+  
+    max-width: 380px;
+    width: 100%;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Filters
+  -------------------------------------------------- */
+  
+  .audit-filters {
+  
+    display: flex;
+    flex-wrap: wrap;
+  
+    gap: 12px;
+  
+    align-items: center;
+  
+  }
+  
+  .audit-filters .form-select {
+  
+    width: 160px;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Info Text
+  -------------------------------------------------- */
+  
+  .audit-info-text {
+  
+    font-size: 0.85rem;
+    color: #6c757d;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Table Container
+  -------------------------------------------------- */
+  
+  .audit-table-container {
+  
+    width: 100%;
+  
+    background: #ffffff;
+  
+    border-radius: 10px;
+  
+    border: 1px solid rgba(0,0,0,0.06);
+  
+    padding: 18px;
+  
+    overflow-x: auto;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Table
+  -------------------------------------------------- */
+  
+  .audit-table {
+  
+    width: 100%;
+  
+    border-collapse: collapse;
+  
+    font-size: 0.9rem;
+  
+  }
+  
+  .audit-table thead {
+  
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  
+  }
+  
+  .audit-table th {
+  
+    text-align: left;
+  
+    font-weight: 600;
+  
+    padding: 10px;
+  
+    white-space: nowrap;
+  
+  }
+  
+  .audit-table td {
+  
+    padding: 10px;
+  
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  
+    vertical-align: middle;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Hover
+  -------------------------------------------------- */
+  
+  .audit-table tbody tr:hover {
+  
+    background: #f7f9fc;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Action Badge
+  -------------------------------------------------- */
+  
+  .audit-action-badge {
+  
+    display: inline-block;
+  
+    font-size: 0.75rem;
+  
+    padding: 4px 8px;
+  
+    border-radius: 6px;
+  
+    background: #eef2f7;
+  
+    color: #1f3b63;
+  
+    font-weight: 500;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     Pagination
+  -------------------------------------------------- */
+  
+  .audit-pagination {
+  
+    display: flex;
+  
+    justify-content: center;
+  
+    gap: 8px;
+  
+    margin-top: 18px;
+  
+  }
+  
+  
+  /* --------------------------------------------------
+     User Modal
+  -------------------------------------------------- */
+  
+  .audit-user-modal {
+  
+    position: fixed;
+  
+    top: 20%;
+    left: 50%;
+  
+    transform: translateX(-50%);
+  
+    background: #ffffff;
+  
+    border-radius: 10px;
+  
+    padding: 22px;
+  
+    width: 420px;
+  
+    border: 1px solid rgba(0,0,0,0.1);
+  
+    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+  
+    z-index: 1000;
+  
+  }
+  
+  .audit-user-modal-header {
+  
+    margin-bottom: 10px;
+  
+    font-weight: 600;
+  
+  }
+  
+  .audit-user-modal-body {
+  
+    font-size: 0.9rem;
+  
+  }
+  
+  .audit-user-modal-actions {
+  
+    margin-top: 16px;
+  
+    display: flex;
+  
+    justify-content: flex-end;
+  
+  }

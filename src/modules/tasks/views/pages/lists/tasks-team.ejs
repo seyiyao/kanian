@@ -1,0 +1,81 @@
+<% layout = 'layout' %>
+<% const label = taskLabel(user.targetRole); %>
+<% title = `👥 Team-${label}n` %>
+
+<main class="container py-4">
+
+  <% if (noTeam) { %>
+
+    <%- include('../../partials/alerts/empty-state', {
+      title: 'Kein Team zugeordnet',
+      message: 'Du bist aktuell keinem Team zugeordnet. Bitte wende dich an die Administration.'
+    }) %>
+
+  <% } else { %>
+
+    <!-- 🧱 Workspace Header -->
+    <div class="workspace-header">
+      <div>
+        <h1 class="workspace-title">
+          👥 Team-<%= label %>n
+        </h1>
+        <div class="workspace-subtitle">
+          Übersicht aller offenen Aufgaben deines Teams
+        </div>
+      </div>
+    </div>
+
+    <% if (!tickets?.length) { %>
+
+      <%- include('../../partials/alerts/empty-state', {
+        title: `Dein Team hat aktuell keine offenen ${label}n`,
+        message: 'Alle Aufgaben sind abgeschlossen oder noch nicht zugewiesen.'
+      }) %>
+
+    <% } else { %>
+
+      <%
+      const columns = [
+        { label: '#' },
+        { label: 'Titel' },
+        { label: 'Status' },
+        { label: 'Team' },
+        { label: 'Aktualisiert' }
+      ];
+      
+      const row = (t, st) => `
+        <td class="fw-semibold text-primary">
+          #${t.ticket_nr}
+        </td>
+        <td>
+          ${escapeHtml(t.title || '–')}
+        </td>
+        <td>
+          <span class="badge-status ${st.color} sm">
+            ${st.label}
+          </span>
+        </td>
+        <td>
+          ${escapeHtml(t.assignee_team_name || '–')}
+        </td>
+        <td>
+          ${new Date(t.updated_at || t.created_at)
+            .toLocaleDateString('de-DE')}
+        </td>
+      `;
+      %>
+      
+      <div class="table-responsive shadow-sm rounded">
+        <%- include('../../partials/tables/tasks-table', {
+          tickets,
+          columns,
+          row,
+          ticketStatusLabel
+        }) %>
+      </div>
+
+    <% } %>
+
+  <% } %>
+
+</main>

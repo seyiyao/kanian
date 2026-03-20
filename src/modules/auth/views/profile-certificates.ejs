@@ -1,0 +1,28 @@
+<% layout = 'layout' %>
+<% title = 'Meine Zertifikate – Kanian' %>
+<% bodyClass = 'certificates-page' %>
+
+<h2>📜 Meine Zertifikate</h2>
+
+<% if (certificates.length === 0) { %>
+  <p>Du hast noch keine Zertifikate erhalten.</p>
+<% } else { %>
+  <table class="cert-table">
+    <thead>
+      <tr><th>Schulung</th><th>Ausgestellt am</th><th>Zertifikat</th></tr>
+    </thead>
+    <tbody>
+      <% certificates.forEach(cert => { %>
+        <tr>
+          <td><%= cert.training_title %></td>
+          <td><%= new Date(cert.completed_at).toLocaleDateString('de-DE') %></td>
+          <td><a href="/certificate/pdf?title=<%= encodeURIComponent(cert.training_title) %>" target="_blank">📄 PDF anzeigen</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<div style="margin-top: 2rem;">
+  <a href="/profil" class="btn-small">⬅️ Zurück zum Profil</a>
+</div>

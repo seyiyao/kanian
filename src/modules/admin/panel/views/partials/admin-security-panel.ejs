@@ -1,0 +1,23 @@
+<section class="admin-panel">
+
+    <header class="admin-panel-header">
+      <h3>Security</h3>
+    </header>
+  
+    <div class="admin-panel-actions">
+  
+      <% if (user?.permissions?.includes('auditlogs.view')) { %>
+  
+        <a href="/admin/audit/audit-log" class="admin-action">
+          Audit Log
+        </a>
+  
+      <% } %>
+  
+      <a href="/admin/permissions" class="admin-action">
+        Permissions
+      </a>
+  
+    </div>
+  
+  </section>

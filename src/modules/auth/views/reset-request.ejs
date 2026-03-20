@@ -1,0 +1,22 @@
+<% layout = 'layout' %>
+<% title = 'Passwort vergessen – Kanian' %>
+<% bodyClass = 'reset-request-page' %>
+
+<div class="auth-left">  <div class="auth-left">
+    <h1>Kanian</h1>
+    <p>🔐 Passwort vergessen? Gib deine E-Mail-Adresse ein, um einen Link zum Zurücksetzen zu erhalten.</p>
+  </div>
+
+  <div class="auth-right">
+    <form class="auth-form" method="POST" action="/reset">
+      <%- include('partials/csrf-field') %>
+
+
+<input type="email" name="email" placeholder="📧 Deine E-Mail-Adresse" required>
+<button type="submit" class="btn-primary">Link senden</button>
+
+
+<p class="back-link"><a href="/">← Zurück zum Login</a></p>
+    </form>
+  </div>
+</div>

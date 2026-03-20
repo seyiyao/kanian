@@ -1,0 +1,36 @@
+<div class="kanban-card shadow-sm hover-raise"
+     draggable="true"
+     data-ticket-id="<%= ticket.id %>"
+     data-status="<%= ticket.status %>">
+
+  <div class="fw-bold mb-1">
+    #<%= ticket.ticket_nr %> –
+    <%= escapeHtml(ticket.title || '–') %>
+  </div>
+
+  <small>
+    Ort:
+    <%= escapeHtml(ticket.location_readable || ticket.location || '–') %>
+  </small><br>
+
+  <small>
+    Priorität:
+    <%= escapeHtml(ticket.urgency || '–') %>
+  </small><br>
+
+  <span class="badge-status <%= status.color %> sm mt-1">
+    <%= status.label %>
+  </span>
+
+  <!-- 📱 Mobile Dropdown -->
+  <select class="form-select form-select-sm change-status d-md-none mt-2"
+  data-ticket-id="<%= ticket.id %>">
+
+<option value="<%= ticket.status %>" selected>
+<%= status.label %>
+</option>
+
+</select>
+
+
+</div>

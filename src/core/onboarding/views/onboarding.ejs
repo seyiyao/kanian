@@ -1,0 +1,16 @@
+<% layout = 'layout' %>
+<% title = "Zugriffsrechte erforderlich" %>
+<% bodyClass = "onboarding" %>
+
+<h1 class="text-danger mb-3">🚫 Kein Zugriff</h1>
+<p class="lead">
+  Hallo <%= user?.name || 'Benutzer' %>,<br>
+  du hast aktuell <strong>keine zugewiesenen Berechtigungen</strong>.
+</p>
+<p class="text-muted">Bitte wende dich an deinen Administrator.</p>
+
+<% if (user?.role === 'superadmin') { %>
+  <a class="btn btn-primary mt-3" href="/core-admin/roles">🔧 Rollen jetzt zuweisen</a>
+<% } %>
+
+<a href="/" class="btn btn-secondary mt-2">Zurück zur Startseite</a>

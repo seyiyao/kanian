@@ -1,0 +1,38 @@
+<% layout = 'core-layout' %>
+<% title = "🧩 Modulverwaltung" %>
+
+<h2 class="text-center mb-4">🧩 Modulverwaltung pro Tenant</h2>
+
+<form method="POST" action="/core/admin/modules/update">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <table class="table table-bordered text-center">
+    <thead>
+      <tr>
+        <th>Tenant</th>
+        <% Object.values(moduleRegistry).forEach(mod => { %>
+          <th><%= mod.icon %> <%= mod.title %></th>
+        <% }) %>
+      </tr>
+    </thead>
+    <tbody>
+      <% matrix.forEach(row => { %>
+        <tr>
+          <td><%= row.tenant.name %></td>
+          <% Object.values(moduleRegistry).forEach(mod => { %>
+            <td>
+              <input type="checkbox"
+                     name="activeModules"
+                     value="<%= mod.key %>"
+                     <%= row.modules[mod.key] ? "checked" : "" %>>
+            </td>
+          <% }) %>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div class="text-center mt-4">
+    <button type="submit" class="btn btn-primary">💾 Änderungen speichern</button>
+  </div>
+</form>

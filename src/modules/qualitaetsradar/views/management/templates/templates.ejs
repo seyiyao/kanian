@@ -1,0 +1,134 @@
+<% layout = 'layout' %>
+<% title = 'Begehungs-Templates' %>
+
+<div class="container mt-4">
+
+  <!-- Workspace Header -->
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">Begehungs-Templates</h1>
+      <div class="workspace-subtitle">
+        Versionierte Vorlagen verwalten
+      </div>
+    </div>
+
+    <div>
+      <a href="/qualitaetsradar/management/templates/import"
+         class="btn btn-success">
+        <i class="fa fa-upload"></i> Template importieren
+      </a>
+    </div>
+  </div>
+
+  <!-- Governance Hinweis -->
+  <div class="alert alert-light border mt-4 small">
+    <strong>Governance-Hinweis:</strong><br>
+    Templates dienen ausschließlich der strukturellen Vorbereitung von Fragen.<br>
+    Die Freigabe eines Templates wirkt additiv:
+    <ul class="mb-0 mt-2">
+      <li>Bestehende Fragen werden nicht verändert.</li>
+      <li>Identische aktive Fragen werden nicht erneut angelegt.</li>
+      <li>Bereits durchgeführte Begehungen bleiben unverändert.</li>
+    </ul>
+    Jede Freigabe ist versioniert und revisionssicher dokumentiert.
+    Die fachliche Prüfung der Inhalte obliegt der freigebenden Person.
+  </div>
+
+  <% if (!templates.length) { %>
+
+    <div class="alert alert-info mt-4">
+      <i class="fa fa-info-circle"></i>
+      Noch keine Templates vorhanden.
+    </div>
+
+  <% } else { %>
+
+    <div class="dashboard-card mt-4">
+
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Theme</th>
+            <th>Version</th>
+            <th>Status</th>
+            <th>Fragen</th>
+            <th class="text-end">Aktionen</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% templates.forEach(t => { %>
+
+            <tr>
+
+              <td>
+                <strong><%= t.theme %></strong>
+              </td>
+
+              <td>
+                v<%= t.version %>
+              </td>
+
+              <td>
+
+                <span class="badge
+                  <%= t.status === 'active'
+                    ? 'bg-success'
+                    : t.status === 'draft'
+                    ? 'bg-secondary'
+                    : t.status === 'pending'
+                    ? 'bg-warning'
+                    : 'bg-dark' %>">
+
+                  <%= mapTicketStatus(t.status) %>
+
+                </span>
+
+              </td>
+
+              <td>
+                <%= t.fragen_count %>
+              </td>
+
+              <td class="text-end">
+
+                <!-- Preview -->
+                <a href="/qualitaetsradar/management/templates/<%= t.id %>/preview"
+                   class="btn btn-sm btn-outline-primary">
+                  <i class="fa fa-eye"></i>
+                </a>
+
+                <!-- Approve (QMB only) -->
+                <% if (user.begehungen?.role === 'qmb' && t.status !== 'active') { %>
+
+                  <form method="POST"
+                  action="/qualitaetsradar/management/templates/<%= t.id %>"
+                  class="d-inline">
+            
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="lock_version" value="<%= t.lock_version %>">
+            
+              <button class="btn btn-sm btn-success">
+                <i class="fa fa-check"></i>
+              </button>
+            
+            </form>
+
+                <% } %>
+
+              </td>
+
+            </tr>
+
+          <% }) %>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  <% } %>
+
+</div>

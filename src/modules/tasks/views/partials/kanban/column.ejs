@@ -1,0 +1,31 @@
+<div class="kanban-column"
+     data-status="<%= column.key %>">
+
+  <h4 class="kanban-title text-center mb-3">
+    <%= column.label %>
+  </h4>
+
+  <div class="kanban-column-content">
+
+    <% if (tickets.length) { %>
+
+      <% tickets.forEach(t => { %>
+        <%- include('./card', {
+          ticket: t,
+          status: ticketStatusLabel(t.status),
+          escapeHtml,
+          statuses
+        }) %>
+      <% }) %>
+
+    <% } else { %>
+
+      <div class="kanban-empty text-muted text-center small py-4">
+        <div class="fw-semibold">Keine Tickets</div>
+        <div>In diesem Status befinden sich aktuell keine Aufgaben.</div>
+      </div>
+
+    <% } %>
+
+  </div>
+</div>

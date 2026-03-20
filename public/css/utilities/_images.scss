@@ -1,0 +1,25 @@
+// 📸 Einheitliche Bild-Utilities für alle Module
+
+.img-limited {
+  display: block;
+  margin: 0 auto;          // zentriert im Container
+  max-width: 600px;        // maximale Breite
+  max-height: 400px;       // maximale Höhe
+  width: auto;             // passt sich proportional an
+  height: auto;
+  object-fit: contain;     // kein Verzerren, Bild wird eingepasst
+  border-radius: 0.25rem;  // abgerundete Ecken
+  border: 1px solid #dee2e6;
+}
+
+.img-thumbnail {
+  display: block;
+  margin: 0 auto;
+  max-width: 200px;
+  max-height: 150px;
+  width: auto;
+  height: auto;
+  object-fit: cover;       // füllt Thumbnail-Box
+  border-radius: 0.25rem;
+  border: 1px solid #dee2e6;
+}

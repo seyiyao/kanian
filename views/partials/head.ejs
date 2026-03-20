@@ -1,0 +1,29 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title><%= title || "Kanian" %></title>
+
+  <% if (typeof csrfToken !== 'undefined') { %>
+    <meta name="csrf-token" content="<%= csrfToken %>">
+  <% } %>
+
+  <!-- 📦 Styles -->
+  <link rel="stylesheet" href="/vendor/toastr.min.css">
+  <link rel="stylesheet" href="/vendor/all.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
+
+  <!-- 📜 Vendor Scripts -->
+  <script src="/vendor/jquery-3.6.0.min.js"></script>
+  <script src="/vendor/toastr.min.js"></script>
+
+  <!-- 📜 Eigene Scripts mit CSP Nonce -->
+  <script nonce="<%= cspNonce %>" src="/vendor/bootstrap.bundle.min.js" defer></script>
+  <script nonce="<%= cspNonce %>" src="/js/theme.js" defer></script>
+  <script nonce="<%= cspNonce %>" src="/js/layout.js" defer></script>
+
+  <!-- 📈 Charts (lokal & sicher) -->
+  <script nonce="<%= cspNonce %>" src="/vendor/chart.umd.min.js" defer></script>
+
+  <!-- Kanian Haupt-CSS -->
+  <link rel="stylesheet" href="<%= typeof cssFile !== 'undefined' ? cssFile : '/css/main.css' %>?v=<%= assetVersion %>"></head>

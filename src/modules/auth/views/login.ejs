@@ -1,0 +1,45 @@
+<% layout = 'layout' %>
+<% title = 'Login – Kanian' %>
+<% bodyClass = 'auth-page' %>
+
+<div class="auth-left">
+  <div class="auth-card">
+    <h2>🔐 Login</h2>
+    <p class="intro">Willkommen bei Kanian. Bitte anmelden.</p>
+
+    <form method="POST" action="/auth/login">
+      <%- include('partials/csrf-field') %>
+
+      <% if (!tenantSlug) { %>
+        <!-- Nur anzeigen, wenn kein Mandant aus Subdomain erkannt -->
+        <input type="text" name="tenant" placeholder="Mandant (z. B. demo)" required>
+      <% } else { %>
+        <!-- Subdomain-bekannter Mandant wird unsichtbar übergeben -->
+        <input type="hidden" name="tenant" value="<%= tenantSlug %>">
+      <% } %>
+
+      <input type="email" name="email" placeholder="📧 Deine E-Mail" required>
+      <input type="password" name="password" placeholder="🔑 Passwort" required>
+
+      <div class="form-options">
+        <label class="remember">
+          <input type="checkbox" name="remember">
+          <span>Angemeldet bleiben</span>
+        </label>
+        <a class="forgot" href="/reset">Passwort vergessen?</a>
+      </div>
+
+      <button type="submit">Einloggen</button>
+    </form>
+
+    <% if (typeof superadminSetupAllowed !== 'undefined' && superadminSetupAllowed) { %>
+      <div class="text-center mt-3">
+        <a href="/setup" class="text-muted">⚙️ Erster Benutzer? Superadmin-Setup starten</a>
+      </div>
+    <% } %>
+
+    <div class="brand-footer">
+      <p><a href="https://kanian.app">Mehr erfahren über uns</a></p>
+    </div>
+  </div>
+</div>

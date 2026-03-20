@@ -1,0 +1,129 @@
+<% layout = 'layout' %> 
+<% title = 'Mein Profil – Kanian' %>
+<% bodyClass = 'profile-page' %>
+
+<h2>👤 Mein Profil</h2>
+
+<% if (typeof daysLeft !== 'undefined' && daysLeft !== null) { %>
+  <div class="password-expiry-info">
+    🔔 Dein Passwort ist noch <strong><%= daysLeft %></strong> Tage gültig.
+  </div>
+<% } %>
+
+<!-- 📝 Persönliche Daten -->
+<form method="POST" action="/profil/update" class="card">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <h3>📝 Persönliche Daten</h3>
+
+  <label for="name">Name</label>
+  <input
+    type="text"
+    id="name"
+    name="name"
+    value="<%= user.name %>"
+    required
+  >
+
+  <label for="email">E-Mail</label>
+  <input
+    type="email"
+    id="email"
+    name="email"
+    value="<%= user.email %>"
+    required
+  >
+
+  <p>
+    Rolle:
+    <strong><%= user?.role?.name || '–' %></strong>
+  </p>
+
+  <p>
+    Systemrolle:
+    <strong><%= user?.system_role || '–' %></strong>
+  </p>
+
+  <button type="submit" class="btn">💾 Änderungen speichern</button>
+</form>
+
+<!-- 🔒 Passwort ändern -->
+<form
+  method="POST"
+  action="/profil/password"
+  class="card"
+  style="margin-top: 2rem;"
+  id="passwordForm"
+>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <h3>🔒 Passwort ändern</h3>
+
+  <label for="currentPassword">Aktuelles Passwort</label>
+  <input
+    type="password"
+    id="currentPassword"
+    name="currentPassword"
+    required
+  >
+
+  <label for="newPassword">Neues Passwort</label>
+  <input
+    type="password"
+    id="newPassword"
+    name="newPassword"
+    required
+  >
+
+  <label for="confirmNewPassword">Neues Passwort wiederholen</label>
+  <input
+    type="password"
+    id="confirmNewPassword"
+    name="confirmNewPassword"
+    required
+  >
+
+  <div
+    id="pwFeedback"
+    style="margin-top: 0.5rem; font-size: 0.9rem;"
+  ></div>
+
+  <button type="submit" class="btn">🔁 Passwort ändern</button>
+</form>
+
+<!-- Zurück -->
+<div style="margin-top: 2rem;">
+  <a href="/dashboard" class="btn-small">
+    ⬅️ Zurück zum Dashboard
+  </a>
+</div>
+
+
+<script nonce="<%= cspNonce %>">
+  document.addEventListener('DOMContentLoaded', () => {
+    const newPw = document.getElementById('newPassword');
+    const confirmPw = document.getElementById('confirmNewPassword');
+    const feedback = document.getElementById('pwFeedback');
+
+    function validate() {
+      if (!confirmPw.value) {
+        confirmPw.setCustomValidity('');
+        feedback.textContent = '';
+        return;
+      }
+
+      if (newPw.value !== confirmPw.value) {
+        confirmPw.setCustomValidity('Passwörter stimmen nicht überein.');
+        feedback.textContent = '❌ Passwörter stimmen nicht überein.';
+        feedback.style.color = 'crimson';
+      } else {
+        confirmPw.setCustomValidity('');
+        feedback.textContent = '✅ Passwörter stimmen überein.';
+        feedback.style.color = 'green';
+      }
+    }
+
+    newPw.addEventListener('input', validate);
+    confirmPw.addEventListener('input', validate);
+  });
+</script>

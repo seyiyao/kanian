@@ -1,0 +1,146 @@
+<% layout = 'layout' %>
+<% title = 'Neue Aufgabe erstellen' %>
+
+<main class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-semibold mb-0">Neue Aufgabe erstellen</h1>
+  </div>
+
+  <form
+    id="createTicket"
+    method="POST"
+    action="/tasks/"
+    enctype="multipart/form-data"
+    novalidate
+    class="card p-4 shadow-sm border-0"
+  >
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="uploadType" value="tickets">
+
+    <!-- ===================================================== -->
+    <!-- 🟢 QUICK MODE (Standard) -->
+    <!-- ===================================================== -->
+
+    <!-- Titel -->
+    <%- include('../../partials/forms/input', {
+      id: 'title',
+      name: 'title',
+      label: 'Titel',
+      required: true,
+      minlength: 3,
+      maxlength: 200,
+      placeholder: 'Was ist zu tun?',
+      invalidMessage: 'Titel ist erforderlich (mindestens 3 Zeichen).'
+    }) %>
+
+    <!-- Beschreibung -->
+    <%- include('../../partials/forms/textarea', {
+      id: 'description',
+      name: 'description',
+      label: 'Beschreibung (optional)',
+      rows: 3,
+      placeholder: 'Weitere Details (optional)...'
+    }) %>
+
+    <!-- Fällig -->
+    <%- include('../../partials/forms/input', {
+      id: 'due_date',
+      name: 'due_date',
+      label: 'Fälligkeitsdatum (optional)',
+      type: 'date'
+    }) %>
+
+
+    <!-- ===================================================== -->
+    <!-- ⚙️ ADVANCED MODE -->
+    <!-- ===================================================== -->
+
+    <details class="mt-4">
+      <summary class="fw-semibold text-muted" style="cursor:pointer;">
+        ⚙️ Weitere Optionen
+      </summary>
+
+      <div class="mt-4">
+
+        <!-- Ort -->
+        <%- include('../../partials/forms/input', {
+          id: 'location',
+          name: 'location',
+          label: 'Ort',
+          placeholder: 'z. B. Lagerhalle, Büro, Etage 3'
+        }) %>
+
+        <!-- Dringlichkeit -->
+        <%- include('../../partials/forms/select', {
+          id: 'urgency',
+          name: 'urgency',
+          label: 'Dringlichkeit',
+          placeholder: '– Bitte auswählen –',
+          options: [
+            { value: 'low', label: 'Niedrig' },
+            { value: 'medium', label: 'Mittel' },
+            { value: 'high', label: 'Hoch' }
+          ]
+        }) %>
+
+        <!-- Person -->
+        <%- include('../../partials/forms/select', {
+          id: 'assignee_id',
+          name: 'assignee_id',
+          label: 'Zuweisung (Person)',
+          placeholder: '– Keine Person –',
+          options: (users || []).map(u => ({
+            value: u.id,
+            label: `${u.name} (${u.email})`
+          }))
+        }) %>
+
+        <!-- Team -->
+        <%- include('../../partials/forms/select', {
+          id: 'assignee_team_id',
+          name: 'assignee_team_id',
+          label: 'Zuweisung (Team)',
+          placeholder: '– Kein Team –',
+          options: (teams || []).map(t => ({
+            value: t.id,
+            label: t.name
+          })),
+          helpText: 'Du kannst entweder eine Person oder ein Team auswählen.'
+        }) %>
+
+        <!-- Tags -->
+        <%- include('../../partials/forms/input', {
+          id: 'tags',
+          name: 'tags',
+          label: 'Tags',
+          placeholder: 'z. B. Wartung, Einkauf, Facility',
+          helpText: 'Kommagetrennt eingeben, z. B. „IT, Server, Support“'
+        }) %>
+
+        <!-- Upload -->
+        <%- include('../../partials/forms/file', {
+          id: 'attachments',
+          name: 'attachments',
+          label: 'Dateien oder Fotos hochladen',
+          multiple: true,
+          helpText: 'Erlaubt: PDF, JPG, PNG – max. 10 MB pro Datei'
+        }) %>
+
+      </div>
+    </details>
+
+    <!-- Buttons -->
+    <div class="d-flex gap-2 mt-4">
+      <button type="submit" class="btn btn-primary">
+        Aufgabe erstellen
+      </button>
+      <a href="/tasks/" class="btn btn-outline-secondary">
+        Abbrechen
+      </a>
+    </div>
+
+  </form>
+</main>
+
+<script src="/js/tickets-form.js" nonce="<%= cspNonce %>"></script>

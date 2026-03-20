@@ -1,0 +1,29 @@
+<%
+  const safeItems = Array.isArray(items) ? items : [];
+%>
+
+<nav class="app-breadcrumb" aria-label="Breadcrumb">
+  <ol class="app-breadcrumb-list">
+
+    <% safeItems.forEach((item, idx) => { %>
+
+      <% const isLast = idx === safeItems.length - 1; %>
+
+      <li class="app-breadcrumb-item <%= isLast ? 'is-active' : '' %>">
+
+        <% if (!isLast && item.url) { %>
+          <a href="<%= item.url %>">
+            <%= item.label %>
+          </a>
+        <% } else { %>
+          <span>
+            <%= item.label %>
+          </span>
+        <% } %>
+
+      </li>
+
+    <% }) %>
+
+  </ol>
+</nav>

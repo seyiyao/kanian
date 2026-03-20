@@ -1,0 +1,85 @@
+/* ======================================================
+   GENERIC TABLE
+   ====================================================== */
+
+   .table {
+
+    background: white;
+  
+    border-radius: 10px;
+  
+    overflow: hidden;
+  
+  }
+  
+  .table th {
+  
+    font-size: .85rem;
+  
+    font-weight: 600;
+  
+    background: #f5f7fa;
+  
+  }
+  
+  .table td {
+  
+    vertical-align: middle;
+  
+  }
+  
+  
+  /* ======================================================
+     ADMIN TABLE CARD
+     ====================================================== */
+  
+  .admin-table-card {
+  
+    background: white;
+  
+    border-radius: 10px;
+  
+    border: 1px solid rgba(0,0,0,.05);
+  
+    overflow: hidden;
+  
+  }
+  
+  
+  /* ======================================================
+     ADMIN TABLE
+     ====================================================== */
+  
+  .admin-table {
+  
+    width: 100%;
+  
+    border-collapse: collapse;
+  
+  }
+  
+  .admin-table th {
+  
+    text-align: left;
+  
+    font-size: .8rem;
+  
+    letter-spacing: .02em;
+  
+    color: #6c757d;
+  
+    padding: 14px;
+  
+    background: #f5f7fa;
+  
+  }
+  
+  .admin-table td {
+  
+    padding: 14px;
+  
+    border-top: 1px solid #eef2f7;
+  
+    vertical-align: middle;
+  
+  }

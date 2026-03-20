@@ -1,0 +1,16 @@
+<h1>🛠️ Session-Debug</h1>
+
+<h3>🔐 Aktueller Benutzer</h3>
+<pre><%= JSON.stringify(sessionData.user, null, 2) %></pre>
+
+<h3>🏢 Mandant (Slug)</h3>
+<p><strong><%= sessionData.tenantSlug || '–' %></strong></p>
+
+<h3>💾 Tenant aus Session</h3>
+<p><strong><%= sessionData.tenant || '–' %></strong></p>
+
+<h3>🧠 DB-Client aktiv?</h3>
+<p><strong><%= sessionData.pgClient ? '✅ Ja' : '❌ Nein' %></strong></p>
+
+<h3>🔑 Session-ID</h3>
+<p><code><%= sessionData.sessionId %></code></p>

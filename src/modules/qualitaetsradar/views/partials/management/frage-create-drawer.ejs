@@ -1,0 +1,90 @@
+<div class="drawer-overlay" data-drawer-close></div>
+
+<div class="drawer-panel">
+
+  <div class="drawer-header">
+    <h5 class="drawer-title">Neue Frage erstellen</h5>
+    <button type="button"
+            class="btn-close"
+            data-drawer-close></button>
+  </div>
+
+  <form method="POST"
+        action="/qualitaetsradar/management/fragen"
+        data-drawer-form
+        class="d-flex flex-column h-100">
+
+    <div class="drawer-body">
+
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <input type="hidden" name="pruefbereich_id" value="<%= selectedKategorie %>" />
+
+      <!-- 🔒 Governance-Hinweis -->
+      <div class="alert alert-light border small mb-4">
+        <strong>Kontextbindung:</strong><br>
+        Diese Frage wird dauerhaft dem aktuell gewählten Prüfbereich zugeordnet.
+        Ein späterer Prüfbereichwechsel ist aus Governance-Gründen nicht zulässig.
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Fragetext</label>
+        <input type="text"
+               name="frage"
+               class="form-control form-control-lg"
+               required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Antwortset</label>
+        <select name="answer_set_key"
+                class="form-select"
+                required>
+          <option value="" disabled selected>
+            -- Antwortset wählen --
+          </option>
+
+          <% antwortsets.forEach(set => { %>
+            <option value="<%= set.key %>">
+              <%= set.label %> (v<%= set.version %>)
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Beschreibung (optional)</label>
+        <textarea name="beschreibung"
+                  class="form-control"
+                  rows="3"></textarea>
+      </div>
+
+      <div class="form-check">
+        <input class="form-check-input"
+               type="checkbox"
+               name="pflichtfeld"
+               value="1"
+               id="pflichtfeldCreateDrawer">
+        <label class="form-check-label"
+               for="pflichtfeldCreateDrawer">
+          Pflichtfeld
+        </label>
+      </div>
+
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button"
+              class="btn btn-outline-secondary"
+              data-drawer-close>
+        Abbrechen
+      </button>
+
+      <button type="submit"
+              class="btn btn-primary">
+        Speichern
+      </button>
+    </div>
+
+  </form>
+
+</div>

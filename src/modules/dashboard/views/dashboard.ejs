@@ -1,0 +1,98 @@
+<div class="dashboard-workspace">
+
+  <!-- ========================= -->
+  <!-- HEADER -->
+  <!-- ========================= -->
+  <div class="workspace-header">
+    <div>
+      <h1 class="workspace-title">Qualitätscockpit</h1>
+      <div class="workspace-subtitle">
+        Willkommen <%= user.name %>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- KPI GRID -->
+  <!-- ========================= -->
+  <div class="dashboard-kpis">
+
+    <!-- 🔴 Überfällige Maßnahmen -->
+    <div class="kpi">
+      <a href="/qualitaetsradar/actions/overdue">
+        <span>Überfällige Maßnahmen</span>
+        <strong class="danger">
+          <%= risks && typeof risks.overdueMassnahmen !== 'undefined'
+                ? risks.overdueMassnahmen
+                : 0 %>
+        </strong>
+      </a>
+    </div>
+  
+    <!-- 🔴 Überfällige Aufgaben -->
+    <div class="kpi">
+      <a href="/tasks/list?status=overdue&mode=management">
+        <span>Überfällige Aufgaben</span>
+        <strong class="danger">
+          <%= risks && typeof risks.overdueTickets !== 'undefined'
+                ? risks.overdueTickets
+                : 0 %>
+        </strong>
+      </a>
+    </div>
+  
+    <!-- 📦 Offene Aufgaben -->
+    <div class="kpi">
+      <a href="/tasks/list?status=active&mode=management">
+        <span>Offene Aufgaben</span>
+        <strong class="primary">
+          <%= tasks && typeof tasks.open !== 'undefined'
+                ? tasks.open
+                : 0 %>
+        </strong>
+      </a>
+    </div>
+  
+    <!-- 🧰 Offene Maßnahmen -->
+    <div class="kpi">
+      <a href="/qualitaetsradar/actions/open">
+        <span>Offene Maßnahmen</span>
+        <strong class="primary">
+          <%= governance &&
+              governance.massnahmen &&
+              typeof governance.massnahmen.open !== 'undefined'
+                ? governance.massnahmen.open
+                : 0 %>
+        </strong>
+      </a>
+    </div>
+  
+  </div>
+  
+  <!-- ========================= -->
+  <!-- MAIN WORK GRID (2:1) -->
+  <!-- ========================= -->
+  <div class="dashboard-work-grid">
+
+    <!-- ROW 1 -->
+    <div>
+      <%- include('./partials/risk-panel') %>
+    </div>
+  
+    <div>
+      <%- include('./partials/operations-panel') %>
+    </div>
+  
+    <!-- ROW 2 -->
+    <div>
+      <%- include('./partials/activity-stream') %>
+    </div>
+  
+    <div>
+      <%- include('./partials/trends-panel') %>
+    </div>
+  
+  </div>
+  
+
+</div>

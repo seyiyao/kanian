@@ -1,0 +1,108 @@
+<%
+  const formAction = filterAction || '/qualitaetsradar/actions/grouped';
+  const current = filters || query || {};
+%>
+
+<form method="get"
+      action="<%= formAction %>"
+      class="row g-3 mb-4">
+
+  <!-- Von -->
+  <div class="col-md-2">
+    <label class="form-label">Von</label>
+    <input type="date"
+           name="from"
+           value="<%= current.from || '' %>"
+           class="form-control">
+  </div>
+
+  <!-- Bis -->
+  <div class="col-md-2">
+    <label class="form-label">Bis</label>
+    <input type="date"
+           name="to"
+           value="<%= current.to || '' %>"
+           class="form-control">
+  </div>
+
+  <!-- Kategorie -->
+  <div class="col-md-3">
+    <label class="form-label">Kategorie</label>
+    <select name="kategorie" class="form-select">
+      <option value="">– alle –</option>
+      <% (kategorien || []).forEach(k => { %>
+        <option value="<%= k.uuid %>"
+          <%= current.kategorie === k.uuid ? 'selected' : '' %>>
+          <%- escapeHtml(k.titel) %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+
+  <% if (includeTicketStatus) { %>
+    <!-- Ticket-Status (optional) -->
+    <div class="col-md-3">
+      <label class="form-label">Ticket-Status</label>
+      <select name="status" class="form-select">
+        <option value="">– alle Status –</option>
+
+        <option value="open"
+          <%= current.status === 'open' ? 'selected' : '' %>>
+          Offen
+        </option>
+
+        <option value="in_progress"
+          <%= current.status === 'in_progress' ? 'selected' : '' %>>
+          In Bearbeitung
+        </option>
+
+        <option value="ready_for_review"
+          <%= current.status === 'ready_for_review' ? 'selected' : '' %>>
+          Zur Prüfung
+        </option>
+
+        <option value="verified"
+          <%= current.status === 'verified' ? 'selected' : '' %>>
+          Verifiziert
+        </option>
+
+        <option value="closed"
+          <%= current.status === 'closed' ? 'selected' : '' %>>
+          Abgeschlossen
+        </option>
+
+        <option value="cancelled"
+          <%= current.status === 'cancelled' ? 'selected' : '' %>>
+          Storniert
+        </option>
+
+        <option value="archived"
+          <%= current.status === 'archived' ? 'selected' : '' %>>
+          Archiviert
+        </option>
+
+        <option value="overdue"
+          <%= current.status === 'overdue' ? 'selected' : '' %>>
+          Überfällig
+        </option>
+      </select>
+    </div>
+  <% } %>
+
+  <input type="hidden" name="page" value="1">
+
+  <div class="col-md-1 d-flex align-items-end">
+    <button type="submit"
+            class="btn btn-primary w-100">
+      Filtern
+    </button>
+  </div>
+
+  <div class="col-md-1 d-flex align-items-end">
+    <a href="<%= formAction %>"
+       class="btn btn-outline-secondary w-100">
+      Reset
+    </a>
+  </div>
+
+</form>

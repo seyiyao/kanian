@@ -1,0 +1,38 @@
+<% if (includeExecutive && executiveKpis) { %>
+
+    <div class="chart-section">
+      <h2>
+        <span class="badge bg-warning">Executive</span>
+        Kennzahlen
+      </h2>
+  
+      <% if (escalation) { %>
+        <p><strong>Eskalationslevel:</strong> <%= escalation.label %></p>
+      <% } %>
+  
+      <table>
+        <tr><th>Überfälligkeitsquote</th><td><%= executiveKpis.overdueRate %> %</td></tr>
+        <tr><th>Ø Umsetzungsdauer</th><td><%= executiveKpis.avgResolutionDays %> Tage</td></tr>
+        <tr><th>Negativtrend</th><td><%= executiveKpis.negativeTrend %> %</td></tr>
+        <tr><th>Wiederholungsquote</th><td><%= executiveKpis.repeatRate %> %</td></tr>
+        <tr><th>Risk Index</th><td><%= executiveKpis.riskIndex %></td></tr>
+      </table>
+    </div>
+  
+    <% if (Array.isArray(earlyWarnings) && earlyWarnings.length > 0) { %>
+      <div class="chart-section">
+        <h2>
+          <span class="badge bg-danger">Frühwarnung</span>
+        </h2>
+        <ul>
+          <% earlyWarnings.forEach(w => { %>
+            <li>
+              <strong><%= w.level.toUpperCase() %></strong>
+              – <%= w.message %>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+  
+  <% } %>

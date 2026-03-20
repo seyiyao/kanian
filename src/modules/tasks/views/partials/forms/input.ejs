@@ -1,0 +1,41 @@
+<%
+  const _type = typeof type !== 'undefined' ? type : 'text';
+  const _inputClass = typeof inputClass !== 'undefined' ? inputClass : '';
+  const _value = typeof value !== 'undefined' ? value : '';
+  const _required = typeof required !== 'undefined' && required;
+  const _minlength = typeof minlength !== 'undefined' ? minlength : null;
+  const _maxlength = typeof maxlength !== 'undefined' ? maxlength : null;
+  const _placeholder = typeof placeholder !== 'undefined' ? placeholder : null;
+%>
+
+<div class="mb-3">
+  <% if (typeof label !== 'undefined') { %>
+    <label for="<%= id %>" class="form-label fw-medium">
+      <%= label %>
+    </label>
+  <% } %>
+
+  <input
+    type="<%= _type %>"
+    id="<%= id %>"
+    name="<%= name %>"
+    class="form-control <%= _inputClass %>"
+    value="<%= _value %>"
+    <%= _required ? 'required' : '' %>
+    <%= _minlength ? `minlength="${_minlength}"` : '' %>
+    <%= _maxlength ? `maxlength="${_maxlength}"` : '' %>
+    <%= _placeholder ? `placeholder="${_placeholder}"` : '' %>
+  >
+
+  <% if (typeof invalidMessage !== 'undefined') { %>
+    <div class="invalid-feedback">
+      <%= invalidMessage %>
+    </div>
+  <% } %>
+
+  <% if (typeof helpText !== 'undefined') { %>
+    <div class="form-text text-muted">
+      <%= helpText %>
+    </div>
+  <% } %>
+</div>

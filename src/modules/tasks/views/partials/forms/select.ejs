@@ -1,0 +1,43 @@
+<%
+  const _inputClass = typeof inputClass !== 'undefined' ? inputClass : '';
+  const _required = typeof required !== 'undefined' && required;
+  const _placeholder = typeof placeholder !== 'undefined' ? placeholder : null;
+  const _options = Array.isArray(options) ? options : [];
+%>
+
+<div class="mb-3">
+  <% if (typeof label !== 'undefined') { %>
+    <label for="<%= id %>" class="form-label fw-medium">
+      <%= label %>
+    </label>
+  <% } %>
+
+  <select
+    id="<%= id %>"
+    name="<%= name %>"
+    class="form-select <%= _inputClass %>"
+    <%= _required ? 'required' : '' %>
+  >
+    <% if (_placeholder) { %>
+      <option value=""><%= _placeholder %></option>
+    <% } %>
+
+    <% _options.forEach(o => { %>
+      <option value="<%= o.value %>">
+        <%= o.label %>
+      </option>
+    <% }) %>
+  </select>
+
+  <% if (typeof invalidMessage !== 'undefined') { %>
+    <div class="invalid-feedback">
+      <%= invalidMessage %>
+    </div>
+  <% } %>
+
+  <% if (typeof helpText !== 'undefined') { %>
+    <div class="form-text text-muted">
+      <%= helpText %>
+    </div>
+  <% } %>
+</div>

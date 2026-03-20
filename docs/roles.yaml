@@ -1,0 +1,34 @@
+roles:
+  - name: Admin
+  - name: Azubi/FSJ/Praktikant
+  - name: Brandschutzbeauftragte
+  - name: Casemanager
+  - name: Datenschutzbeauftragte
+  - name: Ehrenamtliche
+  - name: Einrichtungsleitung
+  - name: Externe Prüfer (Nur-Lesen)
+  - name: Externe Therapeuten
+  - name: Geschäftsführer
+  - name: Haustechnik-Vorarbeiter
+  - name: Haustechniker
+  - name: Hausversorgung
+  - name: Hauswirtschaftsleitung
+  - name: Hauswirtschaftsleitung (Lager)
+  - name: Hygienebeauftragte
+  - name: IT-Leitung
+  - name: Küchenhilfe
+  - name: Pflegedienstleitung
+  - name: Pflegefachkraft
+  - name: Pflegehilfskraft
+  - name: Praxisanleiter
+  - name: Praxisanleitung
+  - name: QMB
+  - name: Reinigungskraft
+  - name: Sicherheitsbeauftragte
+  - name: Sozialdienstleitung
+  - name: Soziale Betreuung
+  - name: Stellvertretende PDL
+  - name: Technische Leitung
+  - name: Verwaltung
+  - name: Wäschereimitarbeiter
+  - name: Wohnbereichsleitung

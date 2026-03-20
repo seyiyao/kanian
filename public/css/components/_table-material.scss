@@ -1,0 +1,122 @@
+// ==========================================
+// 📦 table-material – finale Version (Desktop + Mobile perfekt)
+// ==========================================
+
+.table-material {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: var(--card-bg);
+  color: var(--text);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-low);
+  overflow: hidden;
+
+  thead {
+    background: var(--surface-alt);
+    color: var(--heading);
+
+    th {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 2px solid var(--card-border);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    tr {
+      transition: background 0.2s ease;
+
+      &:nth-child(odd) { background: var(--surface); }
+      &:nth-child(even) { background: var(--surface-alt); }
+      &:hover { background: var(--surface-hover); }
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      vertical-align: middle;
+      max-width: 240px;
+      white-space: normal;
+      word-break: break-word;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .btn {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+  }
+}
+
+// ==========================================
+// 📱 Mobile Optimierung
+// ==========================================
+@media (max-width: 768px) {
+  .table-material {
+    thead { display: none; }
+    tbody { display: block; }
+
+    tr {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--elevation-low);
+      background: var(--surface);
+    }
+
+    td {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      border: none;
+      max-width: 100%;
+
+      &::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-muted);
+        flex-basis: 40%;
+        padding-right: 0.5rem;
+      }
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 0.3rem;
+      text-align: center;
+    }
+  }
+}
+// Aktionen-Spalte kompakter
+.table-material td.actions,
+.table-material td[data-label="Aktionen"] {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+  padding-right: 0.75rem;
+
+  .actions {
+    display: inline-flex;
+    gap: 0.35rem; // kleineres Gap
+  }
+
+  .btn {
+    padding: 0.25rem 0.45rem; // kompakter
+    font-size: 0.75rem;       // kleiner
+  }
+}

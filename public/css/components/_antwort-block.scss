@@ -1,0 +1,36 @@
+.antwort-block {
+  background: #fff;
+  border: 1px solid #e5e7eb; // hellgrau
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .frage {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .antwort {
+    margin-bottom: 0.5rem;
+
+    .badge {
+      font-size: 0.9rem;
+      padding: 0.4em 0.8em;
+      border-radius: 6px;
+    }
+  }
+
+  .kommentar {
+    border-top: 1px dashed #ddd;
+    margin-top: 0.75rem;
+    padding-top: 0.5rem;
+    font-size: 0.85rem;
+  }
+}

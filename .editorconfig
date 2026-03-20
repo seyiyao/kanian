@@ -1,0 +1,51 @@
+# .editorconfig – Einheitliche Editor-Einstellungen
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+
+/src/core
+│
+├── auth/
+│   ├── jwt.service.js
+│   └── 2fa.service.js
+│
+├── database/
+│   ├── database.js
+│   ├── init.sql
+│   ├── seed.js
+│   └── migrate.js
+│
+├── email/
+│   └── emailer.js
+│
+├── logger/
+│   └── logger.js
+│
+├── middleware/
+│   ├── auth.middleware.js
+│   ├── role.middleware.js
+│   ├── error.middleware.js
+│   ├── upload.middleware.js
+│   └── logger.middleware.js
+│
+├── pdf/
+│   └── pdfGenerator.js
+│
+├── jobs/
+│   ├── scheduler.js
+│   ├── monthlyReport.js
+│   └── overdueTasks.js
+│
+├── monitoring/
+│   ├── health.routes.js
+│   └── metrics.routes.js

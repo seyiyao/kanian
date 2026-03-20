@@ -1,0 +1,46 @@
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h5 class="fw-semibold mb-3">Allgemeine Informationen</h5>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <p><strong>Ort:</strong>
+            <% if (ticket.location_readable && ticket.location_readable !== 'unbekannt') { %>
+              <%= escapeHtml(ticket.location_readable) %>
+            <% } else if (ticket.location && ticket.location !== 'unbekannt') { %>
+              <%= escapeHtml(ticket.location) %>
+            <% } else { %>–<% } %>
+          </p>
+  
+          <p><strong>Team:</strong> <%= escapeHtml(ticket.assignee_team_name || '–') %></p>
+  
+          <p><strong>Tags:</strong>
+            <% if (ticket.tags?.length) { %>
+              <% ticket.tags.forEach(tag => { %>
+                <span class="badge bg-secondary me-1"><%= escapeHtml(tag) %></span>
+              <% }) %>
+            <% } else { %>–<% } %>
+          </p>
+        </div>
+  
+        <div class="col-md-6">
+          <p><strong>Priorität:</strong> <%= escapeHtml(ticket.urgency || '–') %></p>
+  
+          <p><strong>Status:</strong>
+            <% const st = ticketStatusLabel(ticket.status); %>
+            <span class="badge bg-<%= st.color %>">
+              <%= st.label %>
+            </span>
+          </p>
+          
+  
+          <p><strong>Fällig am:</strong> 
+            <%= ticket.due_date ? new Date(ticket.due_date).toLocaleDateString('de-DE') : '–' %>
+          </p>
+  
+          <p><strong>Erstellt am:</strong> 
+            <%= ticket.created_at ? new Date(ticket.created_at).toLocaleString('de-DE') : '–' %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>

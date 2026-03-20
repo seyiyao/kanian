@@ -1,0 +1,49 @@
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const container = document.getElementById('transitionButtons');
+    if (!container) return;
+  
+    const ticketId = container.dataset.ticketId;
+    const csrfToken = container.dataset.csrf;
+  
+    try {
+      const res = await fetch(`/tasks/${ticketId}/transitions`);
+      const data = await res.json();
+  
+      if (!data.ok || !Array.isArray(data.transitions)) return;
+  
+      data.transitions.forEach(t => {
+  
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = `/tasks/${ticketId}/status`;
+        form.className = 'd-inline';
+  
+        const csrfInput = document.createElement('input');
+        csrfInput.type = 'hidden';
+        csrfInput.name = '_csrf';
+        csrfInput.value = csrfToken;
+  
+        const statusInput = document.createElement('input');
+        statusInput.type = 'hidden';
+        statusInput.name = 'status';
+        statusInput.value = t.status;
+  
+        const button = document.createElement('button');
+        button.type = 'submit';
+        button.className = 'btn btn-primary btn-sm';
+        button.textContent = '➜ ' + t.status;
+  
+        form.appendChild(csrfInput);
+        form.appendChild(statusInput);
+        form.appendChild(button);
+  
+        container.appendChild(form);
+      });
+  
+    } catch (err) {
+      console.error('Transitions konnten nicht geladen werden:', err);
+    }
+  
+  });
+  

@@ -1,0 +1,63 @@
+<% if (themeRisks && themeRisks.length) { %>
+
+    <div class="dashboard-card mt-4">
+      <header>Strategische Risikobereiche (3 Monate)</header>
+  
+      <table class="table table-striped align-middle mt-3 mb-0">
+        <thead>
+          <tr>
+            <th>Thema</th>
+            <th>Negativquote</th>
+            <th>Trend</th>
+            <th>Offene Maßnahmen</th>
+            <th>Überfällig</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% themeRisks.slice(0,5).forEach(risk => { %>
+            <tr>
+              <td><%= risk.theme || 'Unbekannt' %></td>
+  
+              <td>
+                <strong><%= risk.negativquoteAktuell %> %</strong>
+              </td>
+  
+              <td>
+                <% if (risk.trendDelta > 5) { %>
+                  <span class="badge bg-danger">
+                    🔴 +<%= risk.trendDelta %> %
+                  </span>
+                <% } else if (risk.trendDelta > 0) { %>
+                  <span class="badge bg-warning text-dark">
+                    🟡 +<%= risk.trendDelta %> %
+                  </span>
+                <% } else { %>
+                  <span class="badge bg-success">
+                    🟢 <%= risk.trendDelta %> %
+                  </span>
+                <% } %>
+              </td>
+  
+              <td>
+                <span class="badge bg-primary">
+                  <%= risk.offeneMassnahmen %>
+                </span>
+              </td>
+  
+              <td>
+                <% if (risk.ueberfaelligeMassnahmen > 0) { %>
+                  <span class="badge bg-danger">
+                    <%= risk.ueberfaelligeMassnahmen %>
+                  </span>
+                <% } else { %>
+                  <span class="badge bg-secondary">0</span>
+                <% } %>
+              </td>
+  
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  
+  <% } %>
